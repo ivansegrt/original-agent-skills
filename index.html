@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI skills and agents catalog</title>
+<meta name="claude:search" content="A searchable catalog of thousands of individual AI agent skills, Claude Code subagents, plugins and MCP servers taken from dozens of original GitHub repositories, plus a shelf of the source repos. Describe a task in plain words for meaning-based search, or filter by technology such as Python, React, AWS, databases or testing, by type and by source repo. Deep blue title band, technology facets drawn as count bars, and a dense results list. Also a skills directory, agent marketplace index or awesome list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference index Ivan searches like a parts catalogue
+   IDEA a lab specimen index: facets on the left like drawer labels, specimens listed on the right
+   PICTURE technology facets drawn as count bars that are also the filters
+   COLOUR oxford blue band, white panels, magenta for selection, type hues
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT band with title and search; below, facet column 300px + results; phone stacks search, facets folded, results */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#070f26);--panel:light-dark(#ffffff,#0f1a3a);--ink:light-dark(#0b1424,#e8ecf6);--mute:light-dark(#4d5870,#9aa6c2);--line:light-dark(#dde1ea,#22305a);--bar:light-dark(#d9e2ff,#1f2f63);--band:#0b1f4b;--mag:#e0115f;
+--sk:#2f6fff;--ag:#8a5cf6;--pl:#00a37a;--mc:#f2a100}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.top{background:var(--band);color:#fff;padding-bottom:28px}
+.top h1{font-size:clamp(30px,4vw,48px);font-weight:800;text-wrap:balance;max-width:20em}
+.top p{color:#c9d3ec;margin:12px 0 0;max-width:62em}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.searchrow input{flex:1 1 320px;font:18px "Red Hat Text",sans-serif;min-height:52px;padding:0 16px;border-radius:6px;border:0;background:#fff;color:#0b1424}
+.tabs{display:flex;gap:6px}
+.tab{font:600 15px "Red Hat Text",sans-serif;min-height:52px;padding:0 18px;border-radius:6px;border:1px solid #3a4f86;background:transparent;color:#fff;cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--band)}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ty{font:600 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #3a4f86;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ty i{width:10px;height:10px;border-radius:50%}
+.ty[aria-pressed=true]{background:#fff;color:#0b1424;border-color:#fff}
+.ty b{font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+.side details{border-bottom:1px solid var(--line);padding:8px 0}
+.side summary{font:700 15px "Red Hat Display",sans-serif;cursor:pointer;padding:6px 0;list-style-position:outside}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;width:100%;min-height:34px;padding:3px 6px;border:0;border-radius:4px;background:transparent;color:var(--ink);font:14px "Red Hat Text",sans-serif;cursor:pointer;text-align:left;position:relative}
+.f span{position:relative;z-index:1}
+.f em{position:absolute;left:0;top:3px;bottom:3px;background:var(--bar);border-radius:3px;z-index:0}
+.f b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);position:relative;z-index:1}
+.f[aria-pressed=true]{color:#fff}
+.f[aria-pressed=true] em{background:var(--mag);width:100%!important}
+.f[aria-pressed=true] b{color:#fff}
+.f:disabled{opacity:.4;cursor:default}
+select{font:16px "Red Hat Text",sans-serif;min-height:44px;width:100%;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);margin-top:6px}
+.bar2{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.count{font:700 20px "Red Hat Display",sans-serif}
+.semst{font-size:13px;opacity:.75}
+.pill{font:600 13px "Red Hat Text",sans-serif;min-height:32px;padding:0 10px;border-radius:16px;border:0;background:var(--mag);color:#fff;cursor:pointer}
+.clear{font:600 14px "Red Hat Text",sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:32px}
+.res{display:grid;gap:8px}
+.it{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:5px;padding:10px 14px}
+.it h3{font-size:16.5px;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.it h3 a{text-decoration:none;overflow-wrap:anywhere}
+.it h3 a:hover{text-decoration:underline}
+.kind{font:600 12px "Red Hat Text",sans-serif;color:var(--c)}
+.src{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.it p{margin:4px 0 6px;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tg{font:500 12.5px "Red Hat Text",sans-serif;padding:2px 8px;min-height:26px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tg:hover{color:var(--ink);border-color:var(--ink)}
+.more{margin:16px auto 0;display:block;font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 22px;border-radius:22px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.empty,.load{padding:40px 20px;text-align:center;color:var(--mute)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rc{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:5px}
+.rc h3{font-size:17px}
+.rc h3 a{text-decoration:none;overflow-wrap:anywhere}
+.rc p{margin:0;font-size:15px}
+.rc .m{font-size:13px;color:var(--mute);margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.rc button{align-self:flex-start;font:600 13px "Red Hat Text",sans-serif;min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--mag);background:transparent;color:var(--mag);cursor:pointer}
+.cat h2{font-size:24px;margin:26px 0 12px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{max-width:70em;margin:0 0 8px}
+.ex{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;font-size:14px;color:#c9d3ec}
+.ex button{font:500 14px "Red Hat Text",sans-serif;min-height:34px;padding:0 12px;border-radius:17px;border:1px dashed #5a6fa8;background:transparent;color:#fff;cursor:pointer}
+.ex button:hover{border-style:solid}
+#sort{width:auto;margin:0 0 0 auto;min-height:40px}
+.it h3 .open{all:unset;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+.it h3 .open:hover{text-decoration:underline}
+.it h3 .open:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+#shade{position:fixed;inset:0;background:rgb(5 10 30/.45);z-index:20}
+#dlg{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--panel);color:var(--ink);z-index:21;overflow:auto;border-left:6px solid var(--c);padding:22px clamp(16px,3vw,32px) 40px;box-shadow:-8px 0 30px rgb(0 0 0/.25)}
+#dClose{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+#dlg h2{font-size:clamp(24px,3vw,32px);margin:4px 0 8px;overflow-wrap:anywhere}
+#dlg h3{font-size:18px;margin:24px 0 10px}
+.dk{font:600 13px "Red Hat Text",sans-serif;color:var(--c)}
+.dd{margin:0 0 10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:16px 0}
+.facts div{border-top:1px solid var(--line);padding-top:6px}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.gh{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.cmd{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:start}
+.cmd span{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.cmd pre{margin:0;overflow-x:auto;font-size:13.5px;line-height:1.45}
+.cmd code{overflow-wrap:normal}
+.copy{font:600 13px "Red Hat Text",sans-serif;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.note2{font-size:14px;color:var(--mute)}
+.prev{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px;max-height:420px;overflow:auto;margin:0}
+.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.simb{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.simb:hover{border-color:var(--ink)}
+.simb:focus-visible{outline:3px solid var(--mag)}
+.simb b{font-weight:600;overflow-wrap:anywhere}
+.simb span{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.cd{color:var(--mute);margin:-4px 0 12px}
+body.lock{overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side details:not([open]){padding:4px 0}}
+@media(max-width:480px){.tabs{width:100%}.tab{flex:1}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1 id="h1">Every skill, subagent and plugin from the best repos, filterable by technology</h1>
+  <p id="sub">Type what you want to do in plain words, or filter by technology. Click any item for its contents, install command and similar items. Pulled from inside 44 original GitHub repos on 11 Dec 2026. Same-named copies across repos are merged into one entry under the original source.</p>
+  <div class="searchrow">
+    <input id="q" type="search" placeholder="Describe your task, e.g. make my React app faster" aria-label="Describe a task or search">
+    <div class="tabs" role="tablist"><button class="tab" role="tab" id="t-items" aria-selected="true">Skills &amp; agents</button><button class="tab" role="tab" id="t-repos" aria-selected="false">Source repos</button></div>
+  </div>
+  <div class="ex" aria-label="Example tasks"><span>Try:</span><button data-ex="make my React app faster">make my React app faster</button><button data-ex="review a pull request for security">review a pull request for security</button><button data-ex="turn a spreadsheet into slides">turn a spreadsheet into slides</button><button data-ex="fine-tune a model on Hugging Face">fine-tune a model on Hugging Face</button><button data-ex="edit a YouTube video">edit a YouTube video</button></div>
+  <div class="types" id="types"></div>
+</div></header>
+
+<main class="band">
+ <div class="wrap main" id="vItems">
+  <aside class="side" id="side" aria-label="Filters"></aside>
+  <section>
+    <div class="bar2"><span class="count" id="count">Loading…</span><span class="semst" id="semst"></span><select id="sort" aria-label="Sort results"><option value="rel">Best match</option><option value="stars">Most repo stars</option><option value="az">A to Z</option></select><span id="active" style="display:contents"></span></div>
+    <div class="res" id="res"><div class="load" id="load">Loading the catalog…</div></div>
+    <button class="more" id="more" hidden>Show more</button>
+  </section>
+ </div>
+ <div class="wrap" id="vRepos" hidden></div>
+</main>
+
+<div id="shade" hidden></div>
+<aside id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden><button id="dClose" aria-label="Close details">✕</button><div id="dBody"></div></aside>
+<footer class="band"><div class="wrap">
+  <p><b>How this was made.</b> Each repo was cloned and every SKILL.md, subagent file, plugin manifest and MCP server folder was read. Technology tags are scored from each item's name, description and file content, so a few may still be off. Task search blends two signals: how well an item's name, tags and description match your words and related terms, and how close its meaning is to your request, using the small all-MiniLM-L6-v2 language model, which runs inside your browser (about 40 MB, downloaded the first time you search). Similar items are picked by the same model. Translated copies and per-tool duplicates (.cursor, .kiro and similar folders) were dropped.</p>
+  <p><b>Not covered:</b> sickn33/agentic-awesome-skills and other aggregators that mostly re-host other people's skills, the awesome lists (they hold links, not skills), the agent frameworks (they are libraries), and the hosted MCP servers listed in punkpeye/awesome-mcp-servers. From imDev2023/agent-skills-index, only original, maintained skill and agent repos were added; self-hosted apps, local models and general dev tools were left out.</p>
+  <p><b>Before installing:</b> skills and plugins run with your agent's permissions. Read the files first.</p>
+</div></footer>
+
+<script>
+{
+const TYPES=[["Skill","--sk","Skills"],["Subagent","--ag","Subagents"],["Plugin","--pl","Plugins"],["MCP server","--mc","MCP servers"]];
+const GROUPS=[
+ ["Languages & frameworks",["Python","TypeScript & Node","React & Next.js","Vue, Angular, Svelte","Frontend & CSS","Go","Rust","Java & Kotlin","C# & .NET","PHP & Laravel","Ruby & Rails","Swift & iOS","Mobile & Flutter","C, C++ & embedded"]],
+ ["Cloud & infrastructure",["AWS","Azure","Google Cloud & Firebase","Docker & Kubernetes","Terraform & IaC","DevOps & CI/CD","Git & GitHub"]],
+ ["Data & AI",["Databases & SQL","Data & analytics","AI, LLM & prompts","Hugging Face","MCP","Agent workflows & memory"]],
+ ["Engineering practice",["Testing & QA","Code review & refactoring","Debugging & performance","Security","APIs & backend","Architecture & planning"]],
+ ["Content, design & business",["Docs, PDF & Office","Design & UI/UX","Writing & content","SEO & marketing","Business & product","Video & media","Game dev","Blockchain & web3","Science & research","General"]]];
+const CATS=[
+ ["official","Official Anthropic","Where skills, plugins and the agent SDK are defined. Start here to learn the formats.","--c1"],
+ ["skills","Skill collections","Folders of SKILL.md files you drop into Claude Code, Codex, Cursor and similar agents.","--c2"],
+ ["agents","Subagents and plugin marketplaces","Ready-made specialist agents, slash commands and installable plugin bundles.","--c5"],
+ ["lists","Awesome lists and directories","Curated indexes to browse when you want more than this starter set.","--c4"],
+ ["mcp","MCP servers","Model Context Protocol servers give agents tools: browsers, GitHub, docs and more.","--c3"],
+ ["hf","Hugging Face","Hugging Face is the main open-source AI hub: it hosts models, datasets and demo apps (Spaces). These are its own agent skills, MCP server, agent library and free courses.","--c3"],
+ ["tools2","Agent tools and harnesses","Coding agents, context savers and memory tools that work alongside skills.","--c7"],
+ ["frameworks","Frameworks for building agents","Libraries for writing your own agents in code.","--c6"],
+ ["tooling","Learning and tooling","Handy extras for understanding how coding agents work.","--c7"]];
+const R=[
+ ["anthropics/skills","official",207020,"2026-12-04","Anthropic's public Agent Skills repo: example skills (docs, design, testing) plus the spec.",1],
+ ["anthropics/claude-plugins-official","official",49627,"2026-12-11","Anthropic-managed directory of vetted Claude Code plugins.",1],
+ ["anthropics/claude-code","official",158983,"2026-12-11","Claude Code itself: issues, changelog and example plugins and hooks.",0],
+ ["anthropics/claude-cookbooks","official",56111,"2026-12-10","Notebooks and recipes for tool use, agents, RAG and more with Claude.",0],
+ ["anthropics/claude-agent-sdk-python","official",8775,"2026-12-11","Python SDK to build your own agents on the Claude Code engine.",0],
+ ["anthropics/claude-code-action","official",10282,"2026-12-10","Run Claude Code in GitHub Actions on PRs and issues.",0],
+ ["obra/superpowers","skills",336314,"2026-12-11","Skills framework and dev methodology: brainstorm, plan, TDD, review, with sub-agents.",1],
+ ["mattpocock/skills","skills",344874,"2026-12-11","Matt Pocock's personal engineering skills, straight from his .agents directory.",1],
+ ["affaan-m/ECC","skills",321195,"2026-12-10","Large agent harness kit: skills, instincts, memory, security and hooks.",0],
+ ["Leonxlnx/taste-skill","skills",128233,"2026-12-11","Skills that give coding agents design taste: art direction and visual checks.",0],
+ ["nateherkai/scroll-craft","skills",6239,"2026-09-30","Skill and plugin for premium scroll-driven websites with a real design standard. Added at Ivan's request.",0],
+ ["RinDig/icm-architect","skills",11196,"2026-10-24","Skill that designs a process or idea into an ICM workspace: folder structure as agent architecture. Added at Ivan's request.",0],
+ ["nateherkai/herk-edit-kit","skills",3527,"2026-10-14","Video-editing kit: cut silences and mistakes, storytelling, short-form edits and motion graphics. Added at Ivan's request.",0],
+ ["heygen-com/hyperframes","skills",98648,"2026-12-11","HeyGen's open-source HTML-to-video editor and the original source of the HyperFrames skills bundled in herk-edit-kit.",0],
+ ["openai/skills","skills",29446,"2026-10-28","OpenAI's skills catalog for Codex, same SKILL.md idea.",0],
+ ["OthmanAdi/planning-with-files","skills",28498,"2026-12-09","Persistent file-based planning so long agent tasks survive crashes and resets.",1],
+ ["sickn33/agentic-awesome-skills","skills",51344,"2026-12-11","3,000+ reusable skills for Claude Code, Codex, Cursor and Gemini CLI. Big; browse selectively.",0],
+ ["gamedev-skills/awesome-gamedev-agent-skills","skills",14658,"2026-12-07","79 game-dev skills for Godot, Unity, Unreal and more.",0],
+ ["Illyism/seo-skills","skills",2370,"2026-12-03","30 SEO skills: technical audits, content, schema. A good niche example.",0],
+ ["wshobson/agents","agents",43455,"2026-12-08","Plugins, subagents, skills and commands for Claude Code and other CLIs, as one marketplace.",1],
+ ["VoltAgent/awesome-claude-code-subagents","agents",27150,"2026-11-02","100+ specialised Claude Code subagents across languages, infra and QA.",0],
+ ["github/awesome-copilot","agents",42037,"2026-12-11","GitHub's community instructions, agents and skills for Copilot.",0],
+ ["obra/superpowers-marketplace","agents",1350,"2026-12-11","Small curated Claude Code plugin marketplace from the Superpowers author.",0],
+ ["davepoon/buildwithclaude","agents",3852,"2026-12-11","One hub for Claude skills, agents, commands, hooks and plugin marketplaces.",0],
+ ["hesreallyhim/awesome-claude-code","lists",59833,"2026-12-11","The main hand-picked awesome list for Claude Code resources.",1],
+ ["VoltAgent/awesome-agent-skills","lists",38007,"2026-12-11","1,000+ agent skills from official dev teams and the community.",0],
+ ["ComposioHQ/awesome-claude-skills","lists",81452,"2026-09-18","Curated list of Claude Skills, resources and tools.",0],
+ ["Shubhamsaboo/awesome-llm-apps","lists",147638,"2026-12-08","100+ runnable AI agent, skill and RAG app examples.",0],
+ ["e2b-dev/awesome-ai-agents","lists",31296,"2026-12-05","Long-running list of autonomous AI agent projects and products.",0],
+ ["punkpeye/awesome-mcp-servers","lists",99050,"2026-12-09","The largest list of MCP servers, by category.",1],
+ ["modelcontextprotocol/servers","mcp",92760,"2026-12-11","Official reference MCP servers: filesystem, git, fetch, memory and more.",1],
+ ["modelcontextprotocol/registry","mcp",7557,"2026-12-11","Community-driven official registry service for MCP servers.",0],
+ ["github/github-mcp-server","mcp",35177,"2026-12-11","GitHub's official MCP server for repos, issues, PRs and Actions.",0],
+ ["microsoft/playwright-mcp","mcp",40906,"2026-12-10","Lets agents drive a real browser with Playwright.",1],
+ ["upstash/context7","mcp",66251,"2026-12-11","Feeds agents up-to-date library docs so code isn't based on stale APIs.",1],
+ ["punkpeye/awesome-remote-mcp-servers","mcp",5452,"2026-12-09","List of hosted MCP servers you can connect to without installing.",0],
+ ["huggingface/skills","hf",11494,"2026-12-11","Official Hugging Face skills: train models with TRL, datasets, Gradio, Spaces, papers, SageMaker deploys.",1],
+ ["huggingface/hf-mcp-server","hf",330,"2026-12-10","Official Hugging Face MCP server: search and use models, datasets, Spaces and Gradio apps from your agent.",1],
+ ["huggingface/agents-course","hf",36225,"2026-12-01","Free Hugging Face course on building AI agents, from basics to frameworks.",1],
+ ["huggingface/mcp-course","hf",936,"2026-11-17","Free Hugging Face course on the Model Context Protocol.",0],
+ ["huggingface/context-course","hf",129,"2026-11-17","Course on context engineering with coding agents.",0],
+ ["huggingface/upskill","hf",773,"2026-10-27","Generate and evaluate agent skills from traces, so cheaper models can do harder tasks.",0],
+ ["huggingface/speech-to-speech","hf",13989,"2026-12-10","Build voice agents with open-source speech models.",0],
+ ["huggingface/pwc-cli","hf",226,"2026-12-11","CLI, skill and MCP server for Papers with Code.",0],
+ ["huggingface/transformers-to-mlx","hf",52,"2026-06-16","Skill for converting transformer LLMs to Apple MLX.",0],
+ ["huggingface/funes","hf",825,"2026-12-11","Searchable memory of your past agent sessions across coding agents.",0],
+ ["anthropics/financial-services","official",41794,"2026-11-30","Anthropic's finance plugins: agent, vertical and partner-built skills for banking, investing and analysis.",0],
+ ["openai/plugins","agents",8648,"2026-12-10","OpenAI's official Codex plugin directory, with skills from partners like Vercel, Twilio and Zoom.",0],
+ ["addyosmani/agent-skills","skills",124156,"2026-12-03","Addy Osmani's engineering skills: frontend, performance, accessibility, code quality.",1],
+ ["DietrichGebert/ponytail","skills",209045,"2026-12-11","Skills that keep coding agents disciplined: review, audit and focused execution.",0],
+ ["JuliusBrussee/caveman","skills",126171,"2026-12-08","Terse 'caveman' output style that cuts agent tokens, plus commit and review helpers.",0],
+ ["pbakaus/impeccable","skills",125317,"2026-12-11","Design-quality skill and reviewer agents so agent-built UIs look finished.",1],
+ ["HKUDS/CLI-Anything","skills",72694,"2026-11-20","Turns any app into an agent-usable CLI; 80+ ready skills for specific apps.",0],
+ ["K-Dense-AI/scientific-agent-skills","skills",60269,"2026-12-07","170+ science skills: biology, chemistry, data analysis, plotting, lab tools.",1],
+ ["mukul975/Anthropic-Cybersecurity-Skills","skills",37417,"2026-12-10","800+ cybersecurity skills for SOC, forensics, incident response and hardening (community, not by Anthropic).",0],
+ ["zhaoxuya520/reverse-skill","skills",46106,"2026-11-14","Reverse-engineering and pentest skills (mostly Chinese-language). For authorised security work.",0],
+ ["humanlayer/skills","skills",6105,"2026-11-01","HumanLayer's plugins for research, plan, implement workflows and design control loops.",0],
+ ["blader/humanizer","skills",79472,"2026-11-19","Single skill that rewrites text to remove AI-writing tells.",0],
+ ["ayghri/i-have-adhd","skills",66066,"2026-12-10","Skill that makes agents answer in short, skimmable, ADHD-friendly form.",0],
+ ["cathrynlavery/diagram-design","skills",81493,"2026-12-10","Skill for clean, well-designed technical diagrams.",0],
+ ["tt-a1i/archify","skills",107796,"2026-12-11","Skills that draw architecture diagrams of a codebase or a pull request.",0],
+ ["virgiliojr94/book-to-skill","skills",40198,"2026-12-09","Turns a book or long document into a reusable agent skill.",0],
+ ["jakubkrehel/make-interfaces-feel-better","skills",4595,"2026-12-10","Small skill of UI polish rules: spacing, motion, states.",0],
+ ["JetBrains/go-modern-guidelines","skills",4044,"2026-10-15","JetBrains' skill for writing modern, idiomatic Go.",0],
+ ["remotion-dev/remotion","skills",78962,"2026-12-11","Make videos with React; ships official Remotion agent skills and a Claude Code plugin.",0],
+ ["alirezarezvani/claude-skills","skills",31174,"2026-12-05","Large original pack: 600+ skills and agents for engineering, marketing, product and more.",0],
+ ["Graphify-Labs/graphify","tools2",159799,"2026-12-09","Builds a knowledge graph of your codebase that agents can query.",0],
+ ["Panniantong/Agent-Reach","tools2",119551,"2026-12-04","Gives agents reach into the web and social platforms through one skill.",0],
+ ["anomalyco/opencode","tools2",232461,"2026-12-11","Open-source terminal coding agent that works with many model providers.",0],
+ ["openai/codex","tools2",137960,"2026-12-11","OpenAI's Codex CLI coding agent.",0],
+ ["firecrawl/firecrawl","tools2",219337,"2026-12-11","Turns websites into clean, LLM-ready data; ships agent skills and an MCP server.",0],
+ ["rtk-ai/rtk","tools2",89536,"2026-12-10","CLI proxy that shrinks command output to save agent tokens.",0],
+ ["headroomlabs-ai/headroom","tools2",81905,"2026-12-11","Context compression layer that cuts token use for agents.",0],
+ ["mksglu/context-mode","tools2",36349,"2026-12-11","Keeps big tool outputs out of the context window via a sandboxed MCP.",0],
+ ["DeusData/codebase-memory-mcp","tools2",49919,"2026-12-11","MCP server that indexes a codebase into a fast, queryable memory.",0],
+ ["volcengine/OpenViking","tools2",43550,"2026-12-11","Context database for agents: memory, resources and skills in one store.",0],
+ ["paperclipai/paperclip","tools2",121092,"2026-12-11","Runs a team of AI agents as a company, with roles, goals and budgets.",0],
+ ["NVIDIA/SkillSpector","tools2",29465,"2026-12-11","NVIDIA's scanner that checks agent skills for security risks before you install them.",1],
+ ["langchain-ai/langgraph","frameworks",46183,"2026-12-11","Graph-based framework for stateful, resilient agents.",0],
+ ["crewAIInc/crewAI","frameworks",61743,"2026-12-11","Teams of role-playing agents working together.",0],
+ ["openai/openai-agents-python","frameworks",31156,"2026-12-11","OpenAI's lightweight multi-agent workflow SDK.",0],
+ ["pydantic/pydantic-ai","frameworks",21650,"2026-12-11","Type-safe Python agents from the Pydantic team, any model.",0],
+ ["huggingface/smolagents","hf",30770,"2026-12-09","Minimal library for agents that think in code.",0],
+ ["google/adk-python","frameworks",22626,"2026-12-11","Google's Agent Development Kit: build, evaluate and deploy agents.",0],
+ ["mastra-ai/mastra","frameworks",30143,"2026-12-11","TypeScript framework for AI apps and agents.",0],
+ ["browser-use/browser-use","frameworks",123239,"2026-12-09","Browser automation infrastructure for AI agents.",0],
+ ["langgenius/dify","frameworks",162855,"2026-12-11","Visual platform for agent workflows and RAG pipelines, self-hostable.",0],
+ ["Piebald-AI/claude-code-system-prompts","tooling",13314,"2026-12-04","Every part of Claude Code's prompts and tool descriptions, tracked by version.",0]
+].map(([n,c,s,d,t,p])=>({n,c,s,d,t,p}));
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const k=s=>s>=1000?(s/1000).toFixed(s>=100000?0:1)+"k":String(s);
+const $=id=>document.getElementById(id);
+const STARS=Object.fromEntries(R.map(r=>[r.n,r]));
+let ITEMS=[],st={q:"",types:new Set(),tags:new Set(),repo:"",n:60,sort:"rel"},open0=new Set(["Languages & frameworks"]);
+try{const s=JSON.parse(localStorage.getItem("cat-open")||"null");if(s)open0=new Set(s)}catch(e){}
+
+/* ---- task search: tokens, light stemming, synonyms, BM25 over name, tags, description ---- */
+const STOP=new Set("a an and are as at be by can do for from get help how i in into is it its me my need of on or our out please app apps thing stuff some that the this to up use using want we what when with without you your make makes making build create new good better".split(" "));
+const stem=w=>w.length>4?w.replace(/(ing|ers|er|ed|es|s|ly)$/,""):w;
+const tok=s=>String(s).toLowerCase().replace(/[^a-z0-9#+.]+/g," ").split(" ").map(w=>w.replace(/^\.+|\.+$/g,"")).filter(w=>w&&!STOP.has(w)).map(stem);
+const SYN=[
+ ["fast faster speed slow quick perf","performance optimiz latency profil bottleneck web vital cache"],
+ ["bug broken crash error fix fail","debug root cause troubleshoot error diagnos"],
+ ["test tests testing","test tdd qa e2e unit playwright jest pytest"],
+ ["review pr pull","review code quality pull request"],
+ ["clean messy refactor legacy","refactor clean code simplif modernization tech debt"],
+ ["secure security hack vulnerable safe","security vulnerab owasp audit threat pentest"],
+ ["deploy ship release host","deploy ci/cd release pipeline github actions vercel"],
+ ["docker container","docker container kubernetes"],
+ ["k8s kubernetes cluster","kubernetes helm k8s"],
+ ["cloud aws amazon","aws lambda s3 cloudformation"],
+ ["azure microsoft","azure bicep"],
+ ["database db sql query postgres mysql","database sql postgres query schema migration index"],
+ ["data analytics dashboard chart","data analytic dashboard visualiz chart pandas"],
+ ["ml model train fine-tune finetune","machine learning train fine-tun model dataset huggingface"],
+ ["llm prompt ai chatbot rag","llm prompt rag embedding ai"],
+ ["agent agents subagent orchestrate","agent subagent orchestrat multi-agent"],
+ ["memory context remember token","memory context token window"],
+ ["doc docs documentation readme","documentation readme docs"],
+ ["pdf word docx pptx slides excel spreadsheet presentation","pdf docx pptx xlsx slides spreadsheet presentation document"],
+ ["diagram architecture chart flow","diagram architecture mermaid"],
+ ["design ui ux look pretty beautiful polish","design ui ux interface visual typography polish"],
+ ["website landing page site","website landing page frontend html css"],
+ ["css style styling tailwind","css tailwind style"],
+ ["react next nextjs","react next.js jsx component"],
+ ["vue nuxt angular svelte","vue nuxt angular svelte"],
+ ["python django fastapi flask","python django fastapi flask"],
+ ["node javascript js typescript ts","typescript javascript node"],
+ ["go golang","go golang"],["rust cargo","rust cargo"],["java kotlin spring","java kotlin spring"],
+ ["c# .net dotnet csharp","c# .net dotnet"],["php laravel wordpress","php laravel wordpress"],["ruby rails","ruby rails"],
+ ["ios swift iphone","ios swift swiftui"],["android mobile app flutter","android mobile flutter react native"],
+ ["api backend server endpoint","api backend rest graphql endpoint"],
+ ["git commit branch merge","git commit branch merge"],
+ ["github actions ci","github actions ci workflow"],
+ ["seo google ranking search engine","seo search engine keyword ranking"],
+ ["marketing ads social growth","marketing ads social media campaign growth"],
+ ["write writing blog article copy email","writing blog article copy content email"],
+ ["video youtube reel shorts edit","video youtube edit caption reel"],
+ ["game games unity godot unreal","game godot unity unreal"],
+ ["plan planning spec requirements idea","plan spec requirement brainstorm prd"],
+ ["money finance invoice accounting stock invest","finance accounting invoice invest"],
+ ["science biology chemistry research paper","science biology chemistry research paper"],
+ ["mcp tool tools connect integration","mcp server tool integration"],
+ ["hugging face hf transformers","hugging face hf transformers gradio"],
+ ["scrape crawl web browse browser","scrape crawl browser web playwright"],
+ ["accessibility a11y screen reader","accessibility a11y aria wcag"],
+ ["i18n translate translation language","i18n translat locali"],
+ ["email mail","email smtp sendgrid"]
+].map(([a,b])=>[tok(a),tok(b)]);
+const expand=q=>{const base=tok(q),w=new Map();base.forEach(t=>w.set(t,1));
+ for(const[a,b]of SYN)if(base.some(t=>a.includes(t)))b.forEach(t=>{if(!w.has(t))w.set(t,.45)});return w};
+let IDX=null;
+const buildIdx=()=>{const df=new Map();let tot=0;
+ for(const i of ITEMS){const f=new Map(),add=(s,wt)=>{for(const t of tok(s))f.set(t,(f.get(t)||0)+wt)};
+  add(i.n.replace(/[-_]/g," "),3);add(i.g.join(" "),2);add(i.d,1);i._f=f;let L=0;for(const v of f.values())L+=v;i._L=L;tot+=L;for(const t of f.keys())df.set(t,(df.get(t)||0)+1)}
+ IDX={df,avg:tot/ITEMS.length,N:ITEMS.length}};
+const score=(i,w)=>{let s=0;const{df,avg,N}=IDX;for(const[t,wt]of w){let tf=i._f.get(t)||0;
+  if(!tf&&t.length>3)for(const[u,v]of i._f)if(u.startsWith(t)){tf=v*.7;break}
+  if(!tf)continue;const n=df.get(t)||1,idf=Math.log(1+(N-n+.5)/(n+.5));s+=wt*idf*tf*2.2/(tf+1.2*(.25+.75*i._L/avg))}return s};
+
+const match=(i,skip)=>{
+ if(skip!=="type"&&st.types.size&&!st.types.has(i.t))return false;
+ if(st.repo&&i.r!==st.repo)return false;
+ for(const t of st.tags)if(!i.g.includes(t))return false;
+ return true};
+const concepts=q=>tok(q).map(t=>{const s=new Set([t]);for(const[a,b]of SYN)if(a.includes(t))b.forEach(x=>s.add(x));return[...s]});
+const hasTok=(i,t)=>i._f.has(t)||(t.length>3&&[...i._f.keys()].some(u=>u.startsWith(t)));
+/* ---- meaning search: all-MiniLM-L6-v2 query vectors (sem/*, run in the browser) blended with BM25 ---- */
+const SEM={V:null,NR:null,emb:null,state:"",got:0,cos:new Map()};
+const semStatus=t=>{SEM.state=t;const e=$("semst");if(e)e.textContent=t};
+const unb64=t=>{t=t.trim();if(Uint8Array.fromBase64)return Uint8Array.fromBase64(t);const s=atob(t),o=new Uint8Array(s.length);for(let i=0;i<s.length;i++)o[i]=s.charCodeAt(i);return o};
+const loadVecs=async()=>{try{const r=await fetch("sem/vectors.txt");if(!r.ok)return;const u=unb64(await r.text()),b=new Int8Array(u.buffer,u.byteOffset,u.length);if(b.length!==ITEMS.length*384)return;
+ const NR=new Float32Array(ITEMS.length);for(let j=0;j<ITEMS.length;j++){let s=0;for(let d=j*384;d<j*384+384;d++)s+=b[d]*b[d];NR[j]=Math.sqrt(s)||1}SEM.V=b;SEM.NR=NR}catch(e){}};
+const getBuf=async(u,total)=>{const r=await fetch(u);if(!r.ok)throw new Error(u);const rd=r.body.getReader(),parts=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;SEM.got+=value.length;semStatus(`Loading meaning search… ${Math.round(SEM.got/1048576)} of ${total} MB`)}
+ const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out};
+let semP=null;
+const ensureSem=()=>semP||(semP=(async()=>{try{
+  if(!SEM.V)await loadVecs();if(!SEM.V)throw new Error("no vectors");
+  // GitHub Pages serves the real model files from pipeline/model/; the Claude artifact host only text, so it uses sem/ (model in base64)
+  const raw=await fetch("pipeline/model/config.json").then(r=>r.ok?r.json():null).then(j=>!!(j&&j.hidden_size),()=>false),dir=raw?"pipeline/model/":"sem/";
+  const base=new URL(dir,location.href).href,mod=await import(base+"minilm.mjs");
+  const [wasm,model,vocab]=await Promise.all([getBuf(dir+"ort-wasm-simd-threaded.wasm",raw?33:42),raw?getBuf(dir+"model_quantized.onnx",33):getBuf("sem/model.txt",42).then(b=>unb64(new TextDecoder().decode(b))),fetch(dir+"vocab.txt").then(r=>r.text())]);
+  SEM.emb=await mod.loadEmbedder({model,vocab,wasmBinary:wasm.buffer,wasmPaths:base});
+  semStatus("Meaning search on");if(st.q)semQuery(st.q);
+ }catch(e){semStatus("Keyword search only (meaning search could not load)")}})());
+const semQuery=async q=>{if(!SEM.emb||SEM.cos.has(q))return;SEM.cos.set(q,null);
+ try{const[v]=await SEM.emb([q]),V=SEM.V,N=ITEMS.length,c=new Float32Array(N);
+  for(let j=0;j<N;j++){let s=0;const o=j*384;for(let d=0;d<384;d++)s+=V[o+d]*v[d];c[j]=s/SEM.NR[j]}
+  const srt=[...c].sort((a,b)=>b-a);SEM.cos.set(q,{c,top:srt[0],fl:Math.max(.12,srt[Math.min(199,N-1)])});if(st.q===q){const n=st.n;draw();st.n=n}}catch(e){SEM.cos.delete(q)}};
+const results=skip=>{const base=ITEMS.filter(i=>match(i,skip));if(!st.q)return base;
+ const w=expand(st.q);const cs=concepts(st.q);
+ const out=[];if(w.size)for(const i of base){let s=score(i,w);if(s>0){const cov=cs.filter(c=>c.some(t=>hasTok(i,t))).length/cs.length;i._s=s*(.25+1.75*cov*cov);out.push(i)}}
+ const sm=SEM.cos.get(st.q);if(!sm){if(SEM.emb)semQuery(st.q);else if(st.q.length>2)ensureSem();return w.size?out:base}
+ /* blend: keyword score scaled to its best hit, meaning score scaled between the 200th and the best item;
+    the meaning side counts for less when even the best item is a weak match */
+ const{c,top,fl}=sm,mx=Math.max(1e-9,...out.map(i=>i._s)),ws=Math.min(.5,Math.max(.2,(top-.25)/.2)),inn=new Set(out),thr=Math.max(.3,top-.12);
+ for(const i of base)if(!inn.has(i)&&c[i._i]>=thr){i._s=0;out.push(i)}
+ for(const i of out){const m=Math.max(0,(c[i._i]-fl)/(top-fl));i._s=(1-ws)*i._s/mx+ws*m*m}
+ return out};
+const drawTypes=()=>{const base=results("type");$("types").innerHTML=TYPES.map(([t,c,l])=>`<button class="ty" data-t="${t}" aria-pressed="${st.types.has(t)}"><i style="background:var(${c})"></i>${l} <b>${base.filter(i=>i.t===t).length}</b></button>`).join("")};
+const drawSide=rows=>{
+ const cnt={};for(const i of rows)for(const g of i.g)cnt[g]=(cnt[g]||0)+1;
+ const mx=Math.max(1,...Object.values(cnt));
+ const repos=[...new Set(ITEMS.map(i=>i.r))].sort((a,b)=>a.localeCompare(b));
+ $("side").innerHTML=GROUPS.map(([g,ts])=>`<details data-g="${esc(g)}"${open0.has(g)?" open":""}><summary>${esc(g)}</summary>${ts.map(t=>{const c=cnt[t]||0,on=st.tags.has(t);return `<button class="f" data-tag="${esc(t)}" aria-pressed="${on}"${!c&&!on?" disabled":""}><em style="width:${(c/mx*100).toFixed(1)}%"></em><span>${esc(t)}</span><b>${c}</b></button>`}).join("")}</details>`).join("")+
+ `<details open><summary>Source repo</summary><select id="repo" aria-label="Source repo"><option value="">All ${repos.length} repos</option>${repos.map(r=>`<option${r===st.repo?" selected":""}>${esc(r)}</option>`).join("")}</select></details>`;
+};
+const item=i=>{const ty=TYPES.find(t=>t[0]===i.t);return `<article class="it" style="--c:var(${ty[1]})"><h3><button class="open" data-i="${i._i}">${esc(i.n)}</button><span class="kind">${esc(i.t)}</span></h3><div class="src">${esc(i.r)}${STARS[i.r]?" · "+k(STARS[i.r].s)+" stars":""}${i.also.length?" · also in "+i.also.map(esc).join(", "):""}</div><p>${esc(i.d)}</p><div class="tags">${i.g.map(g=>`<button class="tg" data-tag="${esc(g)}">${esc(g)}</button>`).join("")}</div></article>`};
+const draw=()=>{
+ let rows=results();
+ if(st.q&&st.sort==="rel")rows.sort((a,b)=>b._s-a._s);
+ else if(st.sort==="stars"||(!st.q&&st.sort==="rel"))rows.sort((a,b)=>((STARS[b.r]?.s||0)-(STARS[a.r]?.s||0))||a._i-b._i);
+ else rows.sort((a,b)=>a._i-b._i);
+ drawTypes();drawSide(rows);
+ $("count").textContent=rows.length.toLocaleString()+(rows.length===1?" result":" results")+(st.q&&st.sort==="rel"?", best matches first":"");$("semst").textContent=SEM.state;
+ $("active").innerHTML=[...st.types].map(t=>`<button class="pill" data-rmt="${esc(t)}">${esc(t)} ✕</button>`).join("")+[...st.tags].map(t=>`<button class="pill" data-rm="${esc(t)}">${esc(t)} ✕</button>`).join("")+(st.repo?`<button class="pill" data-rmr="1">${esc(st.repo)} ✕</button>`:"")+((st.types.size||st.tags.size||st.repo||st.q)?'<button class="clear" id="clr">Clear all</button>':"");
+ $("res").innerHTML=rows.length?rows.slice(0,st.n).map(item).join(""):'<div class="empty">Nothing matches. Try other words, or remove a filter.</div>';
+ $("more").hidden=rows.length<=st.n;$("more").textContent=`Show more (${(rows.length-st.n).toLocaleString()} left)`;
+};
+const reset=()=>{st.n=60;draw()};
+const toggle=(set,v)=>{set.has(v)?set.delete(v):set.add(v);reset()};
+
+/* ---- detail view ---- */
+const SH=250,shards={};
+const shard=n=>shards[n]||(shards[n]=fetch(`details/${n}.json`).then(r=>r.ok?r.json():[]).catch(()=>[]));
+const srcPath=i=>i.u.replace(/^(tree|blob)\/HEAD\/?/,"");
+const install=i=>{const p=srcPath(i),repo=i.r,last=(p.split("/").filter(Boolean).pop()||repo.split("/")[1]).replace(/\.agent\.md$|\.md$/,"");
+ if(i.t==="Skill")return [["Claude Code (this project)",`npx degit ${repo}${p?"/"+p:""} .claude/skills/${last}`],["Claude Code (all projects)",`npx degit ${repo}${p?"/"+p:""} ~/.claude/skills/${last}`]];
+ if(i.t==="Subagent")return [["Claude Code (this project)",`mkdir -p .claude/agents && curl -fsSL https://raw.githubusercontent.com/${repo}/HEAD/${p} -o .claude/agents/${last}.md`]];
+ if(i.t==="Plugin")return i.m?[["In Claude Code, run",`/plugin marketplace add ${repo}\n/plugin install ${i.n}@${i.m}`]]:[["In Claude Code, run",`/plugin marketplace add ${repo}`],["Note","This repo has no marketplace file at its root; follow its README if the command above does not list the plugin."]];
+ return [["Setup","See the server's README on GitHub for the install command for your client."]]};
+let simVec=null;
+const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;let d=0;const p=j*384;for(let k=0;k<384;k++)d+=V[o+k]*V[p+k];out.push([d/(SEM.NR[i._i]*SEM.NR[j]),x])});
+  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])}
+ if(!simVec){simVec=ITEMS.map(x=>{const v=new Map();let n=0;for(const[t,c]of x._f){const df=IDX.df.get(t)||1,w=c*Math.log(IDX.N/df);v.set(t,w);n+=w*w}return{v,n:Math.sqrt(n)||1}})}
+ const a=simVec[i._i],out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;const b=simVec[j];let d=0;for(const[t,w]of a.v){const u=b.v.get(t);if(u)d+=w*u}if(d>0)out.push([d/(a.n*b.n),x])});
+ return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])};
+let lastFocus=null;
+const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.activeElement;const ty=TYPES.find(t=>t[0]===i.t),rp=STARS[i.r],url=`https://github.com/${i.r}${i.u?"/"+i.u:""}`;
+ $("dlg").style.setProperty("--c",`var(${ty[1]})`);
+ $("dBody").innerHTML=`<div class="dk">${esc(i.t)}</div><h2 id="dTitle">${esc(i.n)}</h2><p class="dd">${esc(i.d)}</p>
+ <div class="tags">${i.g.map(g=>`<button class="tg" data-tag="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+ <dl class="facts"><div><dt>Source</dt><dd><a href="https://github.com/${esc(i.r)}">${esc(i.r)}</a></dd></div>${rp?`<div><dt>Repo stars</dt><dd>${k(rp.s)}</dd></div><div><dt>Last push</dt><dd>${esc(rp.d)}</dd></div>`:""}${i.also.length?`<div><dt>Also in</dt><dd>${i.also.map(esc).join(", ")}</dd></div>`:""}</dl>
+ <a class="gh" href="${esc(url)}">Open on GitHub</a>
+ <h3>Install</h3>${install(i).map(([l,c])=>l==="Note"||l==="Setup"?`<p class="note2">${esc(c)}</p>`:`<div class="cmd"><span>${esc(l)}</span><pre><code>${esc(c)}</code></pre><button class="copy" data-copy="${esc(c)}">Copy</button></div>`).join("")}
+ <p class="note2">Read the files before installing: skills and plugins run with your agent's permissions.</p>
+ <h3>Preview</h3><pre class="prev" id="dPrev">Loading…</pre>
+ <h3>Similar items</h3><div class="sim">${similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p>None found.</p>"}</div>`;
+ $("dlg").hidden=false;$("shade").hidden=false;document.body.classList.add("lock");$("dClose").focus();
+ try{history.replaceState(null,"","#item-"+idx)}catch(e){}
+ const b=(await shard(Math.floor(idx/SH)))[idx%SH];if(ITEMS[idx]===i&&$("dPrev"))$("dPrev").textContent=b||"No preview available for this item. Open it on GitHub to read it."};
+const closeItem=()=>{if($("dlg").hidden)return;$("dlg").hidden=true;$("shade").hidden=true;document.body.classList.remove("lock");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}lastFocus?.focus?.()};
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b){if(e.target.id==="shade")closeItem();return}
+ if(b.dataset.copy!==undefined){navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)},()=>{b.textContent="Select and copy";});return}
+ if(b.classList.contains("open")){openItem(+b.dataset.i);return}
+ if(b.id==="dClose"){closeItem();return}
+ if(b.dataset.t){toggle(st.types,b.dataset.t)}
+ else if(b.dataset.tag){closeItem();toggle(st.tags,b.dataset.tag);if(b.classList.contains("tg"))$("vItems").scrollIntoView({behavior:"smooth"})}
+ else if(b.dataset.rm){st.tags.delete(b.dataset.rm);reset()}
+ else if(b.dataset.rmt){st.types.delete(b.dataset.rmt);reset()}
+ else if(b.dataset.rmr){st.repo="";reset()}
+ else if(b.id==="clr"){st.types.clear();st.tags.clear();st.repo="";st.q="";$("q").value="";reset()}
+ else if(b.id==="more"){st.n+=60;draw()}
+ else if(b.dataset.ex){$("q").value=b.dataset.ex;st.q=b.dataset.ex;st.sort="rel";$("sort").value="rel";show("items");reset()}
+ else if(b.dataset.src){st.repo=b.dataset.src;st.tags.clear();st.types.clear();show("items");reset();window.scrollTo(0,0)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeItem()});
+document.addEventListener("change",e=>{if(e.target.id==="repo"){st.repo=e.target.value;reset()}if(e.target.id==="sort"){st.sort=e.target.value;reset()}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.g){d.open?open0.add(d.dataset.g):open0.delete(d.dataset.g);try{localStorage.setItem("cat-open",JSON.stringify([...open0]))}catch(x){}}},true);
+$("q").addEventListener("focus",()=>{if(ITEMS.length)ensureSem()});
+let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=$("q").value.trim();if(location.hash==="#repos")show("items");reset()},150)});
+
+const repoView=()=>{const has=new Set(ITEMS.map(i=>i.r));$("vRepos").innerHTML=CATS.map(c=>{const g=R.filter(r=>r.c===c[0]).sort((a,b)=>b.p-a.p||b.s-a.s);return g.length?`<section class="cat"><h2>${esc(c[1])}</h2><p class="cd">${esc(c[2])}</p><div class="rgrid">${g.map(r=>`<article class="rc"><h3><a href="https://github.com/${esc(r.n)}">${esc(r.n)}</a></h3><p>${esc(r.t)}</p>${has.has(r.n)?`<button data-src="${esc(r.n)}">Browse its ${ITEMS.filter(i=>i.r===r.n).length} items</button>`:""}<div class="m"><span><b>${k(r.s)}</b> stars</span><span>last push ${esc(r.d)}</span>${r.p?"<span>top pick</span>":""}</div></article>`).join("")}</div></section>`:""}).join("")};
+const show=v=>{const it=v!=="repos";$("vItems").hidden=!it;$("vRepos").hidden=it;$("types").hidden=!it;$("t-items").setAttribute("aria-selected",it);$("t-repos").setAttribute("aria-selected",!it);if(!it&&!$("vRepos").innerHTML)repoView();const h=it?"":"#repos";if(location.hash!==h&&!location.hash.startsWith("#item-"))history.replaceState(null,"",h||location.pathname+location.search)};
+$("t-items").addEventListener("click",()=>show("items"));
+$("t-repos").addEventListener("click",()=>show("repos"));
+window.addEventListener("hashchange",()=>{if(location.hash==="#repos")show("repos");else if(!location.hash.startsWith("#item-"))show("items")});
+
+(async()=>{
+ try{
+  const res=await fetch("items.json");const rd=res.body.getReader();let got=0,parts=[];
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent=`Loading the catalog… ${Math.round(got/1024)} KB`}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  ITEMS=JSON.parse(new TextDecoder().decode(buf));ITEMS.forEach((i,j)=>i._i=j);buildIdx();loadVecs();
+  $("h1").textContent=`${ITEMS.length.toLocaleString()} skills, subagents and plugins. Describe your task to find them.`;
+  draw();show(location.hash==="#repos"?"repos":"items");
+  const m=location.hash.match(/^#item-(\d+)$/);if(m)openItem(+m[1]);
+ }catch(e){$("res").innerHTML='<div class="empty">The catalog file could not load. Reload the page to try again.</div>';$("count").textContent=""}
+})();
+}
+
+</script>
+</body>
+</html>

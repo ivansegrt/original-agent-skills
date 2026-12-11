@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Weekly refresh of the AI skills and agents catalog.
+
+Usage: python3 -I refresh.py [--force]   (needs git and gh on PATH)
+Daily gate: first compares every repo's pushed_at with pipeline/state.json; if nothing was pushed
+since the last run it prints {"changed": false} and touches nothing. --force rebuilds anyway.
+
+Steps:
+ 1. Shallow-clone every repo in ITEM_REPOS into a fresh temp folder.
+ 2. Run extract.py and tag.py (beside this file) to rebuild items.json.
+ 3. Refresh stars, last-push date and fork/archived status of every repo in
+    index.html's R array via the GitHub search API (gh api works here; gh api repos/... does not).
+ 4. Regenerate items-by-technology.md and the star counts in repo-list.md.
+ 5. Print a summary of what changed (items added/removed per repo, repos that became forks/archived).
+It also runs embed.mjs (Node, offline: model files are cached in pipeline/model/) to rewrite
+sem/vectors.txt (base64), the meaning-search vectors, embedding only new or changed items.
+It does NOT publish: after it runs, publish index.html, items.json, sem/vectors.txt and every details/N.json
+(served as details/N.json; remove shards that no longer exist) to the artifact, in patch mode.
+The meaning-search runtime files are already in the artifact and only change if the model changes:
+sem/minilm.mjs, sem/ort.wasm.min.mjs, sem/ort-wasm-simd-threaded.mjs, sem/ort-wasm-simd-threaded.wasm,
+sem/vocab.txt and sem/model.txt (= pipeline/model/model_quantized.onnx.b64.txt, the model in base64). page_logic.js is spliced into index.html.
+Rules: originals only. A repo that is now a fork or archived is reported, not silently kept.
+New repos: add to ITEM_REPOS (if it holds skills/agents) and to the R array in index.html,
+and to the PRI list in tag.py.
+"""
+import time, json, os, re, subprocess, sys, tempfile, collections, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CAT = os.path.dirname(HERE)  # /mnt/project-files/catalog
+ITEM_REPOS = """anthropics/skills anthropics/claude-plugins-official openai/skills modelcontextprotocol/servers
+obra/superpowers mattpocock/skills wshobson/agents VoltAgent/awesome-claude-code-subagents
+gamedev-skills/awesome-gamedev-agent-skills Illyism/seo-skills OthmanAdi/planning-with-files Leonxlnx/taste-skill
+nateherkai/scroll-craft RinDig/icm-architect heygen-com/hyperframes nateherkai/herk-edit-kit
+huggingface/skills huggingface/pwc-cli huggingface/transformers-to-mlx huggingface/hf-mcp-server
+anthropics/financial-services openai/plugins
+addyosmani/agent-skills DietrichGebert/ponytail JuliusBrussee/caveman pbakaus/impeccable HKUDS/CLI-Anything K-Dense-AI/scientific-agent-skills mukul975/Anthropic-Cybersecurity-Skills zhaoxuya520/reverse-skill humanlayer/skills blader/humanizer ayghri/i-have-adhd cathrynlavery/diagram-design tt-a1i/archify virgiliojr94/book-to-skill jakubkrehel/make-interfaces-feel-better JetBrains/go-modern-guidelines remotion-dev/remotion Graphify-Labs/graphify Panniantong/Agent-Reach alirezarezvani/claude-skills
+affaan-m/ECC github/awesome-copilot""".split()
+
+def clone(r, d):
+    """Sparse, blob-less shallow clone: only *.md and *.json files, which is all extract.py reads."""
+    if run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", f"https://github.com/{r}.git", d], timeout=300).returncode:
+        return False
+    return run(["git", "-C", d, "sparse-checkout", "set", "--no-cone", "*.md", "*.json"], timeout=300).returncode == 0
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+
+def fetch_meta(names):
+    meta = {}
+    for i in range(0, len(names), 10):
+        q = "fork:true " + " ".join("repo:" + n for n in names[i:i+10])
+        for attempt in range(4):  # the search API allows ~30 calls a minute; back off on a refusal
+            res = run(["gh", "api", "-X", "GET", "search/repositories", "-f", "q=" + q, "-f", "per_page=50",
+                       "--jq", ".items[]|[.full_name,.stargazers_count,.pushed_at,.fork,.archived]"])
+            if res.returncode == 0:
+                break
+            time.sleep(30)
+        for line in res.stdout.splitlines():
+            try:
+                fn, st, d, fk, ar = json.loads(line); meta[fn.lower()] = (st, d, fk, ar)
+            except Exception:
+                pass
+    return meta
+
+def main():
+    force = "--force" in sys.argv
+    state_path = os.path.join(HERE, "state.json")
+    state = json.load(open(state_path)) if os.path.exists(state_path) else {}
+    html0 = open(os.path.join(CAT, "index.html")).read()
+    all_names = sorted({r for r in re.findall(r'^ \["([\w.-]+/[\w.-]+)",', html0, re.M)} | set(ITEM_REPOS))
+    meta_full = fetch_meta(all_names)
+    changed = sorted(n for n in all_names if n.lower() in meta_full and state.get(n) != meta_full[n.lower()][1])
+    if not changed and not force:
+        print(json.dumps({"changed": False, "repos_checked": len(all_names), "metadata_found": len(meta_full)}))
+        return
+    work = tempfile.mkdtemp(prefix="catalog-")
+    repos = os.path.join(work, "repos"); os.makedirs(repos)
+    from concurrent.futures import ThreadPoolExecutor
+    def one(r):
+        d = os.path.join(repos, r.replace("/", "_", 1))
+        for _ in range(2):
+            try:
+                if clone(r, d):
+                    return None
+            except subprocess.TimeoutExpired:
+                pass
+            run(["rm", "-rf", d])
+        return r
+    with ThreadPoolExecutor(6) as ex:
+        failed = [r for r in ex.map(one, ITEM_REPOS) if r]
+    if len(failed) > len(ITEM_REPOS) // 2:
+        sys.exit(f"Too many clones failed ({failed}); nothing changed.")
+
+    old_path = os.path.join(CAT, "items.json")
+    old = json.load(open(old_path)) if os.path.exists(old_path) else []
+    raw = os.path.join(work, "raw.json"); new_path = os.path.join(work, "items.json")
+    r1 = run([sys.executable, "-I", os.path.join(HERE, "extract.py"), repos, raw])
+    r2 = run([sys.executable, "-I", os.path.join(HERE, "tag.py"), raw, new_path])
+    if r1.returncode or r2.returncode:
+        sys.exit("extract/tag failed:\n" + r1.stderr + r2.stderr)
+    new = json.load(open(new_path))
+    # keep the previous items of repos whose clone failed, so a network blip doesn't delete them
+    if failed:
+        new += [i for i in old if i["r"] in failed]
+    key = lambda i: (i["r"], i["t"], i["n"])
+    ok, nk = {key(i) for i in old}, {key(i) for i in new}
+    added = collections.Counter(k[0] for k in nk - ok)
+    removed = collections.Counter(k[0] for k in ok - nk)
+    added_names = sorted(nk - ok)[:25]
+
+    # refresh repo metadata in index.html
+    idx = os.path.join(CAT, "index.html"); html = open(idx).read()
+    rows = re.findall(r'^ \["([\w.-]+/[\w.-]+)","(\w+)",(\d+),"([\d-]+)",', html, re.M)
+    names = [r[0] for r in rows]
+    meta = {k: (v[0], v[1][:10], v[2], v[3]) for k, v in meta_full.items()}
+    flagged, missing = [], []
+    for n, c, s, d in rows:
+        m = meta.get(n.lower())
+        if not m:
+            missing.append(n); continue
+        html = html.replace(f' ["{n}","{c}",{s},"{d}",', f' ["{n}","{c}",{m[0]},"{m[1]}",', 1)
+        if m[2] or m[3]:
+            flagged.append(f"{n} ({'fork' if m[2] else 'archived'})")
+    today = datetime.date.today()
+    html = re.sub(r"Pulled from inside \d+ original GitHub repos on [\w ]+?\.",
+                  f"Pulled from inside {len({i['r'] for i in new})} original GitHub repos on {today.day} {today:%b %Y}.", html)
+    html = re.sub(r"All \d+ repos", f"All {len({i['r'] for i in new})} repos", html)
+    open(idx, "w").write(html)
+    # split content previews into details/NN.json shards (loaded on demand by the page)
+    new.sort(key=lambda i: i["n"].lower())
+    det = os.path.join(CAT, "details"); os.makedirs(det, exist_ok=True)
+    for f in os.listdir(det):
+        os.remove(os.path.join(det, f))
+    SH = 250
+    for k in range(0, len(new), SH):
+        json.dump([x.get("b", "") for x in new[k:k+SH]], open(os.path.join(det, f"{k//SH}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    for x in new:
+        x.pop("b", None)
+    json.dump(new, open(old_path, "w"), ensure_ascii=False, separators=(",", ":"))
+    emb = run(["node", os.path.join(HERE, "embed.mjs")], timeout=1800)
+    embed_result = emb.stdout.strip() if emb.returncode == 0 else "FAILED: " + (emb.stderr or emb.stdout)[-500:]
+
+    # md lists
+    by = collections.defaultdict(list)
+    for x in new:
+        for g in x["g"]:
+            by[g].append(x)
+    o = ["# Skills, subagents and plugins by technology", "",
+         f"{len(new)} items from {len({i['r'] for i in new})} original GitHub repos, read on {today.isoformat()}. An item can appear under several technologies.", ""]
+    for g in sorted(by):
+        o += [f"## {g} ({len(by[g])})", ""]
+        for x in sorted(by[g], key=lambda x: x["n"].lower()):
+            u = f"https://github.com/{x['r']}" + (f"/{x['u']}" if x["u"] else "")
+            o.append(f"- [{x['n']}]({u}) ({x['t']}, {x['r']}): {x['d']}")
+        o.append("")
+    open(os.path.join(CAT, "items-by-technology.md"), "w").write("\n".join(o))
+    rl = os.path.join(CAT, "repo-list.md")
+    if os.path.exists(rl):
+        md = open(rl).read()
+        for n, (s, d, _, _) in ((n, meta[n.lower()]) for n in names if n.lower() in meta):
+            md = re.sub(rf"(\[{re.escape(n)}\]\(https://github.com/{re.escape(n)}\) \()[\d.]+k stars, pushed [\d-]+",
+                        lambda mm: f"{mm.group(1)}{s/1000:.1f}k stars, pushed {d}", md)
+        md = re.sub(r"GitHub API, [\w ]+\d{4}\.", f"GitHub API, {today.day} {today:%b %Y}.", md)
+        open(rl, "w").write(md)
+
+    json.dump({n: meta_full[n.lower()][1] for n in all_names if n.lower() in meta_full}, open(state_path, "w"), indent=1)
+    print(json.dumps({"changed": True, "repos_pushed_since_last_run": changed, "items_before": len(old), "items_after": len(new),
+                      "added_by_repo": dict(added), "removed_by_repo": dict(removed),
+                      "some_added": [f"{t} {n} ({r})" for r, t, n in added_names],
+                      "clone_failed_kept_old": failed, "now_fork_or_archived": flagged,
+                      "metadata_not_found": missing, "embed": embed_result,
+                      "publish": "index.html, items.json, sem/vectors.txt and every details/N.json (patch mode; keep the other sem/* files)"}, indent=1))
+
+if __name__ == "__main__":
+    main()

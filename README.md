@@ -1,0 +1,50 @@
+# original-agent-skills
+
+Searchable catalog of original AI agent skills, subagents and plugins. Updated daily. No forks or copies.
+
+**Open the catalog:** https://ivansegrt.github.io/original-agent-skills/ (live once this repo is public and GitHub Pages is on)
+
+## The rule: originals only
+
+Every entry comes from the repo where it was first written. Forks, mirrors and copy-paste aggregators are left out. When the same skill or agent shows up in several repos (for example in a plugin marketplace that bundles other people's work), it is credited to the original author's repo, not the marketplace. A repo that later becomes a fork or is archived is flagged in the daily check, not silently kept.
+
+## What's inside
+
+- **4,632 items** from **44 source repos**: 3,500 skills, 800 subagents, 324 plugins and 8 MCP servers (as of 11 Dec 2026).
+- **[repo-list.md](repo-list.md)**: the plain list of 89 useful repos with links, stars and a one-line note each, grouped by category.
+- **[items-by-technology.md](items-by-technology.md)**: every item grouped by technology tag (large file).
+
+## How to use the catalog page
+
+- **Search by task**, in plain words, such as "turn meeting notes into a slide deck" or "review a pull request for security issues". Search blends keyword matching with meaning search: a small sentence model (all-MiniLM-L6-v2) runs right in your browser, so nothing you type is sent anywhere. It downloads about 33 MB the first time you search.
+- **Filter** by type (skill, subagent, plugin, MCP server), technology tag and source repo.
+- **Open an item** to read its file, see similar items, and copy an install command (`npx degit`, `curl`, or `/plugin` for Claude Code plugins).
+- The **Source repos** tab lists every repo with stars and last push date.
+
+## Repo layout
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The catalog page (served by GitHub Pages from the repo root) |
+| `items.json` | All items: name, type, repo, path, description, tags |
+| `details/N.json` | Full text of each item, in shards the page loads on demand |
+| `sem/vectors.txt` | Meaning-search vectors, one per item (base64 int8) |
+| `pipeline/` | The daily refresh scripts |
+| `pipeline/model/` | The MiniLM model and onnxruntime-web files, used by the page and by `embed.mjs` |
+
+## How the daily update works
+
+`pipeline/refresh.py` checks every source repo's last push date. If nothing changed, it stops. Otherwise it shallow-clones the repos (Markdown and JSON files only), runs `extract.py` (finds `SKILL.md` files, `agents/*.md`, `*.agent.md` and `.claude-plugin/plugin.json`) and `tag.py` (technology tags and de-duplication), refreshes stars and fork/archived status, and runs `embed.mjs` to embed only new or changed items.
+
+```sh
+python3 -I pipeline/refresh.py          # needs git, gh (signed in) and Node 18+
+python3 -I pipeline/refresh.py --force  # rebuild even if no repo changed
+```
+
+## Suggest a repo
+
+Open an issue with the repo link. It must be the original source of its skills or agents, not a fork, mirror or collection of other people's files.
+
+## Topics
+
+agent-skills, claude-code, subagents, mcp, ai-agents, claude-skills, catalog

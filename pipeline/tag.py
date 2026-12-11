@@ -1,0 +1,88 @@
+import json,re,sys,collections
+it=json.load(open(sys.argv[1]))
+UP={'gsap','hyperframes','hyperframes-cli','hyperframes-registry','website-to-hyperframes'}
+def keep(i):
+    if i['r']=='nateherkai/herk-edit-kit': return i['p'].startswith('.claude/skills/') and i['n'] not in UP
+    if i['r']=='heygen-com/hyperframes': return i['p'].startswith('skills/')
+    if i['r']=='huggingface/hf-mcp-server': return False
+    if i['r']=='huggingface/skills' and '.cursor-plugin' in i['p']: return False
+    if i['r']=='huggingface/upskill' or i['r']=='huggingface/funes': return False
+    if i['p'].startswith('.') and not i['p'].startswith('.claude-plugin'): return i['r']=='nateherkai/herk-edit-kit' and i['p'].startswith('.claude/skills/')
+    return True
+it=[i for i in it if keep(i)]
+it.append(dict(n='Hugging Face MCP Server',d='Official Hugging Face MCP server: connect your agent to the Hub (models, datasets, Spaces, papers) and thousands of Gradio AI apps. Available as a Claude connector.',t='MCP server',r='huggingface/hf-mcp-server',p=''))
+it=[i for i in it if (not i['p'].startswith('.claude/') or i['r']=='nateherkai/herk-edit-kit') and 'example-plugin' not in i['p'] and 'template' not in i['n'].lower()]
+PRI=['anthropics/skills','openai/skills','modelcontextprotocol/servers','obra/superpowers','mattpocock/skills','wshobson/agents','VoltAgent/awesome-claude-code-subagents','gamedev-skills/awesome-gamedev-agent-skills','Illyism/seo-skills','OthmanAdi/planning-with-files','Leonxlnx/taste-skill','nateherkai/scroll-craft','RinDig/icm-architect','heygen-com/hyperframes','nateherkai/herk-edit-kit','huggingface/skills','huggingface/pwc-cli','huggingface/transformers-to-mlx','huggingface/hf-mcp-server','addyosmani/agent-skills','DietrichGebert/ponytail','JuliusBrussee/caveman','pbakaus/impeccable','HKUDS/CLI-Anything','K-Dense-AI/scientific-agent-skills','mukul975/Anthropic-Cybersecurity-Skills','zhaoxuya520/reverse-skill','humanlayer/skills','blader/humanizer','ayghri/i-have-adhd','cathrynlavery/diagram-design','tt-a1i/archify','virgiliojr94/book-to-skill','jakubkrehel/make-interfaces-feel-better','JetBrains/go-modern-guidelines','remotion-dev/remotion','Graphify-Labs/graphify','Panniantong/Agent-Reach','alirezarezvani/claude-skills','anthropics/claude-plugins-official','openai/plugins','anthropics/financial-services','affaan-m/ECC','github/awesome-copilot']
+g=collections.defaultdict(list)
+for i in it: g[(i['t'],i['n'].lower())].append(i)
+out=[]
+for k,v in g.items():
+    v.sort(key=lambda i:PRI.index(i['r']))
+    m=dict(v[0]); m['also']=sorted({i['r'] for i in v[1:]}-{m['r']}); out.append(m)
+T=[
+("React & Next.js",r"react|next\.?js|remix\b|jsx"),
+("Vue, Angular, Svelte",r"\bvue|nuxt|angular|svelte"),
+("Frontend & CSS",r"front-?end|\bcss\b|tailwind|\bhtml\b|web ?app|accessib|a11y|browser ui|web component|landing page|website"),
+("TypeScript & Node",r"typescript|javascript|node\.?js|\bdeno\b|\bbun\b|\bnpm\b"),
+("Python",r"python|django|fastapi|flask|pydantic|pandas|pytest|\buv\b"),
+("Go",r"\bgo\b(?! (to|through|back|over|beyond|live))|golang"),
+("Rust",r"\brust\b|cargo"),
+("Java & Kotlin",r"\bjava\b|kotlin|spring ?boot|\bjvm\b|gradle|maven"),
+("C# & .NET",r"c#|\.net\b|dotnet|asp\.net|blazor|csharp|\bmaui\b"),
+("PHP & Laravel",r"\bphp\b|laravel|symfony|wordpress|drupal"),
+("Ruby & Rails",r"\bruby\b|\brails\b"),
+("Swift & iOS",r"\bswift|\bios\b|xcode|apple platform"),
+("Mobile & Flutter",r"android|flutter|\bdart\b|react native|mobile app|\bmobile\b"),
+("C, C++ & embedded",r"c\+\+|\bcpp\b|embedded|firmware|microcontroller|arduino|\bclang|cmake"),
+("AWS",r"\baws\b|amazon web|lambda|cloudformation|\bcdk\b|bedrock"),
+("Azure",r"azure|bicep|\bentra\b|microsoft fabric"),
+("Google Cloud & Firebase",r"\bgcp\b|google cloud|firebase|bigquery|cloud run|vertex"),
+("Docker & Kubernetes",r"docker|kubernetes|\bk8s\b|helm|container"),
+("Terraform & IaC",r"terraform|pulumi|ansible|infrastructure.as.code|\biac\b"),
+("DevOps & CI/CD",r"ci/cd|github actions|\bci\b|deploy|devops|gitops|\bsre\b|observab|monitor|incident|on-?call"),
+("Git & GitHub",r"\bgit\b|github|gitlab|pull request|\bprs?\b|commit|branch"),
+("Databases & SQL",r"\bsql|postgres|mysql|database|mongo|redis|supabase|sqlite|prisma|\borm\b|qdrant|vector (db|store|search)|schema migration|cosmos ?db|snowflake"),
+("Data & analytics",r"data (engineer|scien|pipeline|analy)|\betl\b|analytics|dashboard|spark|\bdbt\b|airflow|jupyter|notebook|power ?bi|kusto|\bkql\b"),
+("AI, LLM & prompts",r"\bllms?\b|\brag\b|prompt|embedding|machine learning|\bml\b|mlops|fine-?tun|langchain|ai engineer|\bai\b|openai|claude api|anthropic|agent sdk|copilot sdk|\bevals?\b"),
+("MCP",r"\bmcp\b|model context protocol"),
+("Agent workflows & memory",r"subagent|sub-agent|multi-agent|orchestrat|agent team|\bmemory\b|context window|context engineering|skill[- ](creator|author)|claude\.md|agents\.md|token (usage|budget|saving)|long-running"),
+("Security",r"securi|vulnerab|owasp|authenticat|authoriz|oauth|pentest|penetration|threat|secrets?\b|complian|privacy|gdpr|malware|forensic|exploit|\bsoc\b|incident response"),
+("Testing & QA",r"\btest|tdd|\bqa\b|playwright|cypress|jest|vitest|\be2e\b|quality assurance"),
+("Code review & refactoring",r"review|refactor|lint|clean code|simplif|tech(nical)? debt|code quality|modernization|migrat"),
+("Debugging & performance",r"debug|performance|profil|latency|memory leak|root cause|speed ?up|faster|bottleneck|slow|optimi[sz](e|ation) (of )?(performance|speed|quer|bundle|load)|web vitals"),
+("APIs & backend",r"\bapis?\b|restful|rest api|graphql|grpc|backend|back-end|microservice|webhook|endpoint"),
+("Architecture & planning",r"architect|design doc|\badrs?\b|implementation plan|planning|\bplan\b|\bspecs?\b|specification|requirements|\bprd\b|roadmap|brainstorm"),
+("Docs, PDF & Office",r"\bpdf\b|docx|word document|pptx|powerpoint|xlsx|excel|spreadsheet|documentation|readme|changelog|slides|slide deck|presentation|diagram|mermaid"),
+("Design & UI/UX",r"\bui\b|\bux\b|figma|branding|\bbrand\b|visual design|interface design|user interface|art direction|typography|colou?r palette|design system|web design|graphic design|landing page|layout|animation|polish"),
+("Writing & content",r"copywrit|\bblog|article|newsletter|content (writing|strategy|creation|marketing)|editorial|prose|tone of voice|humaniz|essay|storytelling|proofread|ghostwrit"),
+("SEO & marketing",r"\bseo\b|marketing|growth|\bads?\b|social media|campaign|keyword|backlink|schema markup"),
+("Business & product",r"product manag|business|sales|financ|legal|startup|customer|pricing|strateg|\bhr\b|recruit|\bcrm\b|invoice|account(ing|ant)|investor"),
+("Hugging Face",r"hugging ?face|\bhf[ -]|\bhf\b|gradio|transformers|\btrl\b|diffusers|zerogpu|trackio|\bspaces?\b.*\bhub\b|\bhub\b"),
+("Video & media",r"\bvideo|reels?\b|shorts\b|youtube|footage|motion graphic|caption|b-roll|audio|podcast|hyperframes|remotion|gsap|animation"),
+("Game dev",r"\bgames?\b|godot|unity|unreal|roblox|gamedev|sprite|shader"),
+("Blockchain & web3",r"blockchain|web3|solidity|smart contract|defi|ethereum"),
+("Science & research",r"scientific|\bscience|\bmath|proofs?\b|academic|biolog|chemi|physics|statistic|literature review|research paper|protein|metabol|genom|ligand|molecul|clinical|bioinformatic|pubmed|\bcells?\b|enzyme"),
+]
+C=[(n,re.compile(p,re.I)) for n,p in T]
+for i in out:
+    s=i['n'].replace('-',' ')+' '+i['d']
+    nm=i['n'].replace('-',' ').replace('_',' '); ds=i['d']; bd=(i.get('b') or '')[:2600]
+    sc=[]
+    for n,c in C:
+        x=3*len(c.findall(nm))+2*min(len(c.findall(ds)),2)
+        hb=len(c.findall(bd)); x+= (min(hb,4)*0.5 if hb>=2 else 0)
+        if x>=2: sc.append((x,n))
+    sc.sort(key=lambda z:-z[0])
+    i['g']=[n for _,n in sc[:5]] or ['General']
+    p=i['p']
+    i['u']=('blob/HEAD/'+p) if p.endswith('.md') and not p.endswith('SKILL.md') else 'tree/HEAD/'+(p.rsplit('/',1)[0] if p.endswith('SKILL.md') else p)
+    if i['n']=='icm-architect': i['g']=['Agent workflows & memory','Architecture & planning']
+    if i['r'].startswith('huggingface/') and 'Hugging Face' not in i['g']: i['g'].append('Hugging Face')
+    if p=='SKILL.md' or p=='': i['u']=''
+    del i['p']
+out.sort(key=lambda i:(i['n'].lower()))
+json.dump(out,open(sys.argv[2],'w'),ensure_ascii=False,separators=(',',':'))
+cc=collections.Counter(t for i in out for t in i['g']); print(len(out)); print(cc.most_common())
+print(collections.Counter(i['t'] for i in out))
+import random; random.seed(3)
+for i in random.sample(out,12): print(i['n'],'|',i['g'],'|',i['d'][:90])

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+pipeline/emb-cache.json
+pipeline/model/*.b64.txt
+sem/model.txt
