@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI skills and agents catalog</title>
-<meta name="claude:search" content="A searchable catalog of thousands of individual AI agent skills, Claude Code subagents, plugins and MCP servers taken from dozens of original GitHub repositories, plus a shelf of the source repos. Describe a task in plain words for meaning-based search, or filter by technology such as Python, React, AWS, databases or testing, by type and by source repo. Deep blue title band, technology facets drawn as count bars, and a dense results list. Also a skills directory, agent marketplace index or awesome list.">
+<meta name="claude:search" content="A searchable catalog of thousands of individual AI agent skills, Claude Code subagents, plugins and MCP servers taken from dozens of original GitHub repositories, plus a shelf of the source repos. Describe a task in plain words for meaning-based search, match skills to your own project from a GitHub repo or dependency file, or filter by technology, by the coding agent an item works in, by type and by source repo; every search has a shareable link. Deep blue title band, technology facets drawn as count bars, and a dense results list. Also a skills directory, agent marketplace index or awesome list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +114,32 @@ footer p{max-width:70em;margin:0 0 8px}
 .cd{color:var(--mute);margin:-4px 0 12px}
 body.lock{overflow:hidden}
 [hidden]{display:none!important}
+.pbtn{font:600 15px "Red Hat Text",sans-serif;min-height:52px;padding:0 18px;border-radius:6px;border:0;background:var(--mag);color:#fff;cursor:pointer}
+.pbtn[aria-expanded=true]{background:#fff;color:var(--mag)}
+.proj{background:#132a63;border-radius:8px;padding:18px clamp(14px,2vw,22px);margin-top:16px;display:grid;gap:10px}
+.proj.drag{outline:3px dashed #fff;outline-offset:-6px}
+.proj h2{font-size:22px}
+.proj p{margin:0;color:#c9d3ec;font-size:15px}
+.proj form,.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.proj input[type=url]{flex:1 1 280px;font:16px "Red Hat Text",sans-serif;min-height:46px;padding:0 12px;border-radius:6px;border:0;background:#fff;color:#0b1424}
+.proj textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border-radius:6px;border:0;background:#fff;color:#0b1424;resize:vertical}
+.proj label{font-size:14px;color:#c9d3ec}
+.pb{font:600 14px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff;background:#fff;color:#0b1f4b;cursor:pointer;display:inline-flex;align-items:center}
+.pb.ghost{background:transparent;color:#fff;border-color:#5a6fa8}
+.pb:focus-within{outline:3px solid var(--mag);outline-offset:2px}
+#pMsg{font-size:14px;color:#fff}
+#pMsg.err{color:#ffb3cb}
+.fit{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--mag);border-radius:5px;padding:12px 14px;margin-bottom:12px;display:grid;gap:8px}
+.fit h2{font-size:18px}
+.fit .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.fit .row>span{color:var(--mute);margin-right:4px}
+.chip{font:600 13px "Red Hat Text",sans-serif;min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip i{font-style:normal;color:var(--mute);font-weight:500}
+.chip:hover{border-color:var(--mag)}
+.why{font-size:13px;color:var(--mag);margin:-2px 0 6px;font-weight:600}
+.tnote{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.share{font:600 14px "Red Hat Text",sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+#shareOut{flex:1 1 100%;font:13px ui-monospace,Menlo,monospace;min-height:36px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side details:not([open]){padding:4px 0}}
 @media(max-width:480px){.tabs{width:100%}.tab{flex:1}}
 </style>
@@ -124,9 +150,17 @@ body.lock{overflow:hidden}
   <p id="sub">Type what you want to do in plain words, or filter by technology. Click any item for its contents, install command and similar items. Pulled from inside 44 original GitHub repos on 11 Dec 2026. Same-named copies across repos are merged into one entry under the original source.</p>
   <div class="searchrow">
     <input id="q" type="search" placeholder="Describe your task, e.g. make my React app faster" aria-label="Describe a task or search">
-    <div class="tabs" role="tablist"><button class="tab" role="tab" id="t-items" aria-selected="true">Skills &amp; agents</button><button class="tab" role="tab" id="t-repos" aria-selected="false">Source repos</button></div>
+    <button class="pbtn" id="pOpen" aria-expanded="false" aria-controls="proj">Match my project</button><div class="tabs" role="tablist"><button class="tab" role="tab" id="t-items" aria-selected="true">Skills &amp; agents</button><button class="tab" role="tab" id="t-repos" aria-selected="false">Source repos</button></div>
   </div>
   <div class="ex" aria-label="Example tasks"><span>Try:</span><button data-ex="make my React app faster">make my React app faster</button><button data-ex="review a pull request for security">review a pull request for security</button><button data-ex="turn a spreadsheet into slides">turn a spreadsheet into slides</button><button data-ex="fine-tune a model on Hugging Face">fine-tune a model on Hugging Face</button><button data-ex="edit a YouTube video">edit a YouTube video</button></div>
+  <section class="proj" id="proj" aria-labelledby="pH" hidden>
+   <h2 id="pH">Find skills that fit your project</h2>
+   <p>Give a public GitHub repo, or paste or drop your dependency files: package.json, requirements.txt, pyproject.toml, go.mod, Cargo.toml, Gemfile, composer.json, pom.xml, build.gradle, pubspec.yaml or a Dockerfile. Files are read in your browser and never uploaded; a repo link is read through GitHub's public API.</p>
+   <form id="pForm"><input id="pUrl" type="url" placeholder="https://github.com/owner/repo" aria-label="Public GitHub repo link"><button class="pb" type="submit">Read repo</button></form>
+   <label for="pTxt">Or paste one or more files</label>
+   <textarea id="pTxt" rows="5" placeholder='{"dependencies": {"next": "15.1.0", "@prisma/client": "6.2.0", "stripe": "17.5.0"}}'></textarea>
+   <div class="prow"><button class="pb" id="pGo" type="button">Match pasted text</button><label class="pb ghost">Choose files<input id="pFile" type="file" multiple hidden></label><button class="pb ghost" id="pEx" type="button">Try an example</button><span id="pMsg" role="status"></span></div>
+  </section>
   <div class="types" id="types"></div>
 </div></header>
 
@@ -134,7 +168,8 @@ body.lock{overflow:hidden}
  <div class="wrap main" id="vItems">
   <aside class="side" id="side" aria-label="Filters"></aside>
   <section>
-    <div class="bar2"><span class="count" id="count">Loading…</span><span class="semst" id="semst"></span><select id="sort" aria-label="Sort results"><option value="rel">Best match</option><option value="stars">Most repo stars</option><option value="az">A to Z</option></select><span id="active" style="display:contents"></span></div>
+    <div class="bar2"><span class="count" id="count">Loading…</span><span class="semst" id="semst"></span><select id="sort" aria-label="Sort results"><option value="rel">Best match</option><option value="stars">Most repo stars</option><option value="az">A to Z</option></select><button class="share" id="share" type="button">Copy link to these results</button><span id="active" style="display:contents"></span></div>
+    <div class="fit" id="fit" hidden></div>
     <div class="res" id="res"><div class="load" id="load">Loading the catalog…</div></div>
     <button class="more" id="more" hidden>Show more</button>
   </section>
@@ -145,7 +180,7 @@ body.lock{overflow:hidden}
 <div id="shade" hidden></div>
 <aside id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden><button id="dClose" aria-label="Close details">✕</button><div id="dBody"></div></aside>
 <footer class="band"><div class="wrap">
-  <p><b>How this was made.</b> Each repo was cloned and every SKILL.md, subagent file, plugin manifest and MCP server folder was read. Technology tags are scored from each item's name, description and file content, so a few may still be off. Task search blends two signals: how well an item's name, tags and description match your words and related terms, and how close its meaning is to your request, using the small all-MiniLM-L6-v2 language model, which runs inside your browser (about 40 MB, downloaded the first time you search). Similar items are picked by the same model. Translated copies and per-tool duplicates (.cursor, .kiro and similar folders) were dropped.</p>
+  <p><b>How this was made.</b> Each repo was cloned and every SKILL.md, subagent file, plugin manifest and MCP server folder was read. Technology tags are scored from each item's name, description and file content, so a few may still be off. Task search blends two signals: how well an item's name, tags and description match your words and related terms, and how close its meaning is to your request, using the small all-MiniLM-L6-v2 language model, which runs inside your browser (about 40 MB, downloaded the first time you search). Similar items are picked by the same model. Translated copies and per-tool duplicates (.cursor, .kiro and similar folders) were dropped. <b>Works in</b> is read from each item's format: SKILL.md skills follow the open Agent Skills format and MCP is an open protocol, so both work in every agent listed; plugins and agents/*.md subagents are Claude Code formats, and .agent.md files are GitHub Copilot agents. <b>Match my project</b> reads the languages, file layout and dependency names of a repo or of files you paste, maps them to the technology tags, and ranks items by fit, using only library names the catalog itself mentions.</p>
   <p><b>Not covered:</b> sickn33/agentic-awesome-skills and other aggregators that mostly re-host other people's skills, the awesome lists (they hold links, not skills), the agent frameworks (they are libraries), and the hosted MCP servers listed in punkpeye/awesome-mcp-servers. From imDev2023/agent-skills-index, only original, maintained skill and agent repos were added; self-hosted apps, local models and general dev tools were left out.</p>
   <p><b>Before installing:</b> skills and plugins run with your agent's permissions. Read the files first.</p>
 </div></footer>
@@ -264,7 +299,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const k=s=>s>=1000?(s/1000).toFixed(s>=100000?0:1)+"k":String(s);
 const $=id=>document.getElementById(id);
 const STARS=Object.fromEntries(R.map(r=>[r.n,r]));
-let ITEMS=[],st={q:"",types:new Set(),tags:new Set(),repo:"",n:60,sort:"rel"},open0=new Set(["Languages & frameworks"]);
+let ITEMS=[],st={q:"",types:new Set(),tags:new Set(),tools:new Set(),repo:"",n:60,sort:"rel"},open0=new Set(["Languages & frameworks"]);
 try{const s=JSON.parse(localStorage.getItem("cat-open")||"null");if(s)open0=new Set(s)}catch(e){}
 
 /* ---- task search: tokens, light stemming, synonyms, BM25 over name, tags, description ---- */
@@ -334,6 +369,7 @@ const score=(i,w)=>{let s=0;const{df,avg,N}=IDX;for(const[t,wt]of w){let tf=i._f
 const match=(i,skip)=>{
  if(skip!=="type"&&st.types.size&&!st.types.has(i.t))return false;
  if(st.repo&&i.r!==st.repo)return false;
+ if(skip!=="tool"&&st.tools.size&&!i._w.some(t=>st.tools.has(t)))return false;
  for(const t of st.tags)if(!i.g.includes(t))return false;
  return true};
 const concepts=q=>tok(q).map(t=>{const s=new Set([t]);for(const[a,b]of SYN)if(a.includes(t))b.forEach(x=>s.add(x));return[...s]});
@@ -361,7 +397,7 @@ const semQuery=async q=>{if(!SEM.emb||SEM.cos.has(q))return;SEM.cos.set(q,null);
  try{const[v]=await SEM.emb([q]),V=SEM.V,N=ITEMS.length,c=new Float32Array(N);
   for(let j=0;j<N;j++){let s=0;const o=j*384;for(let d=0;d<384;d++)s+=V[o+d]*v[d];c[j]=s/SEM.NR[j]}
   const srt=[...c].sort((a,b)=>b-a);SEM.cos.set(q,{c,top:srt[0],fl:Math.max(.12,srt[Math.min(199,N-1)])});if(st.q===q){const n=st.n;draw();st.n=n}}catch(e){SEM.cos.delete(q)}};
-const results=skip=>{const base=ITEMS.filter(i=>match(i,skip));if(!st.q)return base;
+const results0=skip=>{const base=ITEMS.filter(i=>match(i,skip));if(!st.q)return base;
  const w=expand(st.q);const cs=concepts(st.q);
  const out=[];if(w.size)for(const i of base){let s=score(i,w);if(s>0){const cov=cs.filter(c=>c.some(t=>hasTok(i,t))).length/cs.length;i._s=s*(.25+1.75*cov*cov);out.push(i)}}
  const sm=SEM.cos.get(st.q);if(!sm){if(SEM.emb)semQuery(st.q);else if(st.q.length>2)ensureSem();return w.size?out:base}
@@ -371,25 +407,210 @@ const results=skip=>{const base=ITEMS.filter(i=>match(i,skip));if(!st.q)return b
  for(const i of base)if(!inn.has(i)&&c[i._i]>=thr){i._s=0;out.push(i)}
  for(const i of out){const m=Math.max(0,(c[i._i]-fl)/(top-fl));i._s=(1-ws)*i._s/mx+ws*m*m}
  return out};
+/* ---- which coding agents an item works in, read from its format ----
+   SKILL.md is the open Agent Skills format and MCP is an open protocol, so both work in every agent below.
+   Plugins (.claude-plugin) and agents/*.md subagents are Claude Code formats; *.agent.md files are GitHub Copilot custom agents. */
+const TOOLS=[["claude-code","Claude Code"],["codex","Codex"],["cursor","Cursor"],["gemini-cli","Gemini CLI"],["github-copilot","GitHub Copilot"],["opencode","OpenCode"]];
+const TOOLN=Object.fromEntries(TOOLS),ALLT=TOOLS.map(t=>t[0]);
+const worksIn=i=>i.t==="Skill"||i.t==="MCP server"?ALLT:/\.agent\.md$/.test(i.u)?["github-copilot"]:["claude-code"];
+
+/* ---- match my project: detect the stack from a repo or dependency files, then rank items by fit ---- */
+let FIT=null; // {src, tags:[[tag,weight]], libs:[token]}
+const LANG={Python:"Python",TypeScript:"TypeScript & Node",JavaScript:"TypeScript & Node",Go:"Go",Rust:"Rust",Java:"Java & Kotlin",Kotlin:"Java & Kotlin","C#":"C# & .NET","F#":"C# & .NET",PHP:"PHP & Laravel",Blade:"PHP & Laravel",Ruby:"Ruby & Rails",Swift:"Swift & iOS","Objective-C":"Swift & iOS",Dart:"Mobile & Flutter",C:"C, C++ & embedded","C++":"C, C++ & embedded",HTML:"Frontend & CSS",CSS:"Frontend & CSS",SCSS:"Frontend & CSS",Vue:"Vue, Angular, Svelte",Svelte:"Vue, Angular, Svelte",Astro:"Vue, Angular, Svelte",HCL:"Terraform & IaC",Dockerfile:"Docker & Kubernetes",Shell:"DevOps & CI/CD","Jupyter Notebook":"Data & analytics",R:"Data & analytics",Julia:"Science & research",Solidity:"Blockchain & web3",GDScript:"Game dev",ShaderLab:"Game dev",TeX:"Docs, PDF & Office",MDX:"Docs, PDF & Office"};
+const DEP=[
+ [/^(react|react-dom|next|gatsby|@remix-run\/.+|react-router(-dom)?|@tanstack\/react-.+)$/,"React & Next.js"],
+ [/^(react-native|expo|flutter|@capacitor\/core|@ionic\/.+)$/,"Mobile & Flutter"],
+ [/^(vue|nuxt|@angular\/core|svelte|@sveltejs\/kit|solid-js|astro)$/,"Vue, Angular, Svelte"],
+ [/^(tailwindcss|sass|postcss|styled-components|@emotion\/react|bootstrap|@mui\/material|@chakra-ui\/react|@radix-ui\/.+|framer-motion|motion|@shadcn\/ui)$/,"Frontend & CSS"],
+ [/^(storybook|@storybook\/.+|@radix-ui\/.+|@mui\/material|framer-motion|lucide-react)$/,"Design & UI/UX"],
+ [/^(typescript|express|fastify|koa|@nestjs\/core|hono|vite|webpack|esbuild|bun-types|@types\/node)$/,"TypeScript & Node"],
+ [/^(express|fastify|koa|@nestjs\/core|hono|graphql|@apollo\/.+|@trpc\/.+|fastapi|flask|django|djangorestframework|starlette|uvicorn|gin|echo|fiber|chi|axum|actix-web|rocket|spring-boot.*|spring-web.*|laravel\/framework|rails|sinatra|grpcio|@grpc\/.+)$/,"APIs & backend"],
+ [/^(django|flask|fastapi|pydantic|numpy|pandas|poetry)$/,"Python"],
+ [/^(prisma|@prisma\/client|drizzle-orm|typeorm|sequelize|mongoose|mongodb|pg|postgres|postgresql|mysql2?|mariadb|sqlite3|better-sqlite3|redis|ioredis|knex|kysely|sqlalchemy|psycopg2?(-binary)?|psycopg|asyncpg|alembic|gorm|diesel|sqlx|@supabase\/supabase-js|supabase|neo4j.*|elasticsearch|duckdb)$/,"Databases & SQL"],
+ [/^(pandas|numpy|polars|matplotlib|seaborn|plotly|scipy|jupyter|jupyterlab|notebook|dask|pyspark|duckdb|d3|chart\.js|recharts|echarts|streamlit|dbt-core|apache-airflow)$/,"Data & analytics"],
+ [/^(openai|anthropic|@anthropic-ai\/sdk|langchain.*|@langchain\/.+|llama-index.*|llama_index|ai|@ai-sdk\/.+|ollama|litellm|tiktoken|instructor|dspy.*|chromadb|pinecone.*|@pinecone-database\/.+|weaviate.*|qdrant.*|faiss.*|torch|tensorflow|keras|jax|scikit-learn|sklearn|xgboost|lightgbm|onnxruntime.*|google-generativeai|@google\/genai|google-genai)$/,"AI, LLM & prompts"],
+ [/^(langgraph|@langchain\/langgraph|crewai|autogen.*|pyautogen|@modelcontextprotocol\/sdk|mcp|fastmcp|claude-agent-sdk|@anthropic-ai\/claude-agent-sdk|openai-agents|@openai\/agents|smolagents|pydantic-ai|@mastra\/core|mastra|google-adk|letta|mem0ai)$/,"Agent workflows & memory"],
+ [/^(@modelcontextprotocol\/sdk|mcp|fastmcp)$/,"MCP"],
+ [/^(transformers|datasets|huggingface[-_]hub|@huggingface\/.+|diffusers|accelerate|peft|trl|gradio|sentence-transformers|tokenizers|smolagents|evaluate|safetensors)$/,"Hugging Face"],
+ [/^(jest|vitest|mocha|chai|cypress|@playwright\/test|playwright|puppeteer|@testing-library\/.+|pytest.*|hypothesis|nose2?|rspec.*|minitest|phpunit\/phpunit|pestphp\/pest|junit.*|mockito.*|testify|tox|nox|coverage|selenium|supertest|msw)$/,"Testing & QA"],
+ [/^(eslint|prettier|ruff|black|flake8|pylint|mypy|pyright|rubocop|golangci-lint|@biomejs\/biome|husky|lint-staged)$/,"Code review & refactoring"],
+ [/^(aws-sdk|@aws-sdk\/.+|boto3|botocore|aws-cdk-lib|aws-cdk|serverless|aws-amplify|@aws-amplify\/.+|aws-lambda.*)$/,"AWS"],
+ [/^(@azure\/.+|azure-.+)$/,"Azure"],
+ [/^(firebase|firebase-admin|firebase-functions|@google-cloud\/.+|google-cloud-.+|@firebase\/.+)$/,"Google Cloud & Firebase"],
+ [/^(docker|dockerode|kubernetes|@kubernetes\/client-node)$/,"Docker & Kubernetes"],
+ [/^(stripe|@stripe\/.+|@lemonsqueezy\/.+|posthog.*|mixpanel.*|@segment\/.+)$/,"Business & product"],
+ [/^(ethers|web3|viem|wagmi|hardhat|@openzeppelin\/.+|@solana\/.+|solana)$/,"Blockchain & web3"],
+ [/^(remotion|@remotion\/.+|fluent-ffmpeg|ffmpeg-python|moviepy|opencv-python|sharp|pillow)$/,"Video & media"],
+ [/^(phaser|pygame|three|@react-three\/fiber|babylonjs|pixi\.js|bevy|godot.*|raylib.*)$/,"Game dev"],
+ [/^(helmet|bcrypt|bcryptjs|jsonwebtoken|jose|passport|next-auth|@auth\/.+|@clerk\/.+|cryptography|pyjwt|authlib|argon2.*|django-allauth)$/,"Security"],
+ [/^(@sentry\/.+|sentry-sdk|pino|winston|loguru|prom-client|prometheus-client|@opentelemetry\/.+|opentelemetry-.+|dd-trace|ddtrace|lighthouse|web-vitals)$/,"Debugging & performance"],
+ [/^(next-seo|next-sitemap|react-helmet(-async)?|@next\/third-parties)$/,"SEO & marketing"],
+ [/^(docx|pdfkit|pdf-lib|pdfjs-dist|reportlab|python-docx|openpyxl|xlsx|exceljs|pptxgenjs|python-pptx|pypdf.*|pdfplumber|mkdocs.*|sphinx|@docusaurus\/core|nextra|typedoc)$/,"Docs, PDF & Office"],
+ [/^(biopython|rdkit|astropy|scanpy|sympy|pymc|statsmodels)$/,"Science & research"],
+ [/^(laravel\/.+|symfony\/.+|livewire\/.+)$/,"PHP & Laravel"],[/^(rails|sinatra|devise|sidekiq)$/,"Ruby & Rails"],
+ [/^(spring-.+|kotlin-stdlib.*|ktor-.+)$/,"Java & Kotlin"]];
+const FILES=[
+ [/(^|\/)(package\.json|tsconfig[\w.-]*\.json|deno\.jsonc?|bun\.lockb?)$/,"TypeScript & Node"],
+ [/(^|\/)(requirements[\w.-]*\.txt|pyproject\.toml|setup\.py|Pipfile|environment\.ya?ml)$/,"Python"],
+ [/(^|\/)go\.mod$/,"Go"],[/(^|\/)Cargo\.toml$/,"Rust"],[/(^|\/)(pom\.xml|build\.gradle(\.kts)?)$/,"Java & Kotlin"],
+ [/\.(csproj|sln|fsproj)$/,"C# & .NET"],[/(^|\/)composer\.json$/,"PHP & Laravel"],[/(^|\/)Gemfile$/,"Ruby & Rails"],
+ [/(^|\/)(Package\.swift|Podfile)$|\.xcodeproj\//,"Swift & iOS"],[/(^|\/)pubspec\.yaml$/,"Mobile & Flutter"],
+ [/(^|\/)(CMakeLists\.txt|platformio\.ini)$/,"C, C++ & embedded"],
+ [/(^|\/)(Dockerfile[\w.-]*|docker-compose[\w.-]*\.ya?ml|compose\.ya?ml|Chart\.yaml)$|(^|\/)(k8s|kubernetes|helm)\//,"Docker & Kubernetes"],
+ [/\.tf$|(^|\/)Pulumi\.yaml$/,"Terraform & IaC"],
+ [/^\.github\/workflows\/|(^|\/)(\.gitlab-ci\.yml|Jenkinsfile|azure-pipelines\.yml|vercel\.json|netlify\.toml)$|^\.circleci\//,"DevOps & CI/CD"],
+ [/^\.github\//,"Git & GitHub"],
+ [/(^|\/)(serverless\.ya?ml|cdk\.json|samconfig\.toml)$|^amplify\//,"AWS"],
+ [/(^|\/)(firebase\.json|cloudbuild\.ya?ml)$/,"Google Cloud & Firebase"],
+ [/\.(sql|prisma)$|(^|\/)(migrations|alembic)\//,"Databases & SQL"],
+ [/\.ipynb$/,"Data & analytics"],
+ [/(^|\/)(SKILL\.md|CLAUDE\.md|AGENTS\.md|\.mcp\.json)$|^\.(claude|cursor)\//,"Agent workflows & memory"],
+ [/(^|\/)project\.godot$|^ProjectSettings\//,"Game dev"],[/\.sol$/,"Blockchain & web3"],
+ [/(^|\/)(mkdocs\.yml|docusaurus\.config\.[jt]s)$/,"Docs, PDF & Office"],
+ [/(^|\/)(tests?|__tests__|e2e|cypress)\/|\.(test|spec)\.[jt]sx?$|_test\.go$|(^|\/)test_[\w]+\.py$/,"Testing & QA"],
+ [/(^|\/)(openapi|swagger)\.(ya?ml|json)$/,"APIs & backend"],
+ [/\.(scss|css)$/,"Frontend & CSS"],[/\.[jt]sx$/,"React & Next.js"],[/\.(vue|svelte)$/,"Vue, Angular, Svelte"]];
+const MANI=/^(package\.json|requirements[\w.-]*\.txt|pyproject\.toml|Pipfile|setup\.py|go\.mod|Cargo\.toml|Gemfile|composer\.json|pom\.xml|build\.gradle(\.kts)?|pubspec\.yaml|Dockerfile|docker-compose\.ya?ml|compose\.ya?ml|environment\.ya?ml)$/;
+const GENERIC=new Set("client core types type dom cli sdk api js node plugin plugins config utils util tools dev server common lib react python typ admin typescript javascript hatchl setuptool wheel binary extra extras async loader runtime parser test kit ui web app http next env dotenv".split(" "));
+/* dependency names from one file; name may be "" for pasted text, then the format is sniffed */
+const parseDeps=(name,text)=>{const out=new Set(),add=d=>{d=String(d).trim().toLowerCase();if(d&&d.length<80)out.add(d)},t=String(text||"");
+ const base=(name||"").split("/").pop();
+ const json=()=>{try{const j=JSON.parse(t);for(const k of["dependencies","devDependencies","peerDependencies","optionalDependencies","require","require-dev"])Object.keys(j[k]||{}).forEach(add);return true}catch(e){return false}};
+ const reqs=s=>s.split(/\r?\n/).forEach(l=>{l=l.replace(/#.*/,"").trim();if(!l||l.startsWith("-"))return;const m=l.match(/^([A-Za-z0-9][\w.\-]*)(\[[^\]]*\])?\s*([<>=~!;@ ]|$)/);if(m)add(m[1])});
+ const toml=()=>{let sec="";t.split(/\r?\n/).forEach(l=>{const h=l.match(/^\s*\[+([^\]]+)\]+/);if(h){sec=h[1];return}
+   if(/dependencies|dev-dependencies|build-dependencies/.test(sec)){const m=l.match(/^\s*([A-Za-z0-9][\w.\-]*)\s*=/);if(m&&m[1]!=="python")add(m[1])}});
+  for(const m of t.matchAll(/(?:dependencies|requires)\s*=\s*\[([\s\S]*?)\]/g))for(const q of m[1].matchAll(/["']([A-Za-z0-9][\w.\-]*)/g))add(q[1])};
+ const gomod=()=>{for(const m of t.matchAll(/^\s*(?:require\s+)?([\w.\-]+\.[a-z]{2,}\/[\w.\-\/]+)\s+v\d/gm)){const p=m[1].split("/");add(p[p.length-1].replace(/^v\d+$/,"")||p[p.length-2])}};
+ const gem=()=>{for(const m of t.matchAll(/^\s*gem\s+["']([^"']+)/gm))add(m[1])};
+ const pom=()=>{for(const m of t.matchAll(/<artifactId>\s*([\w.\-]+)\s*<\/artifactId>/g))add(m[1]);for(const m of t.matchAll(/["']([\w.\-]+):([\w.\-]+)(?::[\w.\-]+)?["']/g))add(m[2])};
+ const pubspec=()=>{let on=false;t.split(/\r?\n/).forEach(l=>{if(/^(dependencies|dev_dependencies):/.test(l)){on=true;return}if(/^\S/.test(l))on=false;const m=l.match(/^\s{2}([a-z][\w]*):/);if(on&&m)add(m[1])})};
+ const docker=()=>{for(const m of t.matchAll(/^\s*FROM\s+(?:--\S+\s+)?([\w.\-\/]+)/gim))add(m[1].split("/").pop());for(const m of t.matchAll(/^\s*image:\s*["']?([\w.\-\/]+)/gim))add(m[1].split("/").pop())};
+ const setup=()=>{const m=t.match(/install_requires\s*=\s*\[([\s\S]*?)\]/);if(m)for(const q of m[1].matchAll(/["']([A-Za-z0-9][\w.\-]*)/g))add(q[1])};
+ if(/\.json$/i.test(base))json();
+ else if(/^requirements.*\.txt$/i.test(base))reqs(t);
+ else if(/\.toml$/i.test(base)||base==="Pipfile")toml();
+ else if(base==="go.mod")gomod();else if(base==="Gemfile")gem();
+ else if(/^(pom\.xml|build\.gradle(\.kts)?)$/.test(base))pom();
+ else if(base==="pubspec.yaml")pubspec();
+ else if(/^(Dockerfile|docker-compose.*|compose\.ya?ml)/.test(base))docker();
+ else if(base==="setup.py")setup();
+ else if(/environment\.ya?ml$/.test(base))t.split(/\r?\n/).forEach(l=>{const m=l.match(/^\s*-\s*([A-Za-z][\w.\-]*)/);if(m)add(m[1])});
+ else{ /* pasted text: sniff, and also accept a plain list of names */
+  if(/^\s*\{/.test(t)&&json()){} else{
+   if(/^\s*\[(project|tool\.poetry|package|dependencies|workspace)/m.test(t))toml();
+   if(/^module\s+\S+/m.test(t))gomod();
+   if(/^\s*gem\s+["']/m.test(t))gem();
+   if(/<artifactId>|implementation\s*\(?["']/.test(t))pom();
+   if(/^\s*FROM\s+\S+/im.test(t))docker();
+   if(/install_requires/.test(t))setup();
+   if(!out.size)reqs(t.replace(/[,;]+/g,"\n"))}}
+ return [...out]};
+/* turn languages (bytes per language), file paths and parsed files into a weighted tag profile and library words */
+const lt=l=>tok(l)[0]||l;
+const buildFit=(src,langs,paths,files)=>{const w=new Map(),bump=(t,v)=>w.set(t,Math.min(2.4,(w.get(t)||0)+v));
+ const tot=Object.values(langs||{}).reduce((a,b)=>a+b,0);
+ for(const[l,b]of Object.entries(langs||{})){const sh=b/tot,t=LANG[l];if(t&&sh>=.04)bump(t,.5+1.3*sh)}
+ const seen=new Set();for(const p of paths||[])for(const[re,t]of FILES)if(!seen.has(t)&&re.test(p)){seen.add(t);bump(t,.6)}
+ const deps=new Set();for(const[n,txt]of files||[])parseDeps(n,txt).forEach(d=>deps.add(d));
+ const hits=new Map();for(const d of deps)for(const[re,t]of DEP)if(re.test(d))hits.set(t,(hits.get(t)||0)+1);
+ for(const[t,n]of hits)bump(t,.7+.35*Math.min(3,n-1));
+ const mx=Math.max(0,...w.values());
+ const tags=[...w].filter(([,v])=>v>=mx*.25).sort((a,b)=>b[1]-a[1]).slice(0,9).map(([t,v])=>[t,Math.round(v/mx*100)/100]);
+ /* library words: only names the catalog itself mentions, and not ones that are everywhere */
+ const libs=[],lim=IDX.N*.06;
+ /* a scoped package counts by its scope (@prisma/client -> prisma); an unscoped one only when its name is one word (zod, stripe) */
+ for(const d of deps){const sc=d.match(/^@([^/]+)\//),nm=(sc?sc[1]:d).replace(/(-?ui|-?js|hq|labs|-dev|-io)$/,"").replace(/[-_.]?js$/,"");const ts=tok(nm.replace(/[-_.\/]+/g," "));
+  if(ts.length!==1)continue;const x=ts[0];if(x.length<3||GENERIC.has(x)||libs.some(l=>lt(l)===x))continue;const n=IDX.df.get(x)||0;if(n>=1&&n<=lim)libs.push(nm.replace(/[^a-z0-9#+.]/g,""))}
+ libs.sort((a,b)=>(IDX.df.get(lt(a))||0)-(IDX.df.get(lt(b))||0));
+ return {src,tags,libs:libs.slice(0,12),deps:deps.size}};
+const fitScore=i=>{let s=0,why=[];
+ for(const[t,wt]of FIT.tags){const pos=i.g.indexOf(t);if(pos>=0){s+=wt/(1+.35*pos);why.push(t)}}
+ s/=Math.sqrt(Math.max(1,i.g.length))*.6+.4;
+ const libHit=FIT.libs.filter(l=>i._f.has(lt(l)));
+ i._why=why;i._libs=libHit;return s};
+const applyFit=rows=>{if(!FIT||!FIT.tags.length&&!FIT.libs.length)return rows;
+ const lw=FIT.libs.length?new Map(FIT.libs.map(l=>[lt(l),1])):null,out=[];
+ for(const i of rows){const t=fitScore(i),l=lw?score(i,lw):0;if(t<=0&&l<=0)continue;i._ft=t;i._fl=l;out.push(i)}
+ const mt=Math.max(1e-9,...out.map(i=>i._ft)),ml=Math.max(1e-9,...out.map(i=>i._fl)),mq=st.q?Math.max(1e-9,...out.map(i=>i._s||0)):1;
+ for(const i of out){const star=Math.log10((STARS[i.r]?.s||1000))/60;let f=(lw?.62:1)*i._ft/mt+(lw?.38*i._fl/ml:0)+star;i._s=st.q?.5*(i._s||0)/mq+.5*f:f}
+ /* spread the top of the list across the detected technologies instead of 60 items of the strongest one */
+ out.sort((a,b)=>b._s-a._s);const used=new Map();
+ for(const i of out.slice(0,400)){const k=i._why[0]||i._libs[0]||"";const n=used.get(k)||0;i._s/=1+.08*n;used.set(k,n+1)}
+ return out};
+const PEX=`{
+  "name": "shop-demo",
+  "dependencies": {
+    "next": "15.1.0", "react": "19.0.0", "@prisma/client": "6.2.0",
+    "stripe": "17.5.0", "tailwindcss": "4.0.0", "next-auth": "5.0.0"
+  },
+  "devDependencies": { "typescript": "5.7.0", "@playwright/test": "1.49.0", "eslint": "9.17.0" }
+}`;
+const pMsg=(t,err)=>{const e=$("pMsg");e.textContent=t;e.classList.toggle("err",!!err)};
+const startFit=f=>{if(!f.tags.length&&!f.libs.length){pMsg("No known technologies found in that. Try package.json, requirements.txt or another file from the list.",true);return}
+ FIT=f;st.sort="rel";$("sort").value="rel";show("items");pMsg(`Found ${f.tags.length} technologies${f.libs.length?" and "+f.libs.length+" libraries":""}.`);reset();$("vItems").scrollIntoView({behavior:"smooth"})};
+const gh=async p=>{const r=await fetch("https://api.github.com/"+p,{headers:{Accept:"application/vnd.github+json"}});
+ if(r.status===403||r.status===429)throw new Error("limit");if(r.status===404)throw new Error("missing");if(!r.ok)throw new Error("http "+r.status);return r.json()};
+const readRepo=async url=>{const m=url.trim().match(/github\.com[/:]([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/?#]|$)/i)||url.trim().match(/^([\w.-]+)\/([\w.-]+)$/);
+ if(!m){pMsg("That doesn't look like a GitHub repo link. Use https://github.com/owner/repo.",true);return}
+ const [o,r]=[m[1],m[2]];pMsg(`Reading ${o}/${r} on GitHub…`);
+ try{const meta=await gh(`repos/${o}/${r}`),br=meta.default_branch,enc=s=>s.split("/").map(encodeURIComponent).join("/");
+  const [langs,tree]=await Promise.all([gh(`repos/${o}/${r}/languages`),gh(`repos/${o}/${r}/git/trees/${encodeURIComponent(br)}?recursive=1`)]);
+  const paths=(tree.tree||[]).filter(x=>x.type==="blob").map(x=>x.path);
+  const want=paths.filter(p=>MANI.test(p.split("/").pop())&&p.split("/").length<=3&&!/(^|\/)(node_modules|vendor|examples?|fixtures|tests?|docs)\//.test(p)).sort((a,b)=>a.split("/").length-b.split("/").length).slice(0,10);
+  pMsg(`Reading ${want.length} dependency file${want.length===1?"":"s"} from ${o}/${r}…`);
+  const txt=await Promise.all(want.map(p=>fetch(`https://raw.githubusercontent.com/${o}/${r}/${enc(br)}/${enc(p)}`).then(x=>x.ok?x.text():"",()=>"")));
+  startFit(buildFit(`${meta.full_name||o+"/"+r}`,langs,paths,want.map((p,j)=>[p,txt[j]])));
+ }catch(e){pMsg(e.message==="limit"?"GitHub's limit for anonymous lookups (60 an hour) is used up. Paste or drop the files instead.":e.message==="missing"?"That repo was not found or is private. For a private repo, paste or drop its files instead.":"Couldn't reach GitHub from this page. Paste or drop your files instead (in the Claude preview, outside connections are blocked; the public site can read repo links).",true)}};
+const readFiles=async list=>{const fs=[...list].slice(0,20);if(!fs.length)return;const files=await Promise.all(fs.map(async f=>[f.name,f.size<2e6?await f.text():""]));
+ startFit(buildFit(fs.length===1?fs[0].name:`${fs.length} files`,null,fs.map(f=>f.name),files))};
+
+/* ---- shareable links: query, filters and project match live in the URL's query string ---- */
+const SITE="https://ivansegrt.github.io/original-agent-skills/";
+const toParams=()=>{const p=new URLSearchParams();if(st.q)p.set("q",st.q);st.types.forEach(t=>p.append("type",t));st.tags.forEach(t=>p.append("tag",t));
+ if(st.tools.size)p.set("tool",[...st.tools].join(","));if(st.repo)p.set("repo",st.repo);if(st.sort!=="rel")p.set("sort",st.sort);
+ if(FIT){FIT.tags.forEach(([t,w])=>p.append("fit",w===1?t:t+"*"+w));if(FIT.libs.length)p.set("lib",FIT.libs.join(","));if(FIT.src)p.set("from",FIT.src)}
+ return p.toString().replace(/%2C/gi,",").replace(/%2F/gi,"/")};
+const fromParams=s=>{const p=new URLSearchParams(s),tags=new Set(GROUPS.flatMap(g=>g[1]));
+ st.q=(p.get("q")||"").slice(0,200);$("q").value=st.q;
+ p.getAll("type").forEach(t=>{if(TYPES.some(x=>x[0]===t))st.types.add(t)});
+ p.getAll("tag").forEach(t=>{if(tags.has(t))st.tags.add(t)});
+ (p.get("tool")||"").split(",").forEach(t=>{if(TOOLN[t])st.tools.add(t)});
+ const rp=p.get("repo");if(rp&&ITEMS.some(i=>i.r===rp))st.repo=rp;
+ const so=p.get("sort");if(so==="stars"||so==="az"){st.sort=so;$("sort").value=so}
+ const ft=p.getAll("fit").map(x=>{const[t,w]=x.split("*");return[t,Math.min(1,Math.max(.05,+w||1))]}).filter(([t])=>tags.has(t)).slice(0,12);
+ const lb=(p.get("lib")||"").split(",").map(x=>x.trim().toLowerCase()).filter(x=>/^[a-z0-9#+.]{2,40}$/.test(x)).slice(0,12);
+ if(ft.length||lb.length)FIT={src:(p.get("from")||"").slice(0,100),tags:ft,libs:lb}};
+let urlT;const syncUrl=()=>{clearTimeout(urlT);urlT=setTimeout(()=>{const qs=toParams();try{history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}catch(e){}},250)};
+const shareUrl=()=>{const qs=toParams(),here=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/i.test(location.hostname);return (here?location.origin+location.pathname:SITE)+(qs?"?"+qs:"")};
+const drawFit=()=>{const e=$("fit");if(!FIT){e.hidden=true;e.innerHTML="";return}e.hidden=false;
+ e.innerHTML=`<h2>Ranked for ${esc(FIT.src||"your project")}</h2>
+ <div class="row"><span>Detected</span>${FIT.tags.map(([t,w])=>`<button class="chip" data-unfit="${esc(t)}" title="Remove from the match">${esc(t)} <i>${Math.round(w*100)}% ✕</i></button>`).join("")||"<span>no technologies</span>"}</div>
+ ${FIT.libs.length?`<div class="row"><span>Libraries</span>${FIT.libs.map(l=>`<button class="chip" data-unlib="${esc(l)}" title="Remove from the match">${esc(l)} <i>✕</i></button>`).join("")}</div>`:""}
+ <div class="row"><button class="clear" id="fitEdit">Match another project</button><button class="clear" id="fitX">Stop matching</button></div>`};
+
+const results=skip=>applyFit(results0(skip));
 const drawTypes=()=>{const base=results("type");$("types").innerHTML=TYPES.map(([t,c,l])=>`<button class="ty" data-t="${t}" aria-pressed="${st.types.has(t)}"><i style="background:var(${c})"></i>${l} <b>${base.filter(i=>i.t===t).length}</b></button>`).join("")};
 const drawSide=rows=>{
+ const tr=st.tools.size?results("tool"):rows,tc={};for(const i of tr)for(const t of i._w)tc[t]=(tc[t]||0)+1;const tm=Math.max(1,...Object.values(tc));
  const cnt={};for(const i of rows)for(const g of i.g)cnt[g]=(cnt[g]||0)+1;
  const mx=Math.max(1,...Object.values(cnt));
  const repos=[...new Set(ITEMS.map(i=>i.r))].sort((a,b)=>a.localeCompare(b));
- $("side").innerHTML=GROUPS.map(([g,ts])=>`<details data-g="${esc(g)}"${open0.has(g)?" open":""}><summary>${esc(g)}</summary>${ts.map(t=>{const c=cnt[t]||0,on=st.tags.has(t);return `<button class="f" data-tag="${esc(t)}" aria-pressed="${on}"${!c&&!on?" disabled":""}><em style="width:${(c/mx*100).toFixed(1)}%"></em><span>${esc(t)}</span><b>${c}</b></button>`}).join("")}</details>`).join("")+
+ $("side").innerHTML=`<details open><summary>Works in</summary><p class="tnote">Skills and MCP servers work in all of these. Plugins and most subagents are Claude Code formats; .agent.md agents are for GitHub Copilot.</p>${TOOLS.map(([id,l])=>{const c=tc[id]||0,on=st.tools.has(id);return `<button class="f" data-tool="${id}" aria-pressed="${on}"${!c&&!on?" disabled":""}><em style="width:${(c/tm*100).toFixed(1)}%"></em><span>${esc(l)}</span><b>${c}</b></button>`}).join("")}</details>`+GROUPS.map(([g,ts])=>`<details data-g="${esc(g)}"${open0.has(g)?" open":""}><summary>${esc(g)}</summary>${ts.map(t=>{const c=cnt[t]||0,on=st.tags.has(t);return `<button class="f" data-tag="${esc(t)}" aria-pressed="${on}"${!c&&!on?" disabled":""}><em style="width:${(c/mx*100).toFixed(1)}%"></em><span>${esc(t)}</span><b>${c}</b></button>`}).join("")}</details>`).join("")+
  `<details open><summary>Source repo</summary><select id="repo" aria-label="Source repo"><option value="">All ${repos.length} repos</option>${repos.map(r=>`<option${r===st.repo?" selected":""}>${esc(r)}</option>`).join("")}</select></details>`;
 };
-const item=i=>{const ty=TYPES.find(t=>t[0]===i.t);return `<article class="it" style="--c:var(${ty[1]})"><h3><button class="open" data-i="${i._i}">${esc(i.n)}</button><span class="kind">${esc(i.t)}</span></h3><div class="src">${esc(i.r)}${STARS[i.r]?" · "+k(STARS[i.r].s)+" stars":""}${i.also.length?" · also in "+i.also.map(esc).join(", "):""}</div><p>${esc(i.d)}</p><div class="tags">${i.g.map(g=>`<button class="tg" data-tag="${esc(g)}">${esc(g)}</button>`).join("")}</div></article>`};
+const item=i=>{const ty=TYPES.find(t=>t[0]===i.t);return `<article class="it" style="--c:var(${ty[1]})"><h3><button class="open" data-i="${i._i}">${esc(i.n)}</button><span class="kind">${esc(i.t)}</span></h3><div class="src">${esc(i.r)}${STARS[i.r]?" · "+k(STARS[i.r].s)+" stars":""}${i.also.length?" · also in "+i.also.map(esc).join(", "):""}</div><p>${esc(i.d)}</p>${FIT&&(i._why?.length||i._libs?.length)?`<div class="why">Fits your ${[i._why.length?i._why.slice(0,3).join(", "):"",i._libs.length?"uses "+i._libs.slice(0,3).join(", "):""].filter(Boolean).join(" · ")}</div>`:""}<div class="tags">${i.g.map(g=>`<button class="tg" data-tag="${esc(g)}">${esc(g)}</button>`).join("")}</div></article>`};
 const draw=()=>{
  let rows=results();
- if(st.q&&st.sort==="rel")rows.sort((a,b)=>b._s-a._s);
- else if(st.sort==="stars"||(!st.q&&st.sort==="rel"))rows.sort((a,b)=>((STARS[b.r]?.s||0)-(STARS[a.r]?.s||0))||a._i-b._i);
+ const ranked=(st.q||FIT)&&st.sort==="rel";
+ if(ranked)rows.sort((a,b)=>b._s-a._s);
+ else if(st.sort==="stars"||st.sort==="rel")rows.sort((a,b)=>((STARS[b.r]?.s||0)-(STARS[a.r]?.s||0))||a._i-b._i);
  else rows.sort((a,b)=>a._i-b._i);
  drawTypes();drawSide(rows);
- $("count").textContent=rows.length.toLocaleString()+(rows.length===1?" result":" results")+(st.q&&st.sort==="rel"?", best matches first":"");$("semst").textContent=SEM.state;
- $("active").innerHTML=[...st.types].map(t=>`<button class="pill" data-rmt="${esc(t)}">${esc(t)} ✕</button>`).join("")+[...st.tags].map(t=>`<button class="pill" data-rm="${esc(t)}">${esc(t)} ✕</button>`).join("")+(st.repo?`<button class="pill" data-rmr="1">${esc(st.repo)} ✕</button>`:"")+((st.types.size||st.tags.size||st.repo||st.q)?'<button class="clear" id="clr">Clear all</button>':"");
+ $("count").textContent=rows.length.toLocaleString()+(rows.length===1?" result":" results")+(ranked?(FIT?", best fit for your project first":", best matches first"):"");$("semst").textContent=SEM.state;
+ $("active").innerHTML=[...st.types].map(t=>`<button class="pill" data-rmt="${esc(t)}">${esc(t)} ✕</button>`).join("")+[...st.tags].map(t=>`<button class="pill" data-rm="${esc(t)}">${esc(t)} ✕</button>`).join("")+[...st.tools].map(t=>`<button class="pill" data-rmtool="${t}">Works in ${esc(TOOLN[t])} ✕</button>`).join("")+(st.repo?`<button class="pill" data-rmr="1">${esc(st.repo)} ✕</button>`:"")+((st.types.size||st.tags.size||st.tools.size||st.repo||st.q||FIT)?'<button class="clear" id="clr">Clear all</button>':"");
  $("res").innerHTML=rows.length?rows.slice(0,st.n).map(item).join(""):'<div class="empty">Nothing matches. Try other words, or remove a filter.</div>';
  $("more").hidden=rows.length<=st.n;$("more").textContent=`Show more (${(rows.length-st.n).toLocaleString()} left)`;
+ drawFit();syncUrl();
 };
 const reset=()=>{st.n=60;draw()};
 const toggle=(set,v)=>{set.has(v)?set.delete(v):set.add(v);reset()};
@@ -399,7 +620,10 @@ const SH=250,shards={};
 const shard=n=>shards[n]||(shards[n]=fetch(`details/${n}.json`).then(r=>r.ok?r.json():[]).catch(()=>[]));
 const srcPath=i=>i.u.replace(/^(tree|blob)\/HEAD\/?/,"");
 const install=i=>{const p=srcPath(i),repo=i.r,last=(p.split("/").filter(Boolean).pop()||repo.split("/")[1]).replace(/\.agent\.md$|\.md$/,"");
- if(i.t==="Skill")return [["Claude Code (this project)",`npx degit ${repo}${p?"/"+p:""} .claude/skills/${last}`],["Claude Code (all projects)",`npx degit ${repo}${p?"/"+p:""} ~/.claude/skills/${last}`]];
+ if(i.t==="Skill"){const ag=(st.tools.size?[...st.tools]:ALLT).filter(t=>t!=="claude-code"),nm=/^[\w.-]+$/.test(i.n)?i.n:`"${i.n.replace(/"/g,"")}"`;
+  return [["Claude Code (this project)",`npx degit ${repo}${p?"/"+p:""} .claude/skills/${last}`],["Claude Code (all projects)",`npx degit ${repo}${p?"/"+p:""} ~/.claude/skills/${last}`]].filter(()=>!st.tools.size||st.tools.has("claude-code"))
+   .concat(ag.length?[[`${ag.map(t=>TOOLN[t]).join(", ")} (uses the open skills CLI)`,`npx skills add ${repo} --skill ${nm} ${ag.map(t=>"-a "+t).join(" ")}`]]:[])}
+ if(i.t==="Subagent"&&/\.agent\.md$/.test(p))return [["GitHub Copilot (this repo)",`mkdir -p .github/agents && curl -fsSL https://raw.githubusercontent.com/${repo}/HEAD/${p} -o .github/agents/${last}.agent.md`]];
  if(i.t==="Subagent")return [["Claude Code (this project)",`mkdir -p .claude/agents && curl -fsSL https://raw.githubusercontent.com/${repo}/HEAD/${p} -o .claude/agents/${last}.md`]];
  if(i.t==="Plugin")return i.m?[["In Claude Code, run",`/plugin marketplace add ${repo}\n/plugin install ${i.n}@${i.m}`]]:[["In Claude Code, run",`/plugin marketplace add ${repo}`],["Note","This repo has no marketplace file at its root; follow its README if the command above does not list the plugin."]];
  return [["Setup","See the server's README on GitHub for the install command for your client."]]};
@@ -414,7 +638,7 @@ const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.ac
  $("dlg").style.setProperty("--c",`var(${ty[1]})`);
  $("dBody").innerHTML=`<div class="dk">${esc(i.t)}</div><h2 id="dTitle">${esc(i.n)}</h2><p class="dd">${esc(i.d)}</p>
  <div class="tags">${i.g.map(g=>`<button class="tg" data-tag="${esc(g)}">${esc(g)}</button>`).join("")}</div>
- <dl class="facts"><div><dt>Source</dt><dd><a href="https://github.com/${esc(i.r)}">${esc(i.r)}</a></dd></div>${rp?`<div><dt>Repo stars</dt><dd>${k(rp.s)}</dd></div><div><dt>Last push</dt><dd>${esc(rp.d)}</dd></div>`:""}${i.also.length?`<div><dt>Also in</dt><dd>${i.also.map(esc).join(", ")}</dd></div>`:""}</dl>
+ <dl class="facts"><div><dt>Source</dt><dd><a href="https://github.com/${esc(i.r)}">${esc(i.r)}</a></dd></div>${rp?`<div><dt>Repo stars</dt><dd>${k(rp.s)}</dd></div><div><dt>Last push</dt><dd>${esc(rp.d)}</dd></div>`:""}<div><dt>Works in</dt><dd>${i._w.map(t=>esc(TOOLN[t])).join(", ")}</dd></div>${i.also.length?`<div><dt>Also in</dt><dd>${i.also.map(esc).join(", ")}</dd></div>`:""}</dl>
  <a class="gh" href="${esc(url)}">Open on GitHub</a>
  <h3>Install</h3>${install(i).map(([l,c])=>l==="Note"||l==="Setup"?`<p class="note2">${esc(c)}</p>`:`<div class="cmd"><span>${esc(l)}</span><pre><code>${esc(c)}</code></pre><button class="copy" data-copy="${esc(c)}">Copy</button></div>`).join("")}
  <p class="note2">Read the files before installing: skills and plugins run with your agent's permissions.</p>
@@ -430,12 +654,23 @@ document.addEventListener("click",e=>{
  if(b.dataset.copy!==undefined){navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)},()=>{b.textContent="Select and copy";});return}
  if(b.classList.contains("open")){openItem(+b.dataset.i);return}
  if(b.id==="dClose"){closeItem();return}
- if(b.dataset.t){toggle(st.types,b.dataset.t)}
+ if(b.id==="share"){const u=shareUrl(),done=()=>{b.textContent="Link copied";setTimeout(()=>b.textContent="Copy link to these results",1800)};
+  navigator.clipboard?.writeText(u).then(done,()=>{let o=$("shareOut");if(!o){o=document.createElement("input");o.id="shareOut";o.readOnly=true;o.setAttribute("aria-label","Link to these results");b.parentNode.appendChild(o)}o.value=u;o.select()});return}
+ if(b.id==="pOpen"){const open=$("proj").hidden;$("proj").hidden=!open;b.setAttribute("aria-expanded",open);if(open)$("pUrl").focus();return}
+ if(b.id==="pGo"){const t=$("pTxt").value;if(!t.trim()){pMsg("Paste a file first, or use Try an example.",true);return}startFit(buildFit("your pasted files",null,[],[["",t]]));return}
+ if(b.id==="pEx"){$("pTxt").value=PEX;startFit(buildFit("example: Next.js shop",null,["package.json","tsconfig.json","prisma/schema.prisma","Dockerfile",".github/workflows/ci.yml"],[["package.json",PEX]]));return}
+ if(b.id==="fitX"){FIT=null;reset();return}
+ if(b.id==="fitEdit"){$("proj").hidden=false;$("pOpen").setAttribute("aria-expanded",true);window.scrollTo({top:0,behavior:"smooth"});$("pUrl").focus();return}
+ if(b.dataset.unfit){FIT.tags=FIT.tags.filter(x=>x[0]!==b.dataset.unfit);if(!FIT.tags.length&&!FIT.libs.length)FIT=null;reset();return}
+ if(b.dataset.unlib){FIT.libs=FIT.libs.filter(x=>x!==b.dataset.unlib);if(!FIT.tags.length&&!FIT.libs.length)FIT=null;reset();return}
+ if(b.dataset.tool){toggle(st.tools,b.dataset.tool)}
+ else if(b.dataset.rmtool){st.tools.delete(b.dataset.rmtool);reset()}
+ else if(b.dataset.t){toggle(st.types,b.dataset.t)}
  else if(b.dataset.tag){closeItem();toggle(st.tags,b.dataset.tag);if(b.classList.contains("tg"))$("vItems").scrollIntoView({behavior:"smooth"})}
  else if(b.dataset.rm){st.tags.delete(b.dataset.rm);reset()}
  else if(b.dataset.rmt){st.types.delete(b.dataset.rmt);reset()}
  else if(b.dataset.rmr){st.repo="";reset()}
- else if(b.id==="clr"){st.types.clear();st.tags.clear();st.repo="";st.q="";$("q").value="";reset()}
+ else if(b.id==="clr"){st.types.clear();st.tags.clear();st.tools.clear();FIT=null;st.repo="";st.q="";$("q").value="";reset()}
  else if(b.id==="more"){st.n+=60;draw()}
  else if(b.dataset.ex){$("q").value=b.dataset.ex;st.q=b.dataset.ex;st.sort="rel";$("sort").value="rel";show("items");reset()}
  else if(b.dataset.src){st.repo=b.dataset.src;st.tags.clear();st.types.clear();show("items");reset();window.scrollTo(0,0)}
@@ -443,6 +678,11 @@ document.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeItem()});
 document.addEventListener("change",e=>{if(e.target.id==="repo"){st.repo=e.target.value;reset()}if(e.target.id==="sort"){st.sort=e.target.value;reset()}});
 document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.g){d.open?open0.add(d.dataset.g):open0.delete(d.dataset.g);try{localStorage.setItem("cat-open",JSON.stringify([...open0]))}catch(x){}}},true);
+$("pForm").addEventListener("submit",e=>{e.preventDefault();if(ITEMS.length)readRepo($("pUrl").value)});
+$("pFile").addEventListener("change",e=>{if(ITEMS.length)readFiles(e.target.files);e.target.value=""});
+{const pz=$("proj");["dragenter","dragover"].forEach(n=>pz.addEventListener(n,e=>{e.preventDefault();pz.classList.add("drag")}));
+ ["dragleave","drop"].forEach(n=>pz.addEventListener(n,e=>{e.preventDefault();pz.classList.remove("drag")}));
+ pz.addEventListener("drop",e=>{if(ITEMS.length&&e.dataTransfer?.files?.length)readFiles(e.dataTransfer.files)})}
 $("q").addEventListener("focus",()=>{if(ITEMS.length)ensureSem()});
 let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=$("q").value.trim();if(location.hash==="#repos")show("items");reset()},150)});
 
@@ -457,7 +697,8 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#repos")show("repo
   const res=await fetch("items.json");const rd=res.body.getReader();let got=0,parts=[];
   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent=`Loading the catalog… ${Math.round(got/1024)} KB`}
   const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
-  ITEMS=JSON.parse(new TextDecoder().decode(buf));ITEMS.forEach((i,j)=>i._i=j);buildIdx();loadVecs();
+  ITEMS=JSON.parse(new TextDecoder().decode(buf));ITEMS.forEach((i,j)=>{i._i=j;i._w=worksIn(i)});buildIdx();loadVecs();
+  fromParams(location.search);if(FIT){$("proj").hidden=true}
   $("h1").textContent=`${ITEMS.length.toLocaleString()} skills, subagents and plugins. Describe your task to find them.`;
   draw();show(location.hash==="#repos"?"repos":"items");
   const m=location.hash.match(/^#item-(\d+)$/);if(m)openItem(+m[1]);
