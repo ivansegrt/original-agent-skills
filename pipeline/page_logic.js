@@ -374,6 +374,36 @@ $("dBody").addEventListener("mouseout",e=>{const b=e.target.closest(".simb");if(
 $("dBody").addEventListener("focusin",e=>{const b=e.target.closest(".simb");if(b)tipArm(b);else tipHide()});
 $("dBody").addEventListener("focusout",e=>{if(e.target.closest(".simb"))tipHide()});
 ["scroll","click"].forEach(t=>$("dBody").addEventListener(t,tipHide,true));document.addEventListener("keydown",e=>{if(e.key==="Escape")tipHide()});
+/* markdown preview: escape first, then add a small safe set of tags (headings, lists, code, tables, quotes, links). Raw HTML stays visible as text. */
+const mdIn=s=>{const cs=[];s=String(s).replace(/`([^`\n]+)`/g,(m,c)=>{cs.push(c);return"\u0000"+(cs.length-1)+"\u0000"});s=esc(s)
+ .replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,(m,a)=>a?`<span class="mimg">image: ${a}</span>`:"")
+ .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`)
+ .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,"$1")
+ .replace(/\*\*([^*\n]+?)\*\*|__([^_\n]+?)__/g,(m,a,b)=>`<strong>${a||b}</strong>`)
+ .replace(/(^|[^\w*])\*([^*\s][^*\n]*?)\*(?!\w)/g,"$1<em>$2</em>")
+ .replace(/~~([^~\n]+)~~/g,"<del>$1</del>");
+ return s.replace(/\u0000(\d+)\u0000/g,(m,n)=>`<code>${esc(cs[+n])}</code>`)};
+const mdCells=l=>l.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim());
+const md=src=>{const L=String(src).replace(/\r/g,"").split("\n"),out=[];let i=0,para=[];
+ const flush=()=>{if(para.length)out.push(`<p>${mdIn(para.join(" "))}</p>`);para=[]};
+ if(L[0]==="---"){const e=L.indexOf("---",1);if(e>0){out.push(`<pre class="mfm"><code>${esc(L.slice(1,e).join("\n"))}</code></pre>`);i=e+1}}
+ while(i<L.length){const l=L[i];let m;
+  if(m=l.match(/^\s*(```|~~~)\s*([\w+#.-]*)/)){flush();const f=m[1],b=[];i++;while(i<L.length&&!L[i].trim().startsWith(f))b.push(L[i++]);i++;out.push(`<pre><code>${esc(b.join("\n"))}</code></pre>`);continue}
+  if(!l.trim()){flush();i++;continue}
+  if(m=l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/)){flush();const n=m[1].length;out.push(`<div class="mh mh${n}" role="heading" aria-level="${Math.min(6,n+2)}">${mdIn(m[2])}</div>`);i++;continue}
+  if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){flush();out.push("<hr>");i++;continue}
+  if(l.trim().startsWith("|")&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){flush();const h=mdCells(l);i+=2;const rows=[];while(i<L.length&&L[i].trim().startsWith("|"))rows.push(mdCells(L[i++]));
+   out.push(`<div class="mt"><table><thead><tr>${h.map(c=>`<th>${mdIn(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${mdIn(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);continue}
+  if(/^\s*>/.test(l)){flush();const b=[];while(i<L.length&&/^\s*>/.test(L[i]))b.push(L[i++].replace(/^\s*>\s?/,""));out.push(`<blockquote>${md(b.join("\n"))}</blockquote>`);continue}
+  if(/^\s*([-*+]|\d+[.)])\s+/.test(l)){flush();const items=[];
+   while(i<L.length){const x=L[i],mm=x.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+    if(mm){items.push({d:mm[1].replace(/\t/g,"  ").length,o:/\d/.test(mm[2]),t:mm[3].replace(/^\[([ xX])\]\s+/,(q,c)=>c===" "?"☐ ":"☑ ")});i++}
+    else if(x.trim()&&/^\s{2,}/.test(x)&&items.length){items[items.length-1].t+=" "+x.trim();i++}else break}
+   let h="";const st=[];for(const it of items){while(st.length&&it.d<st[st.length-1].d){h+=`</li></${st.pop().o?"ol":"ul"}>`}
+    if(!st.length||it.d>st[st.length-1].d){st.push(it);h+=`<${it.o?"ol":"ul"}><li>${mdIn(it.t)}`}else h+=`</li><li>${mdIn(it.t)}`}
+   while(st.length)h+=`</li></${st.pop().o?"ol":"ul"}>`;out.push(h);continue}
+  para.push(l.trim());i++}
+ flush();return out.join("")};
 let lastFocus=null;
 const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.activeElement;tipHide();$("dBody").dataset.cur=idx;const ty=TYPES.find(t=>t[0]===i.t),rp=STARS[i.r],url=`https://github.com/${i.r}${i.u?"/"+i.u:""}`;
  $("dlg").style.setProperty("--c",`var(${ty[1]})`);
@@ -383,12 +413,12 @@ const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.ac
  <a class="gh" href="${esc(url)}">Open on GitHub</a>
  <h3>Install</h3>${install(i).map(([l,c])=>l==="Note"||l==="Setup"?`<p class="note2">${esc(c)}</p>`:`<div class="cmd"><span>${esc(l)}</span><pre><code>${esc(c)}</code></pre><button class="copy" data-copy="${esc(c)}">Copy</button></div>`).join("")}
  <p class="note2">Read the files before installing: skills and plugins run with your agent's permissions.</p>
- <h3>Preview</h3><pre class="prev" id="dPrev">Loading…</pre>
+ <h3>Preview</h3><div class="prev md" id="dPrev">Loading…</div>
  <h3>Similar items</h3><div class="sim">${simHtml(i)}</div>`;
  if(!SEM.V&&SEM.vp)SEM.vp.then(()=>{const e=$("dBody").querySelector(".sim");if(SEM.V&&e&&$("dTitle").textContent===i.n)e.innerHTML=simHtml(i)});
  $("dlg").hidden=false;$("shade").hidden=false;document.body.classList.add("lock");$("dClose").focus();
  try{history.replaceState(null,"","#item-"+idx)}catch(e){}
- const b=(await shard(Math.floor(idx/SH)))[idx%SH];if(ITEMS[idx]===i&&$("dPrev"))$("dPrev").textContent=b||"No preview available for this item. Open it on GitHub to read it."};
+ const b=(await shard(Math.floor(idx/SH)))[idx%SH];if(ITEMS[idx]===i&&$("dPrev")){if(b)$("dPrev").innerHTML=md(b);else $("dPrev").textContent="No preview available for this item. Open it on GitHub to read it."}};
 const closeItem=()=>{if($("dlg").hidden)return;$("dlg").hidden=true;$("shade").hidden=true;document.body.classList.remove("lock");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}lastFocus?.focus?.()};
 
 document.addEventListener("click",e=>{
