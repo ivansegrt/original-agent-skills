@@ -88,7 +88,7 @@ const getBuf=async(u,total)=>{const r=await fetch(u);if(!r.ok)throw new Error(u)
  const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out};
 let semP=null;
 const ensureSem=()=>semP||(semP=(async()=>{try{
-  if(!SEM.V)await loadVecs();if(!SEM.V)throw new Error("no vectors");
+  if(!SEM.V)await (SEM.vp||loadVecs());if(!SEM.V)throw new Error("no vectors");
   // GitHub Pages serves the real model files from pipeline/model/; the Claude artifact host only text, so it uses sem/ (model in base64)
   const raw=await fetch("pipeline/model/config.json").then(r=>r.ok?r.json():null).then(j=>!!(j&&j.hidden_size),()=>false),dir=raw?"pipeline/model/":"sem/";
   const base=new URL(dir,location.href).href,mod=await import(base+"minilm.mjs");
@@ -330,12 +330,27 @@ const install=i=>{const p=srcPath(i),repo=i.r,last=(p.split("/").filter(Boolean)
  if(i.t==="Subagent")return [["Claude Code (this project)",`mkdir -p .claude/agents && curl -fsSL https://raw.githubusercontent.com/${repo}/HEAD/${p} -o .claude/agents/${last}.md`]];
  if(i.t==="Plugin")return i.m?[["In Claude Code, run",`/plugin marketplace add ${repo}\n/plugin install ${i.n}@${i.m}`]]:[["In Claude Code, run",`/plugin marketplace add ${repo}`],["Note","This repo has no marketplace file at its root; follow its README if the command above does not list the plugin."]];
  return [["Setup","See the server's README on GitHub for the install command for your client."]]};
-let simVec=null;
-const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;let d=0;const p=j*384;for(let k=0;k<384;k++)d+=V[o+k]*V[p+k];out.push([d/(SEM.NR[i._i]*SEM.NR[j]),x])});
-  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])}
+/* similar items: MiniLM cosine on name+description, re-ranked so a shared name word alone (e.g. "router") is not enough:
+   + rare shared tags (tags weighted by rarity), + same type, + description-only TF-IDF overlap,
+   - no shared tag, - shared name word with little description overlap, - very short descriptions (the name dominates their vector).
+   Weak matches are dropped (fewer than 6 is fine); same-name copies (skill + plugin) show once. */
+let simVec=null,simAux=null;
+const simPrep=()=>{if(simAux)return simAux;const N=ITEMS.length,df=new Map(),tc=new Map();
+ const F=ITEMS.map(x=>{const m=new Map();for(const t of tok(x.d||""))m.set(t,(m.get(t)||0)+1);for(const t of m.keys())df.set(t,(df.get(t)||0)+1);x.g.forEach(g=>tc.set(g,(tc.get(g)||0)+1));return m});
+ const D=F.map(m=>{const v=new Map();let n=0;for(const[t,c]of m){const w=(1+Math.log(c))*Math.log(N/(df.get(t)||1));v.set(t,w);n+=w*w}return{v,n:Math.sqrt(n)||1}});
+ return simAux={D,NT:ITEMS.map(x=>new Set(tok(x.n.replace(/[-_]+/g," ")))),W:ITEMS.map(x=>(x.d||"").split(/\s+/).filter(Boolean).length),TW:g=>Math.log(N/(tc.get(g)||1))}};
+const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,{D,NT,W,TW}=simPrep(),A=new Set(i.g),Da=D[i._i],out=[];
+  ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;let d=0;const p=j*384;for(let k=0;k<384;k++)d+=V[o+k]*V[p+k];const c=d/(SEM.NR[i._i]*SEM.NR[j]);if(c<.42)return;
+   let dc=0;for(const[t,w]of Da.v){const u=D[j].v.get(t);if(u)dc+=w*u}dc/=Da.n*D[j].n;
+   let sh=0,ws=0,wu=0;for(const g of x.g){wu+=TW(g);if(A.has(g)){sh++;ws+=TW(g)}}for(const g of A)if(!x.g.includes(g))wu+=TW(g);
+   let nm=0;for(const t of NT[j])if(NT[i._i].has(t))nm++;
+   out.push([c+.15*(wu?ws/wu:0)+.15*dc+(x.t===i.t?.03:0)-(sh?0:.08)-(nm&&dc<.12?.08:0)-(Math.min(W[j],W[i._i])<8?.1:0),x])});
+  out.sort((p,q)=>q[0]-p[0]);const seen=new Set(),r=[];
+  for(const[s,x]of out){if(r.length>=6)break;if(seen.has(x.n))continue;if(s>=.55||(r.length<3&&s>=.5)){seen.add(x.n);r.push(x)}}return r}
  if(!simVec){simVec=ITEMS.map(x=>{const v=new Map();let n=0;for(const[t,c]of x._f){const df=IDX.df.get(t)||1,w=c*Math.log(IDX.N/df);v.set(t,w);n+=w*w}return{v,n:Math.sqrt(n)||1}})}
  const a=simVec[i._i],out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;const b=simVec[j];let d=0;for(const[t,w]of a.v){const u=b.v.get(t);if(u)d+=w*u}if(d>0)out.push([d/(a.n*b.n),x])});
  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])};
+const simHtml=i=>similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p class=\"note2\">No close matches.</p>";
 let lastFocus=null;
 const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.activeElement;const ty=TYPES.find(t=>t[0]===i.t),rp=STARS[i.r],url=`https://github.com/${i.r}${i.u?"/"+i.u:""}`;
  $("dlg").style.setProperty("--c",`var(${ty[1]})`);
@@ -346,7 +361,8 @@ const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.ac
  <h3>Install</h3>${install(i).map(([l,c])=>l==="Note"||l==="Setup"?`<p class="note2">${esc(c)}</p>`:`<div class="cmd"><span>${esc(l)}</span><pre><code>${esc(c)}</code></pre><button class="copy" data-copy="${esc(c)}">Copy</button></div>`).join("")}
  <p class="note2">Read the files before installing: skills and plugins run with your agent's permissions.</p>
  <h3>Preview</h3><pre class="prev" id="dPrev">Loading…</pre>
- <h3>Similar items</h3><div class="sim">${similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p>None found.</p>"}</div>`;
+ <h3>Similar items</h3><div class="sim">${simHtml(i)}</div>`;
+ if(!SEM.V&&SEM.vp)SEM.vp.then(()=>{const e=$("dBody").querySelector(".sim");if(SEM.V&&e&&$("dTitle").textContent===i.n)e.innerHTML=simHtml(i)});
  $("dlg").hidden=false;$("shade").hidden=false;document.body.classList.add("lock");$("dClose").focus();
  try{history.replaceState(null,"","#item-"+idx)}catch(e){}
  const b=(await shard(Math.floor(idx/SH)))[idx%SH];if(ITEMS[idx]===i&&$("dPrev"))$("dPrev").textContent=b||"No preview available for this item. Open it on GitHub to read it."};
@@ -400,7 +416,7 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#repos")show("repo
   const res=await fetch("items.json");const rd=res.body.getReader();let got=0,parts=[];
   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent=`Loading the catalog… ${Math.round(got/1024)} KB`}
   const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
-  ITEMS=JSON.parse(new TextDecoder().decode(buf));ITEMS.forEach((i,j)=>{i._i=j;i._w=worksIn(i)});buildIdx();loadVecs();
+  ITEMS=JSON.parse(new TextDecoder().decode(buf));ITEMS.forEach((i,j)=>{i._i=j;i._w=worksIn(i)});buildIdx();SEM.vp=loadVecs();
   fromParams(location.search);if(FIT){$("proj").hidden=true}
   $("h1").textContent=`${ITEMS.length.toLocaleString()} skills, subagents and plugins. Describe your task to find them.`;
   draw();show(location.hash==="#repos"?"repos":"items");
