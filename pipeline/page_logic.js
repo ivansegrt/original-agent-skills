@@ -356,14 +356,17 @@ const simTip=document.createElement("div");simTip.id="simTip";simTip.setAttribut
 let tipT=0,tipFor=null;
 const tipHide=()=>{clearTimeout(tipT);tipT=0;tipFor=null;simTip.hidden=true};
 const tipHtml=(x,i)=>{const A=new Set(i.g),B=new Set(x.g),both=x.g.filter(g=>A.has(g)),onlyX=x.g.filter(g=>!A.has(g)),onlyI=i.g.filter(g=>!B.has(g));
- const cut=s=>{s=String(s||"");return s.length>170?s.slice(0,167).replace(/\s+\S*$/,"")+"…":s};
- const row=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${v}</dd></div>`:"";
- return `<b>${esc(x.n)}</b><p>${esc(cut(x.d))}</p><dl>`+
-  row("Type",x.t===i.t?`Both are ${esc(x.t.toLowerCase())}s`:`${esc(x.t)} (the open item is a ${esc(i.t.toLowerCase())})`)+
-  row("Source",x.r===i.r?"Same repo":esc(x.r))+
-  row("Both cover",both.map(esc).join(", "))+
-  row("Only this one",onlyX.map(esc).join(", "))+
-  row("Only "+i.n,onlyI.map(esc).join(", "))+"</dl>"};
+ const cut=s=>{s=String(s||"");return s.length>200?s.slice(0,197).replace(/\s+\S*$/,"")+"…":s};
+ const ty=TYPES.find(t=>t[0]===x.t)||TYPES[0],rp=STARS[x.r];let pct=0;
+ if(SEM.V){const V=SEM.V,o=i._i*384,p=x._i*384;let d=0;for(let q=0;q<384;q++)d+=V[o+q]*V[p+q];pct=Math.max(0,Math.min(100,Math.round(d/(SEM.NR[i._i]*SEM.NR[x._i])*100)))}
+ const lab=pct>=70?"Very close":pct>=55?"Close":"Related";
+ const chips=(a,c)=>a.map(g=>`<span class="tc ${c}">${esc(g)}</span>`).join("");
+ const sec=(l,a,c)=>a.length?`<div class="ts"><div class="tl">${esc(l)}</div><div class="tcs">${chips(a,c)}</div></div>`:"";
+ return `<div class="th" style="--c:var(${ty[1]})"><span class="tb">${esc(x.t)}</span>${pct?`<span class="tm"><i style="width:${pct}%"></i></span><span class="tp">${lab} · ${pct}%</span>`:""}</div>
+ <div class="tbody"><b class="tn">${esc(x.n)}</b><div class="tr">${esc(x.r)}${rp?` · ★ ${k(rp.s)}`:""}</div>
+ <p class="td">${esc(cut(x.d))}</p>
+ <div class="tf"><span class="tk ${x.t===i.t?"ok":"df"}">${x.t===i.t?"✓ Same type":`${esc(x.t)} vs ${esc(i.t.toLowerCase())}`}</span>${x.r===i.r?`<span class="tk ok">✓ Same repo</span>`:`<span class="tk df">Different repo</span>`}</div>
+ ${sec("Both cover",both,"sh")}${sec("Only this one",onlyX,"ox")}${sec("Only "+i.n,onlyI,"oi")}</div>`};
 const tipShow=b=>{const x=ITEMS[+b.dataset.i],i=ITEMS[+$("dBody").dataset.cur];if(!x||!i)return;simTip.innerHTML=tipHtml(x,i);simTip.hidden=false;
  const r=b.getBoundingClientRect(),w=simTip.offsetWidth,h=simTip.offsetHeight,vw=innerWidth,vh=innerHeight;
  let left=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),top=r.top-h-8;if(top<8)top=Math.min(r.bottom+8,vh-h-8);
