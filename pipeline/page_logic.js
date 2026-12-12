@@ -88,7 +88,7 @@ const getBuf=async(u,total)=>{const r=await fetch(u);if(!r.ok)throw new Error(u)
  const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out};
 let semP=null;
 const ensureSem=()=>semP||(semP=(async()=>{try{
-  if(!SEM.V)await loadVecs();if(!SEM.V)throw new Error("no vectors");
+  if(!SEM.V)await (SEM.vp||loadVecs());if(!SEM.V)throw new Error("no vectors");
   // GitHub Pages serves the real model files from pipeline/model/; the Claude artifact host only text, so it uses sem/ (model in base64)
   const raw=await fetch("pipeline/model/config.json").then(r=>r.ok?r.json():null).then(j=>!!(j&&j.hidden_size),()=>false),dir=raw?"pipeline/model/":"sem/";
   const base=new URL(dir,location.href).href,mod=await import(base+"minilm.mjs");
@@ -330,14 +330,85 @@ const install=i=>{const p=srcPath(i),repo=i.r,last=(p.split("/").filter(Boolean)
  if(i.t==="Subagent")return [["Claude Code (this project)",`mkdir -p .claude/agents && curl -fsSL https://raw.githubusercontent.com/${repo}/HEAD/${p} -o .claude/agents/${last}.md`]];
  if(i.t==="Plugin")return i.m?[["In Claude Code, run",`/plugin marketplace add ${repo}\n/plugin install ${i.n}@${i.m}`]]:[["In Claude Code, run",`/plugin marketplace add ${repo}`],["Note","This repo has no marketplace file at its root; follow its README if the command above does not list the plugin."]];
  return [["Setup","See the server's README on GitHub for the install command for your client."]]};
-let simVec=null;
-const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;let d=0;const p=j*384;for(let k=0;k<384;k++)d+=V[o+k]*V[p+k];out.push([d/(SEM.NR[i._i]*SEM.NR[j]),x])});
-  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])}
+/* similar items: MiniLM cosine on name+description, re-ranked so a shared name word alone (e.g. "router") is not enough:
+   + rare shared tags (tags weighted by rarity), + same type, + description-only TF-IDF overlap,
+   - no shared tag, - shared name word with little description overlap, - very short descriptions (the name dominates their vector).
+   Weak matches are dropped (fewer than 6 is fine); same-name copies (skill + plugin) show once. */
+let simVec=null,simAux=null;
+const simPrep=()=>{if(simAux)return simAux;const N=ITEMS.length,df=new Map(),tc=new Map();
+ const F=ITEMS.map(x=>{const m=new Map();for(const t of tok(x.d||""))m.set(t,(m.get(t)||0)+1);for(const t of m.keys())df.set(t,(df.get(t)||0)+1);x.g.forEach(g=>tc.set(g,(tc.get(g)||0)+1));return m});
+ const D=F.map(m=>{const v=new Map();let n=0;for(const[t,c]of m){const w=(1+Math.log(c))*Math.log(N/(df.get(t)||1));v.set(t,w);n+=w*w}return{v,n:Math.sqrt(n)||1}});
+ return simAux={D,NT:ITEMS.map(x=>new Set(tok(x.n.replace(/[-_]+/g," ")))),W:ITEMS.map(x=>(x.d||"").split(/\s+/).filter(Boolean).length),TW:g=>Math.log(N/(tc.get(g)||1))}};
+const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,{D,NT,W,TW}=simPrep(),A=new Set(i.g),Da=D[i._i],out=[];
+  ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;let d=0;const p=j*384;for(let k=0;k<384;k++)d+=V[o+k]*V[p+k];const c=d/(SEM.NR[i._i]*SEM.NR[j]);if(c<.42)return;
+   let dc=0;for(const[t,w]of Da.v){const u=D[j].v.get(t);if(u)dc+=w*u}dc/=Da.n*D[j].n;
+   let sh=0,ws=0,wu=0;for(const g of x.g){wu+=TW(g);if(A.has(g)){sh++;ws+=TW(g)}}for(const g of A)if(!x.g.includes(g))wu+=TW(g);
+   let nm=0;for(const t of NT[j])if(NT[i._i].has(t))nm++;
+   out.push([c+.15*(wu?ws/wu:0)+.15*dc+(x.t===i.t?.03:0)-(sh?0:.08)-(nm&&dc<.12?.08:0)-(Math.min(W[j],W[i._i])<8?.1:0),x])});
+  out.sort((p,q)=>q[0]-p[0]);const seen=new Set(),r=[];
+  for(const[s,x]of out){if(r.length>=6)break;if(seen.has(x.n))continue;if(s>=.55||(r.length<3&&s>=.5)){seen.add(x.n);r.push(x)}}return r}
  if(!simVec){simVec=ITEMS.map(x=>{const v=new Map();let n=0;for(const[t,c]of x._f){const df=IDX.df.get(t)||1,w=c*Math.log(IDX.N/df);v.set(t,w);n+=w*w}return{v,n:Math.sqrt(n)||1}})}
  const a=simVec[i._i],out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;const b=simVec[j];let d=0;for(const[t,w]of a.v){const u=b.v.get(t);if(u)d+=w*u}if(d>0)out.push([d/(a.n*b.n),x])});
  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])};
+const simHtml=i=>similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p class=\"note2\">No close matches.</p>";
+/* hover (or keyboard focus) on a similar item for half a second: a small card comparing it with the open item */
+const simTip=document.createElement("div");simTip.id="simTip";simTip.setAttribute("role","tooltip");simTip.hidden=true;document.body.appendChild(simTip);
+let tipT=0,tipFor=null;
+const tipHide=()=>{clearTimeout(tipT);tipT=0;tipFor=null;simTip.hidden=true};
+const tipHtml=(x,i)=>{const A=new Set(i.g),B=new Set(x.g),both=x.g.filter(g=>A.has(g)),onlyX=x.g.filter(g=>!A.has(g)),onlyI=i.g.filter(g=>!B.has(g));
+ const cut=s=>{s=String(s||"");return s.length>200?s.slice(0,197).replace(/\s+\S*$/,"")+"…":s};
+ const ty=TYPES.find(t=>t[0]===x.t)||TYPES[0],rp=STARS[x.r];let pct=0;
+ if(SEM.V){const V=SEM.V,o=i._i*384,p=x._i*384;let d=0;for(let q=0;q<384;q++)d+=V[o+q]*V[p+q];pct=Math.max(0,Math.min(100,Math.round(d/(SEM.NR[i._i]*SEM.NR[x._i])*100)))}
+ const lab=pct>=70?"Very close":pct>=55?"Close":"Related";
+ const chips=(a,c)=>a.map(g=>`<span class="tc ${c}">${esc(g)}</span>`).join("");
+ const sec=(l,a,c)=>a.length?`<div class="ts"><div class="tl">${esc(l)}</div><div class="tcs">${chips(a,c)}</div></div>`:"";
+ return `<div class="th" style="--c:var(${ty[1]})"><span class="tb">${esc(x.t)}</span>${pct?`<span class="tm"><i style="width:${pct}%"></i></span><span class="tp">${lab} · ${pct}%</span>`:""}</div>
+ <div class="tbody"><b class="tn">${esc(x.n)}</b><div class="tr">${esc(x.r)}${rp?` · ★ ${k(rp.s)}`:""}</div>
+ <p class="td">${esc(cut(x.d))}</p>
+ <div class="tf"><span class="tk ${x.t===i.t?"ok":"df"}">${x.t===i.t?"✓ Same type":`${esc(x.t)} vs ${esc(i.t.toLowerCase())}`}</span>${x.r===i.r?`<span class="tk ok">✓ Same repo</span>`:`<span class="tk df">Different repo</span>`}</div>
+ ${sec("Both cover",both,"sh")}${sec("Only this one",onlyX,"ox")}${sec("Only "+i.n,onlyI,"oi")}</div>`};
+const tipShow=b=>{const x=ITEMS[+b.dataset.i],i=ITEMS[+$("dBody").dataset.cur];if(!x||!i)return;simTip.innerHTML=tipHtml(x,i);simTip.hidden=false;
+ const r=b.getBoundingClientRect(),w=simTip.offsetWidth,h=simTip.offsetHeight,vw=innerWidth,vh=innerHeight;
+ let left=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),top=r.top-h-8;if(top<8)top=Math.min(r.bottom+8,vh-h-8);
+ simTip.style.left=left+"px";simTip.style.top=top+"px"};
+const tipArm=b=>{if(tipFor===b)return;tipHide();tipFor=b;tipT=setTimeout(()=>{if(tipFor===b&&b.isConnected)tipShow(b)},500)};
+$("dBody").addEventListener("mouseover",e=>{const b=e.target.closest(".simb");if(b)tipArm(b)});
+$("dBody").addEventListener("mouseout",e=>{const b=e.target.closest(".simb");if(b&&!b.contains(e.relatedTarget))tipHide()});
+$("dBody").addEventListener("focusin",e=>{const b=e.target.closest(".simb");if(b)tipArm(b);else tipHide()});
+$("dBody").addEventListener("focusout",e=>{if(e.target.closest(".simb"))tipHide()});
+["scroll","click"].forEach(t=>$("dBody").addEventListener(t,tipHide,true));document.addEventListener("keydown",e=>{if(e.key==="Escape")tipHide()});
+/* markdown preview: escape first, then add a small safe set of tags (headings, lists, code, tables, quotes, links). Raw HTML stays visible as text. */
+const mdIn=s=>{const cs=[];s=String(s).replace(/`([^`\n]+)`/g,(m,c)=>{cs.push(c);return"\u0000"+(cs.length-1)+"\u0000"});s=esc(s)
+ .replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g,(m,a)=>a?`<span class="mimg">image: ${a}</span>`:"")
+ .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`)
+ .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,"$1")
+ .replace(/\*\*([^*\n]+?)\*\*|__([^_\n]+?)__/g,(m,a,b)=>`<strong>${a||b}</strong>`)
+ .replace(/(^|[^\w*])\*([^*\s][^*\n]*?)\*(?!\w)/g,"$1<em>$2</em>")
+ .replace(/~~([^~\n]+)~~/g,"<del>$1</del>");
+ return s.replace(/\u0000(\d+)\u0000/g,(m,n)=>`<code>${esc(cs[+n])}</code>`)};
+const mdCells=l=>l.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim());
+const md=src=>{const L=String(src).replace(/\r/g,"").split("\n"),out=[];let i=0,para=[];
+ const flush=()=>{if(para.length)out.push(`<p>${mdIn(para.join(" "))}</p>`);para=[]};
+ if(L[0]==="---"){const e=L.indexOf("---",1);if(e>0){out.push(`<pre class="mfm"><code>${esc(L.slice(1,e).join("\n"))}</code></pre>`);i=e+1}}
+ while(i<L.length){const l=L[i];let m;
+  if(m=l.match(/^\s*(```|~~~)\s*([\w+#.-]*)/)){flush();const f=m[1],b=[];i++;while(i<L.length&&!L[i].trim().startsWith(f))b.push(L[i++]);i++;out.push(`<pre><code>${esc(b.join("\n"))}</code></pre>`);continue}
+  if(!l.trim()){flush();i++;continue}
+  if(m=l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/)){flush();const n=m[1].length;out.push(`<div class="mh mh${n}" role="heading" aria-level="${Math.min(6,n+2)}">${mdIn(m[2])}</div>`);i++;continue}
+  if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){flush();out.push("<hr>");i++;continue}
+  if(l.trim().startsWith("|")&&i+1<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[i+1])){flush();const h=mdCells(l);i+=2;const rows=[];while(i<L.length&&L[i].trim().startsWith("|"))rows.push(mdCells(L[i++]));
+   out.push(`<div class="mt"><table><thead><tr>${h.map(c=>`<th>${mdIn(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${mdIn(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);continue}
+  if(/^\s*>/.test(l)){flush();const b=[];while(i<L.length&&/^\s*>/.test(L[i]))b.push(L[i++].replace(/^\s*>\s?/,""));out.push(`<blockquote>${md(b.join("\n"))}</blockquote>`);continue}
+  if(/^\s*([-*+]|\d+[.)])\s+/.test(l)){flush();const items=[];
+   while(i<L.length){const x=L[i],mm=x.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+    if(mm){items.push({d:mm[1].replace(/\t/g,"  ").length,o:/\d/.test(mm[2]),t:mm[3].replace(/^\[([ xX])\]\s+/,(q,c)=>c===" "?"☐ ":"☑ ")});i++}
+    else if(x.trim()&&/^\s{2,}/.test(x)&&items.length){items[items.length-1].t+=" "+x.trim();i++}else break}
+   let h="";const st=[];for(const it of items){while(st.length&&it.d<st[st.length-1].d){h+=`</li></${st.pop().o?"ol":"ul"}>`}
+    if(!st.length||it.d>st[st.length-1].d){st.push(it);h+=`<${it.o?"ol":"ul"}><li>${mdIn(it.t)}`}else h+=`</li><li>${mdIn(it.t)}`}
+   while(st.length)h+=`</li></${st.pop().o?"ol":"ul"}>`;out.push(h);continue}
+  para.push(l.trim());i++}
+ flush();return out.join("")};
 let lastFocus=null;
-const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.activeElement;const ty=TYPES.find(t=>t[0]===i.t),rp=STARS[i.r],url=`https://github.com/${i.r}${i.u?"/"+i.u:""}`;
+const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.activeElement;tipHide();$("dBody").dataset.cur=idx;const ty=TYPES.find(t=>t[0]===i.t),rp=STARS[i.r],url=`https://github.com/${i.r}${i.u?"/"+i.u:""}`;
  $("dlg").style.setProperty("--c",`var(${ty[1]})`);
  $("dBody").innerHTML=`<div class="dk">${esc(i.t)}</div><h2 id="dTitle">${esc(i.n)}</h2><p class="dd">${esc(i.d)}</p>
  <div class="tags">${i.g.map(g=>`<button class="tg" data-tag="${esc(g)}">${esc(g)}</button>`).join("")}</div>
@@ -345,11 +416,12 @@ const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.ac
  <a class="gh" href="${esc(url)}">Open on GitHub</a>
  <h3>Install</h3>${install(i).map(([l,c])=>l==="Note"||l==="Setup"?`<p class="note2">${esc(c)}</p>`:`<div class="cmd"><span>${esc(l)}</span><pre><code>${esc(c)}</code></pre><button class="copy" data-copy="${esc(c)}">Copy</button></div>`).join("")}
  <p class="note2">Read the files before installing: skills and plugins run with your agent's permissions.</p>
- <h3>Preview</h3><pre class="prev" id="dPrev">Loading…</pre>
- <h3>Similar items</h3><div class="sim">${similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p>None found.</p>"}</div>`;
+ <h3>Preview</h3><div class="prev md" id="dPrev">Loading…</div>
+ <h3>Similar items</h3><div class="sim">${simHtml(i)}</div>`;
+ if(!SEM.V&&SEM.vp)SEM.vp.then(()=>{const e=$("dBody").querySelector(".sim");if(SEM.V&&e&&$("dTitle").textContent===i.n)e.innerHTML=simHtml(i)});
  $("dlg").hidden=false;$("shade").hidden=false;document.body.classList.add("lock");$("dClose").focus();
  try{history.replaceState(null,"","#item-"+idx)}catch(e){}
- const b=(await shard(Math.floor(idx/SH)))[idx%SH];if(ITEMS[idx]===i&&$("dPrev"))$("dPrev").textContent=b||"No preview available for this item. Open it on GitHub to read it."};
+ const b=(await shard(Math.floor(idx/SH)))[idx%SH];if(ITEMS[idx]===i&&$("dPrev")){if(b)$("dPrev").innerHTML=md(b);else $("dPrev").textContent="No preview available for this item. Open it on GitHub to read it."}};
 const closeItem=()=>{if($("dlg").hidden)return;$("dlg").hidden=true;$("shade").hidden=true;document.body.classList.remove("lock");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}lastFocus?.focus?.()};
 
 document.addEventListener("click",e=>{
@@ -400,7 +472,7 @@ window.addEventListener("hashchange",()=>{if(location.hash==="#repos")show("repo
   const res=await fetch("items.json");const rd=res.body.getReader();let got=0,parts=[];
   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("load").textContent=`Loading the catalog… ${Math.round(got/1024)} KB`}
   const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
-  ITEMS=JSON.parse(new TextDecoder().decode(buf));ITEMS.forEach((i,j)=>{i._i=j;i._w=worksIn(i)});buildIdx();loadVecs();
+  ITEMS=JSON.parse(new TextDecoder().decode(buf));ITEMS.forEach((i,j)=>{i._i=j;i._w=worksIn(i)});buildIdx();SEM.vp=loadVecs();
   fromParams(location.search);if(FIT){$("proj").hidden=true}
   $("h1").textContent=`${ITEMS.length.toLocaleString()} skills, subagents and plugins. Describe your task to find them.`;
   draw();show(location.hash==="#repos"?"repos":"items");
