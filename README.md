@@ -2,7 +2,7 @@
 
 Searchable catalog of original AI agent skills, subagents and plugins. Updated daily. No forks or copies.
 
-**Open the catalog:** https://ivansegrt.github.io/original-agent-skills/ (live once this repo is public and GitHub Pages is on)
+**Open the catalog:** https://ivansegrt.github.io/original-agent-skills/
 
 ## The rule: originals only
 
@@ -48,3 +48,11 @@ Open an issue with the repo link. It must be the original source of its skills o
 ## Topics
 
 agent-skills, claude-code, subagents, mcp, ai-agents, claude-skills, catalog
+
+## Credits
+
+Every skill, subagent and plugin in this catalog belongs to its original author. This project only collects and links to their work. A big thank you to all the authors for sharing it openly. You can find the full list of source repos in [repo-list.md](repo-list.md).
+
+## Suggestions welcome
+
+Know an original repo I missed, found a mistake, or have an idea to make the catalog better? [Open an issue](https://github.com/ivansegrt/original-agent-skills/issues), and I'll take a look.
