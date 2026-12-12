@@ -351,8 +351,31 @@ const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,{D,NT,W,TW}=simPrep(),A=new
  const a=simVec[i._i],out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;const b=simVec[j];let d=0;for(const[t,w]of a.v){const u=b.v.get(t);if(u)d+=w*u}if(d>0)out.push([d/(a.n*b.n),x])});
  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])};
 const simHtml=i=>similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p class=\"note2\">No close matches.</p>";
+/* hover (or keyboard focus) on a similar item for half a second: a small card comparing it with the open item */
+const simTip=document.createElement("div");simTip.id="simTip";simTip.setAttribute("role","tooltip");simTip.hidden=true;document.body.appendChild(simTip);
+let tipT=0,tipFor=null;
+const tipHide=()=>{clearTimeout(tipT);tipT=0;tipFor=null;simTip.hidden=true};
+const tipHtml=(x,i)=>{const A=new Set(i.g),B=new Set(x.g),both=x.g.filter(g=>A.has(g)),onlyX=x.g.filter(g=>!A.has(g)),onlyI=i.g.filter(g=>!B.has(g));
+ const cut=s=>{s=String(s||"");return s.length>170?s.slice(0,167).replace(/\s+\S*$/,"")+"…":s};
+ const row=(l,v)=>v?`<div><dt>${esc(l)}</dt><dd>${v}</dd></div>`:"";
+ return `<b>${esc(x.n)}</b><p>${esc(cut(x.d))}</p><dl>`+
+  row("Type",x.t===i.t?`Both are ${esc(x.t.toLowerCase())}s`:`${esc(x.t)} (the open item is a ${esc(i.t.toLowerCase())})`)+
+  row("Source",x.r===i.r?"Same repo":esc(x.r))+
+  row("Both cover",both.map(esc).join(", "))+
+  row("Only this one",onlyX.map(esc).join(", "))+
+  row("Only "+i.n,onlyI.map(esc).join(", "))+"</dl>"};
+const tipShow=b=>{const x=ITEMS[+b.dataset.i],i=ITEMS[+$("dBody").dataset.cur];if(!x||!i)return;simTip.innerHTML=tipHtml(x,i);simTip.hidden=false;
+ const r=b.getBoundingClientRect(),w=simTip.offsetWidth,h=simTip.offsetHeight,vw=innerWidth,vh=innerHeight;
+ let left=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),top=r.top-h-8;if(top<8)top=Math.min(r.bottom+8,vh-h-8);
+ simTip.style.left=left+"px";simTip.style.top=top+"px"};
+const tipArm=b=>{if(tipFor===b)return;tipHide();tipFor=b;tipT=setTimeout(()=>{if(tipFor===b&&b.isConnected)tipShow(b)},500)};
+$("dBody").addEventListener("mouseover",e=>{const b=e.target.closest(".simb");if(b)tipArm(b)});
+$("dBody").addEventListener("mouseout",e=>{const b=e.target.closest(".simb");if(b&&!b.contains(e.relatedTarget))tipHide()});
+$("dBody").addEventListener("focusin",e=>{const b=e.target.closest(".simb");if(b)tipArm(b);else tipHide()});
+$("dBody").addEventListener("focusout",e=>{if(e.target.closest(".simb"))tipHide()});
+["scroll","click"].forEach(t=>$("dBody").addEventListener(t,tipHide,true));document.addEventListener("keydown",e=>{if(e.key==="Escape")tipHide()});
 let lastFocus=null;
-const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.activeElement;const ty=TYPES.find(t=>t[0]===i.t),rp=STARS[i.r],url=`https://github.com/${i.r}${i.u?"/"+i.u:""}`;
+const openItem=async idx=>{const i=ITEMS[idx];if(!i)return;lastFocus=document.activeElement;tipHide();$("dBody").dataset.cur=idx;const ty=TYPES.find(t=>t[0]===i.t),rp=STARS[i.r],url=`https://github.com/${i.r}${i.u?"/"+i.u:""}`;
  $("dlg").style.setProperty("--c",`var(${ty[1]})`);
  $("dBody").innerHTML=`<div class="dk">${esc(i.t)}</div><h2 id="dTitle">${esc(i.n)}</h2><p class="dd">${esc(i.d)}</p>
  <div class="tags">${i.g.map(g=>`<button class="tg" data-tag="${esc(g)}">${esc(g)}</button>`).join("")}</div>
