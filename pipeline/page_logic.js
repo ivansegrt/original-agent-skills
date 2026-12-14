@@ -350,9 +350,9 @@ const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,{D,NT,W,TW}=simPrep(),A=new
  if(!simVec){simVec=ITEMS.map(x=>{const v=new Map();let n=0;for(const[t,c]of x._f){const df=IDX.df.get(t)||1,w=c*Math.log(IDX.N/df);v.set(t,w);n+=w*w}return{v,n:Math.sqrt(n)||1}})}
  const a=simVec[i._i],out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;const b=simVec[j];let d=0;for(const[t,w]of a.v){const u=b.v.get(t);if(u)d+=w*u}if(d>0)out.push([d/(a.n*b.n),x])});
  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])};
-const simHtml=i=>similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p class=\"note2\">No close matches.</p>";
+const simHtml=i=>similar(i).map(x=>`<div class="simw"><button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button><button class="cmpb" data-c="${x._i}" aria-expanded="false">Compare</button><div class="cmpp tipc" hidden></div></div>`).join("")||"<p class=\"note2\">No close matches.</p>";
 /* hover (or keyboard focus) on a similar item for half a second: a small card comparing it with the open item */
-const simTip=document.createElement("div");simTip.id="simTip";simTip.setAttribute("role","tooltip");simTip.hidden=true;document.body.appendChild(simTip);
+const simTip=document.createElement("div");simTip.id="simTip";simTip.className="tipc";simTip.setAttribute("role","tooltip");simTip.hidden=true;document.body.appendChild(simTip);
 let tipT=0,tipFor=null;
 const tipHide=()=>{clearTimeout(tipT);tipT=0;tipFor=null;simTip.hidden=true};
 const tipHtml=(x,i)=>{const A=new Set(i.g),B=new Set(x.g),both=x.g.filter(g=>A.has(g)),onlyX=x.g.filter(g=>!A.has(g)),onlyI=i.g.filter(g=>!B.has(g));
@@ -427,6 +427,7 @@ const closeItem=()=>{if($("dlg").hidden)return;$("dlg").hidden=true;$("shade").h
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b){if(e.target.id==="shade")closeItem();return}
  if(b.dataset.copy!==undefined){navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)},()=>{b.textContent="Select and copy";});return}
+ if(b.classList.contains("cmpb")){const p=b.nextElementSibling,x=ITEMS[+b.dataset.c],i=ITEMS[+$("dBody").dataset.cur],on=p.hidden;if(on&&x&&i)p.innerHTML=tipHtml(x,i);p.hidden=!on;b.setAttribute("aria-expanded",on);b.textContent=on?"Hide":"Compare";return}
  if(b.classList.contains("open")){openItem(+b.dataset.i);return}
  if(b.id==="dClose"){closeItem();return}
  if(b.id==="share"){const u=shareUrl(),done=()=>{b.textContent="Link copied";setTimeout(()=>b.textContent="Copy link to these results",1800)};
