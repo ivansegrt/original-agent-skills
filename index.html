@@ -142,23 +142,27 @@ body.lock{overflow:hidden}
 #shareOut{flex:1 1 100%;font:13px ui-monospace,Menlo,monospace;min-height:36px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side details:not([open]){padding:4px 0}}
 @media(max-width:480px){.tabs{width:100%}.tab{flex:1}}
-#simTip{position:fixed;z-index:60;width:min(360px,calc(100vw - 16px));border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 14px 40px rgba(8,16,40,.28),0 2px 6px rgba(8,16,40,.12);font-size:14px;line-height:1.45;pointer-events:none;overflow:hidden;animation:tipIn .14s ease-out}
-@keyframes tipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#simTip{animation:none}}
-#simTip .th{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--c);color:#fff}
-#simTip .tb{font-weight:700;font-size:12px;background:rgba(255,255,255,.22);padding:2px 9px;border-radius:99px}
-#simTip .tm{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}#simTip .tm i{display:block;height:100%;background:#fff;border-radius:99px}
-#simTip .tp{font-size:12px;font-weight:700;white-space:nowrap}
-#simTip .tbody{padding:12px 14px 14px;display:grid;gap:8px}
-#simTip .tn{font-size:17px;line-height:1.2}#simTip .tr{font-size:12.5px;color:var(--mute);margin-top:-4px}
-#simTip .td{margin:0;color:var(--ink);opacity:.85}
-#simTip .tf{display:flex;flex-wrap:wrap;gap:6px}#simTip .tk{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px}
-#simTip .tk.ok{background:light-dark(#e3f6ec,#0f3a2a);color:light-dark(#067647,#7ee2b0)}#simTip .tk.df{background:light-dark(#fff1e0,#3d2a10);color:light-dark(#9a4a00,#ffc27a)}
-#simTip .ts{display:grid;gap:4px}#simTip .tl{font-size:12px;font-weight:700;color:var(--mute)}#simTip .tcs{display:flex;flex-wrap:wrap;gap:5px}
-#simTip .tc{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid transparent}
-#simTip .tc.sh{background:light-dark(#067647,#2fbf7f);color:light-dark(#fff,#04140c);font-weight:600}
-#simTip .tc.ox{border-color:var(--c,#2f6fff);border-color:light-dark(#2f6fff,#7fa6ff);color:light-dark(#1d4fd8,#a9c2ff)}
-#simTip .tc.oi{border:1px dashed var(--line);color:var(--mute)}
+#simTip{position:fixed;z-index:60;width:min(360px,calc(100vw - 16px));pointer-events:none}
+.tipc{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 14px 40px rgba(8,16,40,.28),0 2px 6px rgba(8,16,40,.12);font-size:14px;line-height:1.45;overflow:hidden;animation:tipIn .14s ease-out}
+@keyframes tipIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.tipc{animation:none}}
+.tipc .th{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--c);color:#fff}
+.tipc .tb{font-weight:700;font-size:12px;background:rgba(255,255,255,.22);padding:2px 9px;border-radius:99px}
+.tipc .tm{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}.tipc .tm i{display:block;height:100%;background:#fff;border-radius:99px}
+.tipc .tp{font-size:12px;font-weight:700;white-space:nowrap}
+.tipc .tbody{padding:12px 14px 14px;display:grid;gap:8px}
+.tipc .tn{font-size:17px;line-height:1.2}.tipc .tr{font-size:12.5px;color:var(--mute);margin-top:-4px}
+.tipc .td{margin:0;color:var(--ink);opacity:.85}
+.tipc .tf{display:flex;flex-wrap:wrap;gap:6px}.tipc .tk{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px}
+.tipc .tk.ok{background:light-dark(#e3f6ec,#0f3a2a);color:light-dark(#067647,#7ee2b0)}.tipc .tk.df{background:light-dark(#fff1e0,#3d2a10);color:light-dark(#9a4a00,#ffc27a)}
+.tipc .ts{display:grid;gap:4px}.tipc .tl{font-size:12px;font-weight:700;color:var(--mute)}.tipc .tcs{display:flex;flex-wrap:wrap;gap:5px}
+.tipc .tc{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid transparent}
+.tipc .tc.sh{background:light-dark(#067647,#2fbf7f);color:light-dark(#fff,#04140c);font-weight:600}
+.tipc .tc.ox{border-color:var(--c,#2f6fff);border-color:light-dark(#2f6fff,#7fa6ff);color:light-dark(#1d4fd8,#a9c2ff)}
+.tipc .tc.oi{border:1px dashed var(--line);color:var(--mute)}
 @media(hover:none){#simTip{display:none}}
+.simw{display:grid;gap:6px;align-content:start}.cmpb{display:none;font:600 14px/1 inherit;min-height:40px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}.cmpb[aria-expanded=true]{background:var(--bg)}
+.cmpp{box-shadow:none;border-radius:10px}
+@media(hover:none){.simw{grid-template-columns:minmax(0,1fr) auto}.cmpp{grid-column:1/-1}.cmpb{display:block;padding:0 14px}.simb{min-height:44px}}
 .prev.md{white-space:normal;font-size:15px;line-height:1.55;padding:14px 18px;max-height:520px}
 .md>:first-child,.md .mh:first-child{margin-top:0}.md p,.md ul,.md ol,.md pre,.md blockquote,.md .mt{margin:0 0 .75em}.md ul,.md ol{padding-inline-start:1.4em}.md li{margin:.15em 0}
 .md .mh{margin-top:1.1em;font-weight:700;line-height:1.25;margin-bottom:.45em}.md .mh1{font-size:1.45em}.md .mh2{font-size:1.25em;padding-bottom:.2em;border-bottom:1px solid var(--line)}.md .mh3{font-size:1.1em}.md .mh4,.md .mh5,.md .mh6{font-size:1em}
@@ -671,9 +675,9 @@ const similar=i=>{if(SEM.V){const V=SEM.V,o=i._i*384,{D,NT,W,TW}=simPrep(),A=new
  if(!simVec){simVec=ITEMS.map(x=>{const v=new Map();let n=0;for(const[t,c]of x._f){const df=IDX.df.get(t)||1,w=c*Math.log(IDX.N/df);v.set(t,w);n+=w*w}return{v,n:Math.sqrt(n)||1}})}
  const a=simVec[i._i],out=[];ITEMS.forEach((x,j)=>{if(j===i._i||x.n===i.n)return;const b=simVec[j];let d=0;for(const[t,w]of a.v){const u=b.v.get(t);if(u)d+=w*u}if(d>0)out.push([d/(a.n*b.n),x])});
  return out.sort((p,q)=>q[0]-p[0]).slice(0,6).map(z=>z[1])};
-const simHtml=i=>similar(i).map(x=>`<button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button>`).join("")||"<p class=\"note2\">No close matches.</p>";
+const simHtml=i=>similar(i).map(x=>`<div class="simw"><button class="open simb" data-i="${x._i}"><b>${esc(x.n)}</b><span>${esc(x.t)} · ${esc(x.r)}</span></button><button class="cmpb" data-c="${x._i}" aria-expanded="false">Compare</button><div class="cmpp tipc" hidden></div></div>`).join("")||"<p class=\"note2\">No close matches.</p>";
 /* hover (or keyboard focus) on a similar item for half a second: a small card comparing it with the open item */
-const simTip=document.createElement("div");simTip.id="simTip";simTip.setAttribute("role","tooltip");simTip.hidden=true;document.body.appendChild(simTip);
+const simTip=document.createElement("div");simTip.id="simTip";simTip.className="tipc";simTip.setAttribute("role","tooltip");simTip.hidden=true;document.body.appendChild(simTip);
 let tipT=0,tipFor=null;
 const tipHide=()=>{clearTimeout(tipT);tipT=0;tipFor=null;simTip.hidden=true};
 const tipHtml=(x,i)=>{const A=new Set(i.g),B=new Set(x.g),both=x.g.filter(g=>A.has(g)),onlyX=x.g.filter(g=>!A.has(g)),onlyI=i.g.filter(g=>!B.has(g));
@@ -748,6 +752,7 @@ const closeItem=()=>{if($("dlg").hidden)return;$("dlg").hidden=true;$("shade").h
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b){if(e.target.id==="shade")closeItem();return}
  if(b.dataset.copy!==undefined){navigator.clipboard?.writeText(b.dataset.copy).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)},()=>{b.textContent="Select and copy";});return}
+ if(b.classList.contains("cmpb")){const p=b.nextElementSibling,x=ITEMS[+b.dataset.c],i=ITEMS[+$("dBody").dataset.cur],on=p.hidden;if(on&&x&&i)p.innerHTML=tipHtml(x,i);p.hidden=!on;b.setAttribute("aria-expanded",on);b.textContent=on?"Hide":"Compare";return}
  if(b.classList.contains("open")){openItem(+b.dataset.i);return}
  if(b.id==="dClose"){closeItem();return}
  if(b.id==="share"){const u=shareUrl(),done=()=>{b.textContent="Link copied";setTimeout(()=>b.textContent="Copy link to these results",1800)};
