@@ -171,10 +171,14 @@ def main():
         link = {key(i): f"https://github.com/{i['r']}" + (f"/{i['u']}" if i.get("u") else "") for i in old + new}
         fmt = lambda k: f"- [{k[2]}]({link[k]}) ({k[1]}, {k[0]})"
         now_by = {(i["t"], i["n"].lower()): i["r"] for i in new}
+        try:  # items found in each repo before same-name merging
+            in_raw = {(i["r"], i["t"], i["n"].lower()) for i in json.load(open(raw))}
+        except Exception:
+            in_raw = set()
         def gone(k):
             r2 = now_by.get((k[1], k[2].lower()))
-            if r2 and r2 != k[0]:
-                return f"- {k[2]} ({k[1]}): still in [{k[0]}](https://github.com/{k[0]}), but now credited to the original, [{r2}](https://github.com/{r2})"
+            if r2 and r2 != k[0] and (k[0], k[1], k[2].lower()) in in_raw:
+                return f"- {k[2]} ({k[1]}): still in [{k[0]}](https://github.com/{k[0]}), but now listed under [{r2}](https://github.com/{r2}), the higher-ranked source with the same name"
             return f"- {k[2]} ({k[1]}, [{k[0]}](https://github.com/{k[0]})), no longer in the repo"
         sec = [f"## {today.isoformat()}", "", f"{len(old)} → {len(new)} items.", ""]
         if nk - ok:
