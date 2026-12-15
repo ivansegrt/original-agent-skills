@@ -12,13 +12,31 @@ def keep(i):
 it=[i for i in it if keep(i)]
 it.append(dict(n='Hugging Face MCP Server',d='Official Hugging Face MCP server: connect your agent to the Hub (models, datasets, Spaces, papers) and thousands of Gradio AI apps. Available as a Claude connector.',t='MCP server',r='huggingface/hf-mcp-server',p=''))
 it=[i for i in it if (not i['p'].startswith('.claude/') or i['r']=='nateherkai/herk-edit-kit') and 'example-plugin' not in i['p'] and 'template' not in i['n'].lower()]
-PRI=['anthropics/skills','openai/skills','modelcontextprotocol/servers','obra/superpowers','mattpocock/skills','wshobson/agents','VoltAgent/awesome-claude-code-subagents','gamedev-skills/awesome-gamedev-agent-skills','Illyism/seo-skills','OthmanAdi/planning-with-files','Leonxlnx/taste-skill','ibelick/skills','mattpocock/cookout','msitarzewski/agency-agents','nextlevelbuilder/ui-ux-pro-max-skill','garrytan/gstack','cloudflare/security-audit-skill','mvanhorn/last30days-skill','coreyhaines31/marketingskills','emilkowalski/skills','Imbad0202/academic-research-skills','obsidianmd/obsidian-skills','phuryn/pm-skills','google/elephant-goldfish-model','op7418/guizang-ppt-skill','Vincentwei1021/video-shotcraft','elementalsouls/Claude-BugHunter','JimLiu/baoyu-skills','Yuan1z0825/nature-skills','KKKKhazix/khazix-skills','alchaincyf/nuwa-skill','alchaincyf/huashu-design','lemomo-ai/lemo-opuscar','latent-spaces/brag','titanwings/distilly','coreyhaines31/makerskills','garrytan/gbrain','phuryn/product-engineering','phuryn/work-humanizer','nateherkai/scroll-craft','RinDig/icm-architect','heygen-com/hyperframes','nateherkai/herk-edit-kit','huggingface/skills','huggingface/pwc-cli','huggingface/transformers-to-mlx','huggingface/hf-mcp-server','addyosmani/agent-skills','DietrichGebert/ponytail','JuliusBrussee/caveman','pbakaus/impeccable','HKUDS/CLI-Anything','K-Dense-AI/scientific-agent-skills','mukul975/Anthropic-Cybersecurity-Skills','zhaoxuya520/reverse-skill','humanlayer/skills','blader/humanizer','ayghri/i-have-adhd','cathrynlavery/diagram-design','tt-a1i/archify','virgiliojr94/book-to-skill','jakubkrehel/make-interfaces-feel-better','JetBrains/go-modern-guidelines','remotion-dev/remotion','Graphify-Labs/graphify','Panniantong/Agent-Reach','alirezarezvani/claude-skills','anthropics/claude-plugins-official','openai/plugins','anthropics/financial-services','affaan-m/ECC','github/awesome-copilot','garrytan/gskills']
+PRI=['anthropics/skills','anthropics/knowledge-work-plugins','anthropics/claude-for-legal','openai/skills','modelcontextprotocol/servers','obra/superpowers','mattpocock/skills','wshobson/agents','VoltAgent/awesome-claude-code-subagents','gamedev-skills/awesome-gamedev-agent-skills','Illyism/seo-skills','OthmanAdi/planning-with-files','Leonxlnx/taste-skill','ibelick/skills','mattpocock/cookout','msitarzewski/agency-agents','nextlevelbuilder/ui-ux-pro-max-skill','garrytan/gstack','cloudflare/security-audit-skill','mvanhorn/last30days-skill','coreyhaines31/marketingskills','emilkowalski/skills','Imbad0202/academic-research-skills','obsidianmd/obsidian-skills','phuryn/pm-skills','google/elephant-goldfish-model','op7418/guizang-ppt-skill','Vincentwei1021/video-shotcraft','elementalsouls/Claude-BugHunter','JimLiu/baoyu-skills','Yuan1z0825/nature-skills','KKKKhazix/khazix-skills','alchaincyf/nuwa-skill','alchaincyf/huashu-design','lemomo-ai/lemo-opuscar','latent-spaces/brag','titanwings/distilly','coreyhaines31/makerskills','garrytan/gbrain','phuryn/product-engineering','phuryn/work-humanizer','hardikpandya/stop-slop','duckdb/duckdb-skills','Parcha-ai/parcha-skills','LearnPrompt/awesome-seedance','nateherkai/scroll-craft','RinDig/icm-architect','heygen-com/hyperframes','nateherkai/herk-edit-kit','huggingface/skills','huggingface/pwc-cli','huggingface/transformers-to-mlx','huggingface/hf-mcp-server','addyosmani/agent-skills','DietrichGebert/ponytail','JuliusBrussee/caveman','pbakaus/impeccable','HKUDS/CLI-Anything','K-Dense-AI/scientific-agent-skills','mukul975/Anthropic-Cybersecurity-Skills','zhaoxuya520/reverse-skill','humanlayer/skills','blader/humanizer','ayghri/i-have-adhd','cathrynlavery/diagram-design','tt-a1i/archify','virgiliojr94/book-to-skill','jakubkrehel/make-interfaces-feel-better','JetBrains/go-modern-guidelines','remotion-dev/remotion','Graphify-Labs/graphify','Panniantong/Agent-Reach','alirezarezvani/claude-skills','anthropics/claude-plugins-official','openai/plugins','anthropics/financial-services','affaan-m/ECC','github/awesome-copilot','garrytan/gskills']
 g=collections.defaultdict(list)
 for i in it: g[(i['t'],i['n'].lower())].append(i)
+# Same type and name is not enough to call two items copies: generic names (setup, capture, review)
+# are reused for different skills. Items merge only when their descriptions or contents also match;
+# the highest-ranked repo in PRI keeps the entry and the copies are listed under 'also'.
+WORD=re.compile(r"[a-z0-9]{3,}")
+STOP=set("the and for with that this use when you your are from into any can its not but all has have will what how who their them then than also only more most some such each other about using used uses".split())
+def words(t): return {w for w in WORD.findall((t or '').lower()) if w not in STOP}
+def jac(a,b): return len(a&b)/len(a|b) if a and b else 0.0
+def same(a,b):
+    if jac(a['_dw'],b['_dw'])>=0.2: return True
+    return jac(a['_bw'],b['_bw'])>=0.25
 out=[]
 for k,v in g.items():
     v.sort(key=lambda i:PRI.index(i['r']))
-    m=dict(v[0]); m['also']=sorted({i['r'] for i in v[1:]}-{m['r']}); out.append(m)
+    for i in v: i['_dw'],i['_bw']=words(i['d']),words(i.get('b',''))
+    groups=[]
+    for i in v:
+        for gr in groups:
+            if same(gr[0],i): gr.append(i); break
+        else: groups.append([i])
+    for gr in groups:
+        m={x:y for x,y in gr[0].items() if not x.startswith('_')}
+        m['also']=sorted({i['r'] for i in gr[1:]}-{m['r']}); out.append(m)
 T=[
 ("React & Next.js",r"react|next\.?js|remix\b|jsx"),
 ("Vue, Angular, Svelte",r"\bvue|nuxt|angular|svelte"),

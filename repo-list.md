@@ -14,8 +14,8 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 ## Skill collections
 
 - ★ [mattpocock/skills](https://github.com/mattpocock/skills) (347.9k stars, pushed 2026-12-15): Matt Pocock's personal engineering skills, straight from his .agents directory.
-- ★ [obra/superpowers](https://github.com/obra/superpowers) (338.2k stars, pushed 2026-12-12): Skills framework and dev methodology: brainstorm, plan, TDD, review, with sub-agents.
-- ★ [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) (28.6k stars, pushed 2026-12-13): Persistent file-based planning so long agent tasks survive crashes and resets.
+- ★ [obra/superpowers](https://github.com/obra/superpowers) (338.3k stars, pushed 2026-12-12): Skills framework and dev methodology: brainstorm, plan, TDD, review, with sub-agents.
+- ★ [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) (28.6k stars, pushed 2026-12-15): Persistent file-based planning so long agent tasks survive crashes and resets.
 - [affaan-m/ECC](https://github.com/affaan-m/ECC) (323.2k stars, pushed 2026-12-15): Large agent harness kit: skills, instincts, memory, security and hooks.
 - [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (129.5k stars, pushed 2026-12-15): Skills that give coding agents design taste: art direction and visual checks.
 - [ibelick/skills](https://github.com/ibelick/skills) (3.3k stars, pushed 2026-12-11): Ibelick's design-engineering skills: UI cleanup, accessibility, motion performance, DESIGN.md, device frames.
@@ -24,7 +24,7 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (15.4k stars, pushed 2026-12-15): 79 game-dev skills for Godot, Unity, Unreal and more.
 - [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft) (6.4k stars, pushed 2026-09-30): Skill and plugin for premium scroll-driven websites with a real design standard.
 - [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (12.6k stars, pushed 2026-10-24): Skill that designs a process or idea into an ICM workspace, folder structure as agent architecture.
-- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (106.0k stars, pushed 2026-12-15): HeyGen's open-source HTML-to-video editor with agent skills; original source of the HyperFrames skills.
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (106.1k stars, pushed 2026-12-15): HeyGen's open-source HTML-to-video editor with agent skills; original source of the HyperFrames skills.
 - [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) (3.6k stars, pushed 2026-10-14): Video-editing kit with 10 original skills for cuts, storytelling, short-form and motion graphics.
 - [Illyism/seo-skills](https://github.com/Illyism/seo-skills) (2.6k stars, pushed 2026-12-15): 30 SEO skills: technical audits, content, schema. A good niche example.
 
@@ -48,7 +48,7 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 ## MCP servers
 
 - ★ [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) (92.9k stars, pushed 2026-12-13): Official reference MCP servers: filesystem, git, fetch, memory and more.
-- ★ [upstash/context7](https://github.com/upstash/context7) (66.5k stars, pushed 2026-12-15): Feeds agents up-to-date library docs so code isn't based on stale APIs.
+- ★ [upstash/context7](https://github.com/upstash/context7) (66.4k stars, pushed 2026-12-15): Feeds agents up-to-date library docs so code isn't based on stale APIs.
 - ★ [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) (41.1k stars, pushed 2026-12-14): Lets agents drive a real browser with Playwright.
 - [github/github-mcp-server](https://github.com/github/github-mcp-server) (35.3k stars, pushed 2026-12-14): GitHub's official MCP server for repos, issues, PRs and Actions.
 - [modelcontextprotocol/registry](https://github.com/modelcontextprotocol/registry) (7.6k stars, pushed 2026-12-15): Community-driven official registry service for MCP servers.
@@ -88,9 +88,9 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 ## Added from agent-skills-index
 
 - [anthropics/financial-services](https://github.com/anthropics/financial-services) (41.9k stars, pushed 2026-11-30): Anthropic's finance plugins: agent, vertical and partner-built skills for banking, investing and analysis.
-- [openai/plugins](https://github.com/openai/plugins) (8.9k stars, pushed 2026-12-14): OpenAI's official Codex plugin directory, with skills from partners like Vercel, Twilio and Zoom.
+- [openai/plugins](https://github.com/openai/plugins) (9.0k stars, pushed 2026-12-14): OpenAI's official Codex plugin directory, with skills from partners like Vercel, Twilio and Zoom.
 - ★ [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (124.9k stars, pushed 2026-12-03): Addy Osmani's engineering skills: frontend, performance, accessibility, code quality.
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (213.6k stars, pushed 2026-12-14): Skills that keep coding agents disciplined: review, audit and focused execution.
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (213.7k stars, pushed 2026-12-14): Skills that keep coding agents disciplined: review, audit and focused execution.
 - [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (126.9k stars, pushed 2026-12-08): Terse 'caveman' output style that cuts agent tokens, plus commit and review helpers.
 - ★ [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (126.8k stars, pushed 2026-12-15): Design-quality skill and reviewer agents so agent-built UIs look finished.
 - [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) (73.8k stars, pushed 2026-11-20): Turns any app into an agent-usable CLI; 80+ ready skills for specific apps.
@@ -164,3 +164,9 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [phuryn/work-humanizer](https://github.com/phuryn/work-humanizer) (0.1k stars, pushed 2026-10-10): Takes the AI tone out of work writing without changing what it says or commits to.
 - [phuryn/claude-usage](https://github.com/phuryn/claude-usage) (2.4k stars, pushed 2026-12-01): Local dashboard for Claude Code token usage, costs and session history.
 - [phuryn/mini-harness](https://github.com/phuryn/mini-harness) (0.3k stars, pushed 2026-12-11): Teaching-size agent harness (~1,400 lines of Python) with goal mode, permissions, skills and MCP.
+- [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (38.1k stars, pushed 2026-12-14): Anthropic's plugins for knowledge workers in Claude Cowork: sales, finance, legal, data, support, product and more.
+- [anthropics/claude-for-legal](https://github.com/anthropics/claude-for-legal) (10.3k stars, pushed 2026-12-15): Anthropic's plugin suite for legal work: contract review, NDA triage, diligence and research.
+- [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) (19.7k stars, pushed 2026-03-17): A skill that removes AI tells from prose.
+- [duckdb/duckdb-skills](https://github.com/duckdb/duckdb-skills) (0.6k stars, pushed 2026-11-17): Official DuckDB skills: query local files and databases with SQL from your agent.
+- [Parcha-ai/parcha-skills](https://github.com/Parcha-ai/parcha-skills) (0.1k stars, pushed 2026-12-08): Skills for running long coding-agent sessions safely: blast radius checks, proof ladders and more.
+- [LearnPrompt/awesome-seedance](https://github.com/LearnPrompt/awesome-seedance) (2.9k stars, pushed 2026-12-14): Evidence-led Seedance video prompt library with skills, traced to original posts and retested.

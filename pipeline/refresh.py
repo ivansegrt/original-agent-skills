@@ -32,7 +32,7 @@ ITEM_REPOS = """anthropics/skills anthropics/claude-plugins-official openai/skil
 obra/superpowers mattpocock/skills wshobson/agents VoltAgent/awesome-claude-code-subagents
 gamedev-skills/awesome-gamedev-agent-skills Illyism/seo-skills OthmanAdi/planning-with-files Leonxlnx/taste-skill ibelick/skills
 mattpocock/cookout msitarzewski/agency-agents nextlevelbuilder/ui-ux-pro-max-skill garrytan/gstack cloudflare/security-audit-skill mvanhorn/last30days-skill coreyhaines31/marketingskills emilkowalski/skills Imbad0202/academic-research-skills obsidianmd/obsidian-skills phuryn/pm-skills google/elephant-goldfish-model op7418/guizang-ppt-skill Vincentwei1021/video-shotcraft elementalsouls/Claude-BugHunter JimLiu/baoyu-skills Yuan1z0825/nature-skills KKKKhazix/khazix-skills alchaincyf/nuwa-skill alchaincyf/huashu-design lemomo-ai/lemo-opuscar latent-spaces/brag titanwings/distilly
-coreyhaines31/makerskills garrytan/gbrain garrytan/gskills phuryn/product-engineering phuryn/work-humanizer
+coreyhaines31/makerskills garrytan/gbrain garrytan/gskills phuryn/product-engineering phuryn/work-humanizer anthropics/knowledge-work-plugins anthropics/claude-for-legal hardikpandya/stop-slop duckdb/duckdb-skills Parcha-ai/parcha-skills LearnPrompt/awesome-seedance
 nateherkai/scroll-craft RinDig/icm-architect heygen-com/hyperframes nateherkai/herk-edit-kit
 huggingface/skills huggingface/pwc-cli huggingface/transformers-to-mlx huggingface/hf-mcp-server
 anthropics/financial-services openai/plugins
@@ -110,6 +110,8 @@ def main():
     raw = os.path.join(work, "raw.json"); new_path = os.path.join(work, "items.json")
     r1 = run([sys.executable, "-I", os.path.join(HERE, "extract.py"), repos, raw])
     r2 = run([sys.executable, "-I", os.path.join(HERE, "tag.py"), raw, new_path])
+    if os.environ.get("CATALOG_KEEP_RAW"):
+        shutil.copy(raw, os.environ["CATALOG_KEEP_RAW"])
     if r1.returncode or r2.returncode:
         sys.exit("extract/tag failed:\n" + r1.stderr + r2.stderr)
     new = json.load(open(new_path))
