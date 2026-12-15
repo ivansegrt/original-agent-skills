@@ -154,3 +154,4 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) (69.9k stars, pushed 2026-12-15): Claude Code best practices, from vibe coding to agentic engineering.
 - [luongnv89/claude-howto](https://github.com/luongnv89/claude-howto) (48.0k stars, pushed 2026-12-12): Visual, example-driven Claude Code guide with copy-paste templates.
 - [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) (38.1k stars, pushed 2026-12-13): 1,000+ agent skills from official dev teams and the community (formerly awesome-agent-skills).
+- [agentuniverse-ai/agentUniverse](https://github.com/agentuniverse-ai/agentUniverse) (2.4k stars, pushed 2026-10-25): Ant Group's Python framework for building multi-agent apps with ready collaboration patterns (PEER, DOE).
