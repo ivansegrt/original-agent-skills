@@ -170,11 +170,17 @@ def main():
     if nk != ok:
         link = {key(i): f"https://github.com/{i['r']}" + (f"/{i['u']}" if i.get("u") else "") for i in old + new}
         fmt = lambda k: f"- [{k[2]}]({link[k]}) ({k[1]}, {k[0]})"
+        now_by = {(i["t"], i["n"].lower()): i["r"] for i in new}
+        def gone(k):
+            r2 = now_by.get((k[1], k[2].lower()))
+            if r2 and r2 != k[0]:
+                return f"- {k[2]} ({k[1]}): still in [{k[0]}](https://github.com/{k[0]}), but now credited to the original, [{r2}](https://github.com/{r2})"
+            return f"- {k[2]} ({k[1]}, [{k[0]}](https://github.com/{k[0]})), no longer in the repo"
         sec = [f"## {today.isoformat()}", "", f"{len(old)} → {len(new)} items.", ""]
         if nk - ok:
             sec += [f"### Added ({len(nk - ok)})", ""] + [fmt(k) for k in sorted(nk - ok)] + [""]
         if ok - nk:
-            sec += [f"### Removed ({len(ok - nk)})", ""] + [f"- {k[2]} ({k[1]}, [{k[0]}](https://github.com/{k[0]})), no longer in the repo" for k in removed_names] + [""]
+            sec += [f"### Removed ({len(ok - nk)})", ""] + [gone(k) for k in removed_names] + [""]
         cl = os.path.join(CAT, "CHANGELOG.md")
         head = "# Catalog changelog\n\nSkills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.\n\n"
         body = open(cl).read().split("\n## ", 1) if os.path.exists(cl) else ["", ""]

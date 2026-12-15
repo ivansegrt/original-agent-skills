@@ -774,27 +774,27 @@ Skills, subagents and plugins added to or removed from the catalog by the daily 
 
 ### Removed (21)
 
-- benchmark (Skill, [affaan-m/ECC](https://github.com/affaan-m/ECC)), no longer in the repo
-- deep-research (Skill, [affaan-m/ECC](https://github.com/affaan-m/ECC)), no longer in the repo
-- marketing-skills (Plugin, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- ad-creative (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- churn-prevention (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- cold-email (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- content-strategy (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- copy-editing (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- copywriting (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- design-system (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- freeze (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- marketing-ideas (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- marketing-psychology (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- office-hours (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- pricing-strategy (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- programmatic-seo (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- seo-audit (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- site-architecture (Skill, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)), no longer in the repo
-- onboarding (Skill, [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official)), no longer in the repo
-- Prompt Engineer (Subagent, [github/awesome-copilot](https://github.com/github/awesome-copilot)), no longer in the repo
-- market-sizing (Skill, [openai/plugins](https://github.com/openai/plugins)), no longer in the repo
+- benchmark (Skill): still in [affaan-m/ECC](https://github.com/affaan-m/ECC), but now credited to the original, [garrytan/gstack](https://github.com/garrytan/gstack)
+- deep-research (Skill): still in [affaan-m/ECC](https://github.com/affaan-m/ECC), but now credited to the original, [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills)
+- marketing-skills (Plugin): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- ad-creative (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- churn-prevention (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- cold-email (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- content-strategy (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- copy-editing (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- copywriting (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- design-system (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+- freeze (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [garrytan/gstack](https://github.com/garrytan/gstack)
+- marketing-ideas (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- marketing-psychology (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- office-hours (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [garrytan/gstack](https://github.com/garrytan/gstack)
+- pricing-strategy (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [phuryn/pm-skills](https://github.com/phuryn/pm-skills)
+- programmatic-seo (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- seo-audit (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- site-architecture (Skill): still in [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- onboarding (Skill): still in [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official), but now credited to the original, [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
+- Prompt Engineer (Subagent): still in [github/awesome-copilot](https://github.com/github/awesome-copilot), but now credited to the original, [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents)
+- market-sizing (Skill): still in [openai/plugins](https://github.com/openai/plugins), but now credited to the original, [phuryn/pm-skills](https://github.com/phuryn/pm-skills)
 
 ## 2026-12-15 (update 2)
 
@@ -823,7 +823,7 @@ Skills, subagents and plugins added to or removed from the catalog by the daily 
 
 ### Removed (1)
 
-- chief-of-staff (Skill, [mattpocock/skills](https://github.com/mattpocock/skills)), no longer in the repo
+- chief-of-staff (Skill): still in [mattpocock/skills](https://github.com/mattpocock/skills), but now credited to the original, [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)
 
 ## 2026-12-15
 
@@ -872,7 +872,7 @@ Skills, subagents and plugins added to or removed from the catalog by the daily 
 
 ### Removed (1)
 
-- qa (Subagent, [wshobson/agents](https://github.com/wshobson/agents)), no longer in the repo
+- qa (Subagent): still in [wshobson/agents](https://github.com/wshobson/agents), but now credited to the original, [github/awesome-copilot](https://github.com/github/awesome-copilot)
 
 ## 2026-12-12
 
