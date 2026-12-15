@@ -11,7 +11,8 @@ Steps:
  3. Refresh stars, last-push date and fork/archived status of every repo in
     index.html's R array via the GitHub search API (gh api works here; gh api repos/... does not).
  4. Regenerate items-by-technology.md and the star counts in repo-list.md.
- 5. Print a summary of what changed (items added/removed per repo, repos that became forks/archived).
+ 5. Prepend the day's added/removed items to CHANGELOG.md.
+ 6. Print a summary of what changed (items added/removed per repo, repos that became forks/archived).
 It also runs embed.mjs (Node, offline: model files are cached in pipeline/model/) to rewrite
 sem/vectors.txt (base64), the meaning-search vectors, embedding only new or changed items.
 It does NOT publish: after it runs, publish index.html, items.json, sem/vectors.txt and every details/N.json
@@ -107,6 +108,7 @@ def main():
     added = collections.Counter(k[0] for k in nk - ok)
     removed = collections.Counter(k[0] for k in ok - nk)
     added_names = sorted(nk - ok)[:25]
+    removed_names = sorted(ok - nk)
 
     # refresh repo metadata in index.html
     idx = os.path.join(CAT, "index.html"); html = open(idx).read()
@@ -163,10 +165,26 @@ def main():
         md = re.sub(r"GitHub API, [\w ]+\d{4}\.", f"GitHub API, {today.day} {today:%b %Y}.", md)
         open(rl, "w").write(md)
 
+    # CHANGELOG.md: newest day first, every added and removed item by name
+    if nk != ok:
+        link = {key(i): f"https://github.com/{i['r']}" + (f"/{i['u']}" if i.get("u") else "") for i in old + new}
+        fmt = lambda k: f"- [{k[2]}]({link[k]}) ({k[1]}, {k[0]})"
+        sec = [f"## {today.isoformat()}", "", f"{len(old)} → {len(new)} items.", ""]
+        if nk - ok:
+            sec += [f"### Added ({len(nk - ok)})", ""] + [fmt(k) for k in sorted(nk - ok)] + [""]
+        if ok - nk:
+            sec += [f"### Removed ({len(ok - nk)})", ""] + [f"- {k[2]} ({k[1]}, [{k[0]}](https://github.com/{k[0]})), no longer in the repo" for k in removed_names] + [""]
+        cl = os.path.join(CAT, "CHANGELOG.md")
+        head = "# Catalog changelog\n\nSkills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.\n\n"
+        body = open(cl).read().split("\n## ", 1) if os.path.exists(cl) else ["", ""]
+        rest = ("## " + body[1]) if len(body) > 1 and body[1] else ""
+        rest = re.sub(rf"^## {today.isoformat()}\n.*?(?=^## |\Z)", "", rest, flags=re.S | re.M)  # rerun same day: replace
+        open(cl, "w").write(head + "\n".join(sec) + "\n" + rest)
     json.dump({n: meta_full[n.lower()][1] for n in all_names if n.lower() in meta_full}, open(state_path, "w"), indent=1)
     print(json.dumps({"changed": True, "repos_pushed_since_last_run": changed, "items_before": len(old), "items_after": len(new),
                       "added_by_repo": dict(added), "removed_by_repo": dict(removed),
-                      "some_added": [f"{t} {n} ({r})" for r, t, n in added_names],
+                      "added": [f"{t} {n} ({r})" for r, t, n in sorted(nk - ok)][:60],
+                      "removed": [f"{t} {n} ({r})" for r, t, n in removed_names][:60],
                       "clone_failed_kept_old": failed, "now_fork_or_archived": flagged,
                       "metadata_not_found": missing, "embed": embed_result,
                       "publish": "index.html, items.json, sem/vectors.txt and every details/N.json (patch mode; keep the other sem/* files)"}, indent=1))

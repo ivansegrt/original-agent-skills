@@ -14,7 +14,7 @@ if ! cmp -s "$DIR/repo/pipeline/page_logic.js" "$CAT/pipeline/page_logic.js"; th
   echo "github: main's pipeline/page_logic.js differs from the project copy; not pushing (sync the page code first)"; exit 1
 fi
 R="$DIR/repo"
-cp "$CAT"/index.html "$CAT"/items.json "$CAT"/items-by-technology.md "$CAT"/repo-list.md "$R"/
+cp "$CAT"/index.html "$CAT"/items.json "$CAT"/items-by-technology.md "$CAT"/repo-list.md "$CAT"/CHANGELOG.md "$R"/
 mkdir -p "$R/sem" "$R/details" "$R/pipeline"
 cp "$CAT/sem/vectors.txt" "$R/sem/vectors.txt"
 rm -f "$R"/details/*.json
@@ -23,7 +23,7 @@ for f in state.json refresh.py extract.py tag.py embed.mjs page_logic.js sync_gi
   [ -f "$CAT/pipeline/$f" ] && cp "$CAT/pipeline/$f" "$R/pipeline/$f"
 done
 cd "$R"
-git add -A index.html items.json items-by-technology.md repo-list.md sem/vectors.txt details pipeline
+git add -A index.html items.json items-by-technology.md repo-list.md CHANGELOG.md sem/vectors.txt details pipeline
 if git diff --cached --quiet; then echo "github: nothing to commit"; exit 0; fi
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit -q -m "Daily catalog update $(date -u +%F)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 push(){ git -c push.negotiate=true push -q origin HEAD:main; }
