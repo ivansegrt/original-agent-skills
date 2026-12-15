@@ -4,7 +4,7 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 
 ## Official Anthropic
 
-- ★ [anthropics/skills](https://github.com/anthropics/skills) (208.2k stars, pushed 2026-12-04): Anthropic's public Agent Skills repo: example skills (docs, design, testing) plus the spec.
+- ★ [anthropics/skills](https://github.com/anthropics/skills) (208.3k stars, pushed 2026-12-04): Anthropic's public Agent Skills repo: example skills (docs, design, testing) plus the spec.
 - ★ [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (49.9k stars, pushed 2026-12-14): Anthropic-managed directory of vetted Claude Code plugins.
 - [anthropics/claude-code](https://github.com/anthropics/claude-code) (159.3k stars, pushed 2026-12-15): Claude Code itself: issues, changelog and example plugins and hooks.
 - [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) (56.3k stars, pushed 2026-12-14): Notebooks and recipes for tool use, agents, RAG and more with Claude.
@@ -13,17 +13,18 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 
 ## Skill collections
 
-- ★ [mattpocock/skills](https://github.com/mattpocock/skills) (347.4k stars, pushed 2026-12-14): Matt Pocock's personal engineering skills, straight from his .agents directory.
-- ★ [obra/superpowers](https://github.com/obra/superpowers) (338.0k stars, pushed 2026-12-12): Skills framework and dev methodology: brainstorm, plan, TDD, review, with sub-agents.
+- ★ [mattpocock/skills](https://github.com/mattpocock/skills) (347.7k stars, pushed 2026-12-15): Matt Pocock's personal engineering skills, straight from his .agents directory.
+- ★ [obra/superpowers](https://github.com/obra/superpowers) (338.2k stars, pushed 2026-12-12): Skills framework and dev methodology: brainstorm, plan, TDD, review, with sub-agents.
 - ★ [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) (28.6k stars, pushed 2026-12-13): Persistent file-based planning so long agent tasks survive crashes and resets.
-- [affaan-m/ECC](https://github.com/affaan-m/ECC) (323.0k stars, pushed 2026-12-15): Large agent harness kit: skills, instincts, memory, security and hooks.
-- [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (129.4k stars, pushed 2026-12-15): Skills that give coding agents design taste: art direction and visual checks.
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) (323.2k stars, pushed 2026-12-15): Large agent harness kit: skills, instincts, memory, security and hooks.
+- [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (129.5k stars, pushed 2026-12-15): Skills that give coding agents design taste: art direction and visual checks.
+- [ibelick/skills](https://github.com/ibelick/skills) (3.3k stars, pushed 2026-12-11): Ibelick's design-engineering skills: UI cleanup, accessibility, motion performance, DESIGN.md, device frames.
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) (51.5k stars, pushed 2026-12-15): 3,000+ reusable skills for Claude Code, Codex, Cursor and Gemini CLI. Big; browse selectively.
-- [openai/skills](https://github.com/openai/skills) (30.0k stars, pushed 2026-10-28): OpenAI's skills catalog for Codex, same SKILL.md idea.
+- [openai/skills](https://github.com/openai/skills) (30.1k stars, pushed 2026-10-28): OpenAI's skills catalog for Codex, same SKILL.md idea.
 - [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (15.4k stars, pushed 2026-12-15): 79 game-dev skills for Godot, Unity, Unreal and more.
 - [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft) (6.4k stars, pushed 2026-09-30): Skill and plugin for premium scroll-driven websites with a real design standard.
-- [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (12.5k stars, pushed 2026-10-24): Skill that designs a process or idea into an ICM workspace, folder structure as agent architecture.
-- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (105.0k stars, pushed 2026-12-15): HeyGen's open-source HTML-to-video editor with agent skills; original source of the HyperFrames skills.
+- [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (12.6k stars, pushed 2026-10-24): Skill that designs a process or idea into an ICM workspace, folder structure as agent architecture.
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (105.8k stars, pushed 2026-12-15): HeyGen's open-source HTML-to-video editor with agent skills; original source of the HyperFrames skills.
 - [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) (3.6k stars, pushed 2026-10-14): Video-editing kit with 10 original skills for cuts, storytelling, short-form and motion graphics.
 - [Illyism/seo-skills](https://github.com/Illyism/seo-skills) (2.6k stars, pushed 2026-12-14): 30 SEO skills: technical audits, content, schema. A good niche example.
 
@@ -41,15 +42,16 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - ★ [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) (60.1k stars, pushed 2026-12-15): The main hand-picked awesome list for Claude Code resources.
 - [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) (148.1k stars, pushed 2026-12-11): 100+ runnable AI agent, skill and RAG app examples.
 - [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) (81.7k stars, pushed 2026-09-18): Curated list of Claude Skills, resources and tools.
+- [ibelick/ui-skills](https://github.com/ibelick/ui-skills) (12.2k stars, pushed 2026-12-15): UI Skills registry for design engineers: website, CLI and MCP server to find UI skills.
 - [e2b-dev/awesome-ai-agents](https://github.com/e2b-dev/awesome-ai-agents) (31.3k stars, pushed 2026-12-05): Long-running list of autonomous AI agent projects and products.
 
 ## MCP servers
 
 - ★ [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) (92.9k stars, pushed 2026-12-13): Official reference MCP servers: filesystem, git, fetch, memory and more.
-- ★ [upstash/context7](https://github.com/upstash/context7) (66.4k stars, pushed 2026-12-14): Feeds agents up-to-date library docs so code isn't based on stale APIs.
-- ★ [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) (41.0k stars, pushed 2026-12-14): Lets agents drive a real browser with Playwright.
+- ★ [upstash/context7](https://github.com/upstash/context7) (66.4k stars, pushed 2026-12-15): Feeds agents up-to-date library docs so code isn't based on stale APIs.
+- ★ [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) (41.1k stars, pushed 2026-12-14): Lets agents drive a real browser with Playwright.
 - [github/github-mcp-server](https://github.com/github/github-mcp-server) (35.3k stars, pushed 2026-12-14): GitHub's official MCP server for repos, issues, PRs and Actions.
-- [modelcontextprotocol/registry](https://github.com/modelcontextprotocol/registry) (7.6k stars, pushed 2026-12-14): Community-driven official registry service for MCP servers.
+- [modelcontextprotocol/registry](https://github.com/modelcontextprotocol/registry) (7.6k stars, pushed 2026-12-15): Community-driven official registry service for MCP servers.
 - [punkpeye/awesome-remote-mcp-servers](https://github.com/punkpeye/awesome-remote-mcp-servers) (5.8k stars, pushed 2026-12-14): List of hosted MCP servers you can connect to without installing.
 
 ## Hugging Face
@@ -63,17 +65,17 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [huggingface/speech-to-speech](https://github.com/huggingface/speech-to-speech) (14.0k stars, pushed 2026-12-14): Build voice agents with open-source speech models.
 - [huggingface/pwc-cli](https://github.com/huggingface/pwc-cli) (0.2k stars, pushed 2026-12-11): CLI, skill and MCP server for Papers with Code.
 - [huggingface/transformers-to-mlx](https://github.com/huggingface/transformers-to-mlx) (0.1k stars, pushed 2026-06-16): Skill for converting transformer LLMs to Apple MLX.
-- [huggingface/funes](https://github.com/huggingface/funes) (0.8k stars, pushed 2026-12-14): Searchable memory of your past agent sessions across coding agents.
+- [huggingface/funes](https://github.com/huggingface/funes) (0.8k stars, pushed 2026-12-15): Searchable memory of your past agent sessions across coding agents.
 - [huggingface/smolagents](https://github.com/huggingface/smolagents): Minimal library for agents that think in code (also under frameworks).
 
 ## Frameworks for building agents
 
 - [langgenius/dify](https://github.com/langgenius/dify) (163.1k stars, pushed 2026-12-15): Visual platform for agent workflows and RAG pipelines, self-hostable.
-- [browser-use/browser-use](https://github.com/browser-use/browser-use) (123.5k stars, pushed 2026-12-14): Browser automation infrastructure for AI agents.
+- [browser-use/browser-use](https://github.com/browser-use/browser-use) (123.6k stars, pushed 2026-12-14): Browser automation infrastructure for AI agents.
 - [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) (61.9k stars, pushed 2026-12-15): Teams of role-playing agents working together.
 - [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) (46.3k stars, pushed 2026-12-14): Graph-based framework for stateful, resilient agents.
 - [openai/openai-agents-python](https://github.com/openai/openai-agents-python) (31.3k stars, pushed 2026-12-15): OpenAI's lightweight multi-agent workflow SDK.
-- [huggingface/smolagents](https://github.com/huggingface/smolagents) (30.8k stars, pushed 2026-12-14): Minimal library for agents that think in code.
+- [huggingface/smolagents](https://github.com/huggingface/smolagents) (30.8k stars, pushed 2026-12-15): Minimal library for agents that think in code.
 - [mastra-ai/mastra](https://github.com/mastra-ai/mastra) (30.2k stars, pushed 2026-12-15): TypeScript framework for AI apps and agents.
 - [google/adk-python](https://github.com/google/adk-python) (22.7k stars, pushed 2026-12-15): Google's Agent Development Kit: build, evaluate and deploy agents.
 - [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) (21.7k stars, pushed 2026-12-15): Type-safe Python agents from the Pydantic team, any model.
@@ -81,38 +83,39 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 ## Learning and tooling
 
 - [Piebald-AI/claude-code-system-prompts](https://github.com/Piebald-AI/claude-code-system-prompts) (13.3k stars, pushed 2026-12-14): Every part of Claude Code's prompts and tool descriptions, tracked by version.
+- [ibelick/motion-primitives](https://github.com/ibelick/motion-primitives) (7.2k stars, pushed 2026-09-28): Animated React UI components (Motion + Tailwind) to copy into your app. A UI kit, no agent skills inside.
 
 ## Added from agent-skills-index
 
 - [anthropics/financial-services](https://github.com/anthropics/financial-services) (41.9k stars, pushed 2026-11-30): Anthropic's finance plugins: agent, vertical and partner-built skills for banking, investing and analysis.
-- [openai/plugins](https://github.com/openai/plugins) (8.8k stars, pushed 2026-12-14): OpenAI's official Codex plugin directory, with skills from partners like Vercel, Twilio and Zoom.
+- [openai/plugins](https://github.com/openai/plugins) (8.9k stars, pushed 2026-12-14): OpenAI's official Codex plugin directory, with skills from partners like Vercel, Twilio and Zoom.
 - ★ [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (124.8k stars, pushed 2026-12-03): Addy Osmani's engineering skills: frontend, performance, accessibility, code quality.
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (213.4k stars, pushed 2026-12-14): Skills that keep coding agents disciplined: review, audit and focused execution.
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (213.5k stars, pushed 2026-12-14): Skills that keep coding agents disciplined: review, audit and focused execution.
 - [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (126.8k stars, pushed 2026-12-08): Terse 'caveman' output style that cuts agent tokens, plus commit and review helpers.
-- ★ [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (126.6k stars, pushed 2026-12-15): Design-quality skill and reviewer agents so agent-built UIs look finished.
-- [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) (73.6k stars, pushed 2026-11-20): Turns any app into an agent-usable CLI; 80+ ready skills for specific apps.
+- ★ [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (126.8k stars, pushed 2026-12-15): Design-quality skill and reviewer agents so agent-built UIs look finished.
+- [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) (73.7k stars, pushed 2026-11-20): Turns any app into an agent-usable CLI; 80+ ready skills for specific apps.
 - ★ [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) (60.6k stars, pushed 2026-12-14): 170+ science skills: biology, chemistry, data analysis, plotting, lab tools.
 - [mukul975/Anthropic-Cybersecurity-Skills](https://github.com/mukul975/Anthropic-Cybersecurity-Skills) (37.6k stars, pushed 2026-12-10): 800+ cybersecurity skills for SOC, forensics, incident response and hardening (community, not by Anthropic).
 - [zhaoxuya520/reverse-skill](https://github.com/zhaoxuya520/reverse-skill) (46.4k stars, pushed 2026-11-14): Reverse-engineering and pentest skills (mostly Chinese-language). For authorised security work.
 - [humanlayer/skills](https://github.com/humanlayer/skills) (6.1k stars, pushed 2026-11-01): HumanLayer's plugins for research, plan, implement workflows and design control loops.
-- [blader/humanizer](https://github.com/blader/humanizer) (80.8k stars, pushed 2026-12-13): Single skill that rewrites text to remove AI-writing tells.
+- [blader/humanizer](https://github.com/blader/humanizer) (81.0k stars, pushed 2026-12-13): Single skill that rewrites text to remove AI-writing tells.
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) (66.5k stars, pushed 2026-12-10): Skill that makes agents answer in short, skimmable, ADHD-friendly form.
 - [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (82.2k stars, pushed 2026-12-14): Skill for clean, well-designed technical diagrams.
-- [tt-a1i/archify](https://github.com/tt-a1i/archify) (110.5k stars, pushed 2026-12-15): Skills that draw architecture diagrams of a codebase or a pull request.
+- [tt-a1i/archify](https://github.com/tt-a1i/archify) (110.7k stars, pushed 2026-12-15): Skills that draw architecture diagrams of a codebase or a pull request.
 - [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) (40.4k stars, pushed 2026-12-13): Turns a book or long document into a reusable agent skill.
 - [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) (4.6k stars, pushed 2026-12-10): Small skill of UI polish rules: spacing, motion, states.
 - [JetBrains/go-modern-guidelines](https://github.com/JetBrains/go-modern-guidelines) (4.0k stars, pushed 2026-10-15): JetBrains' skill for writing modern, idiomatic Go.
-- [remotion-dev/remotion](https://github.com/remotion-dev/remotion) (79.6k stars, pushed 2026-12-14): Make videos with React; ships official Remotion agent skills and a Claude Code plugin.
+- [remotion-dev/remotion](https://github.com/remotion-dev/remotion) (79.6k stars, pushed 2026-12-15): Make videos with React; ships official Remotion agent skills and a Claude Code plugin.
 - [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) (31.3k stars, pushed 2026-12-05): Large original pack: 600+ skills and agents for engineering, marketing, product and more.
-- [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) (161.1k stars, pushed 2026-12-13): Builds a knowledge graph of your codebase that agents can query.
-- [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) (120.4k stars, pushed 2026-12-12): Gives agents reach into the web and social platforms through one skill.
-- [anomalyco/opencode](https://github.com/anomalyco/opencode) (233.1k stars, pushed 2026-12-15): Open-source terminal coding agent that works with many model providers.
-- [openai/codex](https://github.com/openai/codex) (138.5k stars, pushed 2026-12-15): OpenAI's Codex CLI coding agent.
-- [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) (220.5k stars, pushed 2026-12-15): Turns websites into clean, LLM-ready data; ships agent skills and an MCP server.
-- [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (89.9k stars, pushed 2026-12-14): CLI proxy that shrinks command output to save agent tokens.
+- [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) (161.2k stars, pushed 2026-12-13): Builds a knowledge graph of your codebase that agents can query.
+- [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) (120.5k stars, pushed 2026-12-12): Gives agents reach into the web and social platforms through one skill.
+- [anomalyco/opencode](https://github.com/anomalyco/opencode) (233.2k stars, pushed 2026-12-15): Open-source terminal coding agent that works with many model providers.
+- [openai/codex](https://github.com/openai/codex) (138.6k stars, pushed 2026-12-15): OpenAI's Codex CLI coding agent.
+- [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) (220.6k stars, pushed 2026-12-15): Turns websites into clean, LLM-ready data; ships agent skills and an MCP server.
+- [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (89.9k stars, pushed 2026-12-15): CLI proxy that shrinks command output to save agent tokens.
 - [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) (82.1k stars, pushed 2026-12-15): Context compression layer that cuts token use for agents.
-- [mksglu/context-mode](https://github.com/mksglu/context-mode) (40.6k stars, pushed 2026-12-15): Keeps big tool outputs out of the context window via a sandboxed MCP.
+- [mksglu/context-mode](https://github.com/mksglu/context-mode) (40.8k stars, pushed 2026-12-15): Keeps big tool outputs out of the context window via a sandboxed MCP.
 - [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) (50.0k stars, pushed 2026-12-15): MCP server that indexes a codebase into a fast, queryable memory.
 - [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (43.7k stars, pushed 2026-12-15): Context database for agents: memory, resources and skills in one store.
-- [paperclipai/paperclip](https://github.com/paperclipai/paperclip) (122.0k stars, pushed 2026-12-15): Runs a team of AI agents as a company, with roles, goals and budgets.
-- ★ [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) (29.7k stars, pushed 2026-12-15): NVIDIA's scanner that checks agent skills for security risks before you install them.
+- [paperclipai/paperclip](https://github.com/paperclipai/paperclip) (122.1k stars, pushed 2026-12-15): Runs a team of AI agents as a company, with roles, goals and budgets.
+- ★ [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) (29.8k stars, pushed 2026-12-15): NVIDIA's scanner that checks agent skills for security risks before you install them.

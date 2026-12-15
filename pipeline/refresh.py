@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CAT = os.path.dirname(HERE)  # /mnt/project-files/catalog
 ITEM_REPOS = """anthropics/skills anthropics/claude-plugins-official openai/skills modelcontextprotocol/servers
 obra/superpowers mattpocock/skills wshobson/agents VoltAgent/awesome-claude-code-subagents
-gamedev-skills/awesome-gamedev-agent-skills Illyism/seo-skills OthmanAdi/planning-with-files Leonxlnx/taste-skill
+gamedev-skills/awesome-gamedev-agent-skills Illyism/seo-skills OthmanAdi/planning-with-files Leonxlnx/taste-skill ibelick/skills
 nateherkai/scroll-craft RinDig/icm-architect heygen-com/hyperframes nateherkai/herk-edit-kit
 huggingface/skills huggingface/pwc-cli huggingface/transformers-to-mlx huggingface/hf-mcp-server
 anthropics/financial-services openai/plugins
@@ -178,7 +178,9 @@ def main():
         head = "# Catalog changelog\n\nSkills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.\n\n"
         body = open(cl).read().split("\n## ", 1) if os.path.exists(cl) else ["", ""]
         rest = ("## " + body[1]) if len(body) > 1 and body[1] else ""
-        rest = re.sub(rf"^## {today.isoformat()}\n.*?(?=^## |\Z)", "", rest, flags=re.S | re.M)  # rerun same day: replace
+        runs = len(re.findall(rf"^## {today.isoformat()}\b", rest, re.M))  # a later run the same day gets its own section
+        if runs:
+            sec[0] = f"## {today.isoformat()} (update {runs + 1})"
         open(cl, "w").write(head + "\n".join(sec) + "\n" + rest)
     json.dump({n: meta_full[n.lower()][1] for n in all_names if n.lower() in meta_full}, open(state_path, "w"), indent=1)
     print(json.dumps({"changed": True, "repos_pushed_since_last_run": changed, "items_before": len(old), "items_after": len(new),

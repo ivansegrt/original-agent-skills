@@ -2,6 +2,35 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-15 (update 2)
+
+4646 → 4663 items.
+
+### Added (18)
+
+- [chief-of-staff](https://github.com/alirezarezvani/claude-skills/tree/HEAD/c-level-advisor/skills/chief-of-staff) (Skill, alirezarezvani/claude-skills)
+- [skills](https://github.com/ibelick/skills) (Plugin, ibelick/skills)
+- [baseline-ui](https://github.com/ibelick/skills/tree/HEAD/skills/baseline-ui) (Skill, ibelick/skills)
+- [component-canvas](https://github.com/ibelick/skills/tree/HEAD/skills/component-canvas) (Skill, ibelick/skills)
+- [create-canvas](https://github.com/ibelick/skills/tree/HEAD/skills/create-canvas) (Skill, ibelick/skills)
+- [create-design-md](https://github.com/ibelick/skills/tree/HEAD/skills/create-design-md) (Skill, ibelick/skills)
+- [device-frames](https://github.com/ibelick/skills/tree/HEAD/skills/device-frames) (Skill, ibelick/skills)
+- [extract-taste](https://github.com/ibelick/skills/tree/HEAD/skills/extract-taste) (Skill, ibelick/skills)
+- [filming-software](https://github.com/ibelick/skills/tree/HEAD/skills/filming-software) (Skill, ibelick/skills)
+- [fixing-accessibility](https://github.com/ibelick/skills/tree/HEAD/skills/fixing-accessibility) (Skill, ibelick/skills)
+- [fixing-metadata](https://github.com/ibelick/skills/tree/HEAD/skills/fixing-metadata) (Skill, ibelick/skills)
+- [fixing-motion-performance](https://github.com/ibelick/skills/tree/HEAD/skills/fixing-motion-performance) (Skill, ibelick/skills)
+- [improve-ui](https://github.com/ibelick/skills/tree/HEAD/skills/improve-ui) (Skill, ibelick/skills)
+- [photographing-software](https://github.com/ibelick/skills/tree/HEAD/skills/photographing-software) (Skill, ibelick/skills)
+- [refine-taste](https://github.com/ibelick/skills/tree/HEAD/skills/refine-taste) (Skill, ibelick/skills)
+- [session-reels](https://github.com/ibelick/skills/tree/HEAD/skills/session-reels) (Skill, ibelick/skills)
+- [ui-skills-root](https://github.com/ibelick/skills/tree/HEAD/skills/ui-skills-root) (Skill, ibelick/skills)
+- [ea](https://github.com/mattpocock/skills/tree/HEAD/skills/in-progress/ea) (Skill, mattpocock/skills)
+
+### Removed (1)
+
+- chief-of-staff (Skill, [mattpocock/skills](https://github.com/mattpocock/skills)), no longer in the repo
+
 ## 2026-12-15
 
 4643 → 4646 items.
