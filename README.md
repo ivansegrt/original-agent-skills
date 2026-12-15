@@ -6,12 +6,13 @@ Searchable catalog of original AI agent skills, subagents and plugins. Updated d
 
 ## The rule: originals only
 
-Every entry comes from the repo where it was first written. Forks, mirrors and copy-paste aggregators are left out. When the same skill or agent shows up in several repos (for example in a plugin marketplace that bundles other people's work), it is credited to the original author's repo, not the marketplace. A repo that later becomes a fork or is archived is flagged in the daily check, not silently kept.
+Every entry comes from the repo where it was first written. Forks, mirrors and copy-paste aggregators are left out. When the same skill or agent shows up in several repos (for example in a plugin marketplace that bundles other people's work), it is credited to the original author's repo, not the marketplace. Two items count as the same only when they share a name *and* their descriptions or contents match, so different skills that happen to share a generic name (like `setup` or `pdf`) each keep their own entry. A repo that later becomes a fork or is archived is flagged in the daily check, not silently kept.
 
 ## What's inside
 
-- **4,632 items** from **44 source repos**: 3,500 skills, 800 subagents, 324 plugins and 8 MCP servers (as of 11 Dec 2026).
-- **[repo-list.md](repo-list.md)**: the plain list of 89 useful repos with links, stars and a one-line note each, grouped by category.
+- **6,243 items** from **79 source repos**: 4,636 skills, 1,189 subagents, 410 plugins and 8 MCP servers (as of 15 Dec 2026).
+- **[repo-list.md](repo-list.md)**: the plain list of all 138 repos with links, stars and a one-line note each, grouped by category. It also covers useful repos with no items of their own: awesome lists, agent tools, frameworks and learning material.
+- **[CHANGELOG.md](CHANGELOG.md)**: every item added to or removed from the catalog, day by day, with a note when an item moved to its original author.
 - **[items-by-technology.md](items-by-technology.md)**: every item grouped by technology tag (large file).
 
 ## How to use the catalog page
@@ -27,6 +28,7 @@ Every entry comes from the repo where it was first written. Forks, mirrors and c
 | --- | --- |
 | `index.html` | The catalog page (served by GitHub Pages from the repo root) |
 | `items.json` | All items: name, type, repo, path, description, tags |
+| `CHANGELOG.md` | Items added and removed, by day |
 | `details/N.json` | Full text of each item, in shards the page loads on demand |
 | `sem/vectors.txt` | Meaning-search vectors, one per item (base64 int8) |
 | `pipeline/` | The daily refresh scripts |
@@ -34,7 +36,7 @@ Every entry comes from the repo where it was first written. Forks, mirrors and c
 
 ## How the daily update works
 
-`pipeline/refresh.py` checks every source repo's last push date. If nothing changed, it stops. Otherwise it shallow-clones the repos (Markdown and JSON files only), runs `extract.py` (finds `SKILL.md` files, `agents/*.md`, `*.agent.md` and `.claude-plugin/plugin.json`) and `tag.py` (technology tags and de-duplication), refreshes stars and fork/archived status, and runs `embed.mjs` to embed only new or changed items.
+`pipeline/refresh.py` checks every source repo's last push date. If nothing changed, it stops. Otherwise it shallow-clones the repos (Markdown and JSON files only), runs `extract.py` (finds `SKILL.md` files, `agents/*.md`, `*.agent.md` and `.claude-plugin/plugin.json`) and `tag.py` (technology tags and de-duplication), refreshes stars and fork/archived status, runs `embed.mjs` to embed only new or changed items, and adds the day's changes to `CHANGELOG.md`. It runs every morning at 7:42 (Warsaw time).
 
 ```sh
 python3 -I pipeline/refresh.py          # needs git, gh (signed in) and Node 18+
