@@ -49,7 +49,7 @@ for d,repo in REPOS.items():
             fp=os.path.join(dp,f); rp=(rel+'/'+f).lstrip('/')
             if f=='SKILL.md':
                 n,ds,bd=fm(fp); add(repo,'Skill',n or os.path.basename(dp),ds,rp,bd)
-            elif f.endswith('.agent.md') or (f.endswith('.md') and (os.path.basename(dp)=='agents' or (d.startswith('VoltAgent') and '/categories/' in rel))) and f.lower() not in ('readme.md','claude.md','agents.md'):
+            elif f.endswith('.agent.md') or (f.endswith('.md') and (os.path.basename(dp)=='agents' or (d.startswith('VoltAgent') and '/categories/' in rel) or (repo=='msitarzewski/agency-agents' and rel.count('/')>=1 and rel.split('/')[1] not in ('integrations','examples','scripts','docs','.github')))) and f.lower() not in ('readme.md','claude.md','agents.md'):
                 n,ds,bd=fm(fp)
                 if n or f.endswith('.agent.md'): add(repo,'Subagent',n or f.replace('.agent.md',''),ds,rp,bd)
             elif f=='plugin.json' and dp.endswith('.claude-plugin'):

@@ -24,7 +24,7 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (15.4k stars, pushed 2026-12-15): 79 game-dev skills for Godot, Unity, Unreal and more.
 - [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft) (6.4k stars, pushed 2026-09-30): Skill and plugin for premium scroll-driven websites with a real design standard.
 - [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (12.6k stars, pushed 2026-10-24): Skill that designs a process or idea into an ICM workspace, folder structure as agent architecture.
-- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (105.8k stars, pushed 2026-12-15): HeyGen's open-source HTML-to-video editor with agent skills; original source of the HyperFrames skills.
+- [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (105.9k stars, pushed 2026-12-15): HeyGen's open-source HTML-to-video editor with agent skills; original source of the HyperFrames skills.
 - [nateherkai/herk-edit-kit](https://github.com/nateherkai/herk-edit-kit) (3.6k stars, pushed 2026-10-14): Video-editing kit with 10 original skills for cuts, storytelling, short-form and motion graphics.
 - [Illyism/seo-skills](https://github.com/Illyism/seo-skills) (2.6k stars, pushed 2026-12-14): 30 SEO skills: technical audits, content, schema. A good niche example.
 
@@ -90,7 +90,7 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [anthropics/financial-services](https://github.com/anthropics/financial-services) (41.9k stars, pushed 2026-11-30): Anthropic's finance plugins: agent, vertical and partner-built skills for banking, investing and analysis.
 - [openai/plugins](https://github.com/openai/plugins) (8.9k stars, pushed 2026-12-14): OpenAI's official Codex plugin directory, with skills from partners like Vercel, Twilio and Zoom.
 - ★ [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (124.8k stars, pushed 2026-12-03): Addy Osmani's engineering skills: frontend, performance, accessibility, code quality.
-- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (213.5k stars, pushed 2026-12-14): Skills that keep coding agents disciplined: review, audit and focused execution.
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (213.6k stars, pushed 2026-12-14): Skills that keep coding agents disciplined: review, audit and focused execution.
 - [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (126.8k stars, pushed 2026-12-08): Terse 'caveman' output style that cuts agent tokens, plus commit and review helpers.
 - ★ [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (126.8k stars, pushed 2026-12-15): Design-quality skill and reviewer agents so agent-built UIs look finished.
 - [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) (73.7k stars, pushed 2026-11-20): Turns any app into an agent-usable CLI; 80+ ready skills for specific apps.
@@ -119,3 +119,38 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (43.7k stars, pushed 2026-12-15): Context database for agents: memory, resources and skills in one store.
 - [paperclipai/paperclip](https://github.com/paperclipai/paperclip) (122.1k stars, pushed 2026-12-15): Runs a team of AI agents as a company, with roles, goals and budgets.
 - ★ [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) (29.8k stars, pushed 2026-12-15): NVIDIA's scanner that checks agent skills for security risks before you install them.
+
+## Added 15 Dec 2026 (GitHub search)
+
+- [mattpocock/cookout](https://github.com/mattpocock/cookout) (0.5k stars, pushed 2026-12-15): Self-hosted Slack-style board where people and agents share channels, with a skill so agents can post and reply.
+- [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) (175.7k stars, pushed 2026-12-03): A full "AI agency" of specialist subagents: engineering, marketing, design, sales, game dev and more.
+- [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (164.0k stars, pushed 2026-12-15): Design-intelligence skill for building polished UI/UX across web and mobile stacks.
+- [garrytan/gstack](https://github.com/garrytan/gstack) (144.1k stars, pushed 2026-12-15): Garry Tan's skills for shipping agent-written code: review, QA, a destructive-command guard and evidence-carrying PRs.
+- [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (87.8k stars, pushed 2026-12-15): Cloudflare's skill for multi-phase security audits with independently verified findings.
+- [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) (84.6k stars, pushed 2026-12-15): Skill that researches any topic across Reddit, X, YouTube, TikTok and the web for the last 30 days.
+- [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (66.4k stars, pushed 2026-12-14): Marketing skills: CRO, copywriting, SEO, analytics and growth engineering.
+- [emilkowalski/skills](https://github.com/emilkowalski/skills) (65.5k stars, pushed 2026-12-13): Emil Kowalski's skills for designers and engineers: animation, UI polish and interaction craft.
+- [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) (60.9k stars, pushed 2026-12-15): Academic research pipeline: research, write, review, revise and finalize papers, with 47 subagents.
+- [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) (58.9k stars, pushed 2026-12-14): Official Obsidian skills: Markdown, Bases, JSON Canvas and the Obsidian CLI.
+- [phuryn/pm-skills](https://github.com/phuryn/pm-skills) (28.8k stars, pushed 2026-11-08): Product manager marketplace: 100+ skills, commands and plugins from discovery to launch.
+- [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) (27.2k stars, pushed 2026-12-15): Google's plugin for designing and reviewing software with agents.
+- [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) (31.4k stars, pushed 2026-10-30): Skill that builds polished HTML slide decks in editorial magazine and Swiss layouts.
+- [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (27.2k stars, pushed 2026-12-14): Cinematic product-promo videos with Remotion, from 124 shot recipe cards.
+- [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) (38.5k stars, pushed 2026-12-15): Bug-bounty and red-team skill bundle: 85 skills and 16 slash commands for authorized testing.
+- [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) (28.4k stars, pushed 2026-11-20): Content skills: image and comic generation, slide decks, translation, Markdown tools and posting to X, WeChat and Weibo.
+- [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills) (57.3k stars, pushed 2026-12-13): Skills for Nature-style academic writing and scientific figures (Chinese).
+- [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) (23.9k stars, pushed 2026-12-09): Khazix's skills collection: multi-model collaboration, writing, storage analysis and more (Chinese).
+- [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) (40.5k stars, pushed 2026-12-10): Distill how a person thinks (mental models, decision heuristics, voice) into a reusable skill.
+- [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) (32.3k stars, pushed 2026-12-10): Design skill: one sentence in, deliverable web pages, app prototypes, slides, animations and infographics out.
+- [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (29.9k stars, pushed 2026-11-26): Film styles in code for Claude Code: 99 ready-made video style presets, plus your own.
+- [latent-spaces/brag](https://github.com/latent-spaces/brag) (24.3k stars, pushed 2026-11-15): Turn the project you just built into a short shareable launch video with one command.
+- [titanwings/distilly](https://github.com/titanwings/distilly) (27.2k stars, pushed 2026-10-13): Distill how someone thinks into reusable skills for any agent or bot.
+- [mattpocock/sandcastle](https://github.com/mattpocock/sandcastle) (9.5k stars, pushed 2026-12-15): Matt Pocock's TypeScript library to orchestrate sandboxed coding agents.
+- [mattpocock/dictionary-of-ai-coding](https://github.com/mattpocock/dictionary-of-ai-coding) (5.9k stars, pushed 2026-11-12): AI coding jargon explained in plain English.
+- [vercel-labs/skills](https://github.com/vercel-labs/skills) (43.8k stars, pushed 2026-12-15): The open agent skills CLI (npx skills) to find and install skills in any agent.
+- [agentskills/agentskills](https://github.com/agentskills/agentskills) (28.2k stars, pushed 2026-11-04): The Agent Skills specification and documentation (the SKILL.md format).
+- [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) (123.0k stars, pushed 2026-12-15): Persistent memory across sessions: captures what your agent does and feeds it back later.
+- [Yeachan-Heo/oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) (41.4k stars, pushed 2026-12-15): Team-style multi-agent orchestration for Claude Code.
+- [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) (69.9k stars, pushed 2026-12-15): Claude Code best practices, from vibe coding to agentic engineering.
+- [luongnv89/claude-howto](https://github.com/luongnv89/claude-howto) (48.0k stars, pushed 2026-12-12): Visual, example-driven Claude Code guide with copy-paste templates.
+- [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) (38.1k stars, pushed 2026-12-13): 1,000+ agent skills from official dev teams and the community (formerly awesome-agent-skills).

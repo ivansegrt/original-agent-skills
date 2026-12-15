@@ -31,6 +31,7 @@ CAT = os.path.dirname(HERE)  # /mnt/project-files/catalog
 ITEM_REPOS = """anthropics/skills anthropics/claude-plugins-official openai/skills modelcontextprotocol/servers
 obra/superpowers mattpocock/skills wshobson/agents VoltAgent/awesome-claude-code-subagents
 gamedev-skills/awesome-gamedev-agent-skills Illyism/seo-skills OthmanAdi/planning-with-files Leonxlnx/taste-skill ibelick/skills
+mattpocock/cookout msitarzewski/agency-agents nextlevelbuilder/ui-ux-pro-max-skill garrytan/gstack cloudflare/security-audit-skill mvanhorn/last30days-skill coreyhaines31/marketingskills emilkowalski/skills Imbad0202/academic-research-skills obsidianmd/obsidian-skills phuryn/pm-skills google/elephant-goldfish-model op7418/guizang-ppt-skill Vincentwei1021/video-shotcraft elementalsouls/Claude-BugHunter JimLiu/baoyu-skills Yuan1z0825/nature-skills KKKKhazix/khazix-skills alchaincyf/nuwa-skill alchaincyf/huashu-design lemomo-ai/lemo-opuscar latent-spaces/brag titanwings/distilly
 nateherkai/scroll-craft RinDig/icm-architect heygen-com/hyperframes nateherkai/herk-edit-kit
 huggingface/skills huggingface/pwc-cli huggingface/transformers-to-mlx huggingface/hf-mcp-server
 anthropics/financial-services openai/plugins
