@@ -32,6 +32,7 @@ ITEM_REPOS = """anthropics/skills anthropics/claude-plugins-official openai/skil
 obra/superpowers mattpocock/skills wshobson/agents VoltAgent/awesome-claude-code-subagents
 gamedev-skills/awesome-gamedev-agent-skills Illyism/seo-skills OthmanAdi/planning-with-files Leonxlnx/taste-skill ibelick/skills
 mattpocock/cookout msitarzewski/agency-agents nextlevelbuilder/ui-ux-pro-max-skill garrytan/gstack cloudflare/security-audit-skill mvanhorn/last30days-skill coreyhaines31/marketingskills emilkowalski/skills Imbad0202/academic-research-skills obsidianmd/obsidian-skills phuryn/pm-skills google/elephant-goldfish-model op7418/guizang-ppt-skill Vincentwei1021/video-shotcraft elementalsouls/Claude-BugHunter JimLiu/baoyu-skills Yuan1z0825/nature-skills KKKKhazix/khazix-skills alchaincyf/nuwa-skill alchaincyf/huashu-design lemomo-ai/lemo-opuscar latent-spaces/brag titanwings/distilly
+coreyhaines31/makerskills garrytan/gbrain garrytan/gskills phuryn/product-engineering phuryn/work-humanizer
 nateherkai/scroll-craft RinDig/icm-architect heygen-com/hyperframes nateherkai/herk-edit-kit
 huggingface/skills huggingface/pwc-cli huggingface/transformers-to-mlx huggingface/hf-mcp-server
 anthropics/financial-services openai/plugins
@@ -40,9 +41,14 @@ affaan-m/ECC github/awesome-copilot""".split()
 
 def clone(r, d):
     """Sparse, blob-less shallow clone: only *.md and *.json files, which is all extract.py reads."""
-    if run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", f"https://github.com/{r}.git", d], timeout=300).returncode:
-        return False
-    return run(["git", "-C", d, "sparse-checkout", "set", "--no-cone", "*.md", "*.json"], timeout=300).returncode == 0
+    res = run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", f"https://github.com/{r}.git", d], timeout=300)
+    if res.returncode == 0:
+        res = run(["git", "-C", d, "sparse-checkout", "set", "--no-cone", "*.md", "*.json"], timeout=300)
+    if res.returncode:
+        CLONE_ERRORS[r] = (res.stderr or res.stdout).strip()[-300:]
+    return res.returncode == 0
+
+CLONE_ERRORS = {}
 
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -75,7 +81,13 @@ def main():
     if not changed and not force:
         print(json.dumps({"changed": False, "repos_checked": len(all_names), "metadata_found": len(meta_full)}))
         return
+    # old work folders fill the session's disk allowance and make every clone fail: clear them first
+    import glob, shutil, atexit
+    for old_work in glob.glob(os.path.join(tempfile.gettempdir(), "catalog-*")):
+        shutil.rmtree(old_work, ignore_errors=True)
     work = tempfile.mkdtemp(prefix="catalog-")
+    os.chdir(work)  # git clones failed when started from the network-mounted project folder
+    atexit.register(shutil.rmtree, work, True)
     repos = os.path.join(work, "repos"); os.makedirs(repos)
     from concurrent.futures import ThreadPoolExecutor
     def one(r):
@@ -91,7 +103,7 @@ def main():
     with ThreadPoolExecutor(6) as ex:
         failed = [r for r in ex.map(one, ITEM_REPOS) if r]
     if len(failed) > len(ITEM_REPOS) // 2:
-        sys.exit(f"Too many clones failed ({failed}); nothing changed.")
+        sys.exit(f"Too many clones failed ({failed}); nothing changed. First error: {next(iter(CLONE_ERRORS.values()), '?')}")
 
     old_path = os.path.join(CAT, "items.json")
     old = json.load(open(old_path)) if os.path.exists(old_path) else []
