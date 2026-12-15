@@ -155,3 +155,5 @@ Original repos only (no forks or mirrors). Stars and last push from the GitHub A
 - [luongnv89/claude-howto](https://github.com/luongnv89/claude-howto) (48.0k stars, pushed 2026-12-12): Visual, example-driven Claude Code guide with copy-paste templates.
 - [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) (38.1k stars, pushed 2026-12-13): 1,000+ agent skills from official dev teams and the community (formerly awesome-agent-skills).
 - [agentuniverse-ai/agentUniverse](https://github.com/agentuniverse-ai/agentUniverse) (2.4k stars, pushed 2026-10-25): Ant Group's Python framework for building multi-agent apps with ready collaboration patterns (PEER, DOE).
+- [SamG-Coder/ProcThreeTree](https://github.com/SamG-Coder/ProcThreeTree) (0.7k stars, pushed 2026-12-15): Procedural 3D tree generator for Three.js with a WebMCP mode, so an AI agent can grow and edit trees.
+- [SamG-Coder/ThreeBrowserStudio](https://github.com/SamG-Coder/ThreeBrowserStudio) (0.0k stars, pushed 2026-11-02): LLM-first Three.js WebGPU scene and animation authoring, edited through typed MCP tools.
