@@ -10,8 +10,8 @@ Every entry comes from the repo where it was first written. Forks, mirrors and c
 
 ## What's inside
 
-- **6,243 items** from **79 source repos**: 4,636 skills, 1,189 subagents, 410 plugins and 8 MCP servers (as of 15 Dec 2026).
-- **[repo-list.md](repo-list.md)**: the plain list of all 138 repos with links, stars and a one-line note each, grouped by category. It also covers useful repos with no items of their own: awesome lists, agent tools, frameworks and learning material.
+- **8,176 items** from **109 source repos**: 6,436 skills, 1,274 subagents, 458 plugins and 8 MCP servers (as of 16 Dec 2026).
+- **[repo-list.md](repo-list.md)**: the plain list of all 175 repos with links, stars and a one-line note each, grouped by category. It also covers useful repos with no items of their own: awesome lists, agent tools, frameworks and learning material.
 - **[CHANGELOG.md](CHANGELOG.md)**: every item added to or removed from the catalog, day by day, with a note when an item moved to its original author.
 - **[items-by-technology.md](items-by-technology.md)**: every item grouped by technology tag (large file).
 

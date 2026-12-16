@@ -37,7 +37,8 @@ nateherkai/scroll-craft RinDig/icm-architect heygen-com/hyperframes nateherkai/h
 huggingface/skills huggingface/pwc-cli huggingface/transformers-to-mlx huggingface/hf-mcp-server
 anthropics/financial-services openai/plugins
 addyosmani/agent-skills DietrichGebert/ponytail JuliusBrussee/caveman pbakaus/impeccable HKUDS/CLI-Anything K-Dense-AI/scientific-agent-skills mukul975/Anthropic-Cybersecurity-Skills zhaoxuya520/reverse-skill humanlayer/skills blader/humanizer ayghri/i-have-adhd cathrynlavery/diagram-design tt-a1i/archify virgiliojr94/book-to-skill jakubkrehel/make-interfaces-feel-better JetBrains/go-modern-guidelines remotion-dev/remotion Graphify-Labs/graphify Panniantong/Agent-Reach alirezarezvani/claude-skills
-affaan-m/ECC github/awesome-copilot""".split()
+google/skills android/skills google-labs-code/stitch-skills forcedotcom/sf-skills janestreet/agent_skills Donchitos/Claude-Code-Game-Studios EL4CTEO/blender-skills kajisho5/ffmpeg-skill MengTo/Skills ConardLi/garden-skills Jeffallan/claude-skills Orchestra-Research/AI-Research-SKILLs wanshuiyin/Auto-claude-code-research-in-sleep deanpeters/Product-Manager-Skills ljagiello/ctf-skills Ryze-AI-Adgent/marketing-engineering-skills scenario-labs/skills t3dotgg/tstack backnotprop/pstack revfactory/harness heydamir/unslop nidhinjs/prompt-master wheresryan22/anatomy HKUSTDial/Supervisor-Skills zenstory-ai/oh-story-claudecode benjitaylor/skills rebelytics/one-skill-to-rule-them-all ScrapeCreators/social-media-research-skills alchaincyf/darwin-skill
+affaan-m/ECC github/awesome-copilot cursor/plugins""".split()
 
 def clone(r, d):
     """Sparse, blob-less shallow clone: only *.md and *.json files, which is all extract.py reads."""
