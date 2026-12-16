@@ -2,6 +2,16 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-16
+
+6243 → 6246 items.
+
+### Added (3)
+
+- [exploit-research](https://github.com/elementalsouls/Claude-BugHunter/tree/HEAD/skills/exploit-research) (Skill, elementalsouls/Claude-BugHunter)
+- [grill-me](https://github.com/elementalsouls/Claude-BugHunter/tree/HEAD/skills/grill-me) (Skill, elementalsouls/Claude-BugHunter)
+- [chromium-tab-visibility](https://github.com/github/awesome-copilot/tree/HEAD/skills/chromium-tab-visibility) (Skill, github/awesome-copilot)
+
 ## 2026-12-15 (update 5)
 
 5689 → 6243 items. Same-named items are now merged only when their descriptions or contents match, so different skills that share a name each get their own entry.
