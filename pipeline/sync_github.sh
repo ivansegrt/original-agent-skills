@@ -19,7 +19,7 @@ mkdir -p "$R/sem" "$R/details" "$R/pipeline"
 cp "$CAT/sem/vectors.txt" "$R/sem/vectors.txt"
 rm -f "$R"/details/*.json
 cp "$CAT"/details/*.json "$R/details/"
-for f in state.json refresh.py extract.py tag.py embed.mjs page_logic.js sync_github.sh; do
+for f in state.json refresh.py extract.py tag.py embed.mjs page_logic.js sync_github.sh scan_trending.py add_repos.py scan_skip.json; do
   [ -f "$CAT/pipeline/$f" ] && cp "$CAT/pipeline/$f" "$R/pipeline/$f"
 done
 cd "$R"
