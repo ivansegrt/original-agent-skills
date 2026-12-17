@@ -57,3 +57,4 @@ Every repo over 100k stars on GitHub's ai-agents, agents, agent-skills and relat
 - [topoteretes/cognee](https://github.com/topoteretes/cognee) (34.0k stars, pushed 2026-12-16): Open-source agent memory SDK for long-term memory.
 - [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) (31.3k stars, pushed 2026-12-16): Self-hosted, lightweight always-on AI assistant; each agent runs in its own container.
 - [zhayujie/CowAgent](https://github.com/zhayujie/CowAgent) (48.4k stars, pushed 2026-12-17): Open-source personal AI assistant and agent harness with skills and memory.
+- [Anil-matcha/open-skydive](https://github.com/Anil-matcha/open-skydive) (3.9k stars, pushed 2026-12-17): Open-source voice-and-screen agent for Mac (Windows/Linux too): say it and it drives your mouse and keyboard, using Claude Code, Codex or other models.
