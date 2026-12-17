@@ -64,5 +64,6 @@
  "liyupi/ai-guide": "Chinese resource guide",
  "eclipse-theia/theia": "IDE platform",
  "cheaper-inference/OmniRoute": "LLM router, not agent skills",
- "rohitg00/ai-engineering-from-scratch": "course; skills are lesson material"
+ "rohitg00/ai-engineering-from-scratch": "course; skills are lesson material",
+ "Anil-matcha/Open-Generative-AI": "image/video generation app (front end for paid MuAPI), no agent skills; checked at Ivan request 17 Dec"
 }
