@@ -56,7 +56,6 @@ Every repo over 100k stars on GitHub's ai-agents, agents, agent-skills and relat
 - [topoteretes/cognee](https://github.com/topoteretes/cognee) (34.1k stars, pushed 2026-12-17): Open-source agent memory SDK for long-term memory.
 - [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) (31.3k stars, pushed 2026-12-18): Self-hosted, lightweight always-on AI assistant; each agent runs in its own container.
 - [zhayujie/CowAgent](https://github.com/zhayujie/CowAgent) (48.4k stars, pushed 2026-12-18): Open-source personal AI assistant and agent harness with skills and memory.
-- [Anil-matcha/open-skydive](https://github.com/Anil-matcha/open-skydive) (4.0k stars, pushed 2026-12-18): Open-source voice-and-screen agent for Mac (Windows/Linux too): say it and it drives your mouse and keyboard, using Claude Code, Codex or other models.
 - [Anil-matcha/suparagent](https://github.com/Anil-matcha/suparagent) (7.4k stars, pushed 2026-12-17): Self-hosted workspace for AI coworkers: named agents with instructions, memory, routines, their own isolated computer and approval before they act (formerly open-duet).
 - [blotato/contentskills](https://github.com/blotato/contentskills) (0.9k stars, pushed 2026-12-18): Content skills for agents: make and edit videos, write scripts, effects and more.
 - [fahniazz/claude-shorts-skills](https://github.com/fahniazz/claude-shorts-skills) (0.9k stars, pushed 2026-12-15): Claude Code skills and subagents that turn your PC into an animation studio for 3D cartoon Shorts.
@@ -111,3 +110,4 @@ Every repo over 100k stars on GitHub's ai-agents, agents, agent-skills and relat
 - [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) (11.4k stars, pushed 2026-12-17): MCP server that lets agents drive iOS and Android apps on simulators and devices.
 - [mcp-use/mcp-use](https://github.com/mcp-use/mcp-use) (11.1k stars, pushed 2026-12-17): Full-stack framework for building MCP apps and servers.
 - [xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager) (8.2k stars, pushed 2026-12-17): Desktop app to manage and sync agent skills across 50+ coding tools.
+- [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) (27.7k stars, pushed 2026-12-18): Open-source voice-and-screen agent (Mac, Windows/Linux preview): talk and it clicks, with any model. The original that open-skydive is based on.
