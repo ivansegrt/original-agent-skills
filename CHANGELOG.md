@@ -2,6 +2,40 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-18 (update 4)
+
+9821 → 9823 items.
+
+### Added (2)
+
+- [n8n-workflow-builder](https://github.com/walidboulanouar/n8n-claude-code-template/blob/HEAD/.claude/agents/n8n-workflow-builder.md) (Subagent, walidboulanouar/n8n-claude-code-template)
+- [onboarding](https://github.com/walidboulanouar/n8n-claude-code-template/blob/HEAD/.claude/agents/onboarding.md) (Subagent, walidboulanouar/n8n-claude-code-template)
+
+## 2026-12-18 (update 3)
+
+9810 → 9821 items.
+
+### Added (13)
+
+- [agent-orchestration-guide](https://github.com/walidboulanouar/agent-aware/tree/HEAD/skills/agent-orchestration-guide) (Skill, walidboulanouar/agent-aware)
+- [agent-self-awareness](https://github.com/walidboulanouar/agent-aware/tree/HEAD/skills/agent-self-awareness) (Skill, walidboulanouar/agent-aware)
+- [claude-power](https://github.com/walidboulanouar/agent-aware/tree/HEAD/skills/claude-power) (Skill, walidboulanouar/agent-aware)
+- [anti-ai-slop](https://github.com/walidboulanouar/anti-ai-slop/tree/HEAD/skill) (Skill, walidboulanouar/anti-ai-slop)
+- [define-done](https://github.com/walidboulanouar/define-done) (Plugin, walidboulanouar/define-done)
+- [define-done](https://github.com/walidboulanouar/define-done/tree/HEAD/skills/define-done) (Skill, walidboulanouar/define-done)
+- [jev](https://github.com/walidboulanouar/jev-agent-kit/tree/HEAD/skills/jev) (Skill, walidboulanouar/jev-agent-kit)
+- [cmux-agent-manager](https://github.com/walidboulanouar/loop-engineering/tree/HEAD/skill) (Skill, walidboulanouar/loop-engineering)
+- [marches-du-maroc](https://github.com/walidboulanouar/marches-du-maroc-mcp/tree/HEAD/plugins/marches-du-maroc) (Plugin, walidboulanouar/marches-du-maroc-mcp)
+- [marches-du-maroc](https://github.com/walidboulanouar/marches-du-maroc-mcp/tree/HEAD/plugins/marches-du-maroc/skills/marches-du-maroc) (Skill, walidboulanouar/marches-du-maroc-mcp)
+- [pin-guard](https://github.com/walidboulanouar/pin-guard) (Skill, walidboulanouar/pin-guard)
+- [telemetry-guard](https://github.com/walidboulanouar/telemetry-guard/tree/HEAD/skills/telemetry-guard) (Skill, walidboulanouar/telemetry-guard)
+- [vault-organizer](https://github.com/walidboulanouar/vault-organizer) (Skill, walidboulanouar/vault-organizer)
+
+### Removed (2)
+
+- review-agent (Skill, [tryatlas/atlas](https://github.com/tryatlas/atlas)), no longer in the repo
+- skill-creator (Skill, [tryatlas/atlas](https://github.com/tryatlas/atlas)), no longer in the repo
+
 ## 2026-12-18 (update 2)
 
 9810 → 9810 items.

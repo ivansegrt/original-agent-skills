@@ -1,6 +1,6 @@
 import os, re, json, sys
 ROOT=sys.argv[1]
-SKIPDIR=re.compile(r'/(\.(kiro|cursor|agents|codex|gemini|opencode|pi|factory|codebuddy|continue|hermes|mastracode|windsurf|clinerules|trae|qoder|github/skills)|i18n|node_modules|tests?|fixtures|bench|pi|docs/[a-z]{2}(-[A-Za-z]{2})?)(/|$)')
+SKIPDIR=re.compile(r'/(\.(kiro|cursor|agents|codex|gemini|opencode|pi|factory|codebuddy|continue|hermes|mastracode|windsurf|clinerules|trae|qoder|github/skills)|i18n|node_modules|tests?|fixtures|bench|samples?|pi|docs/[a-z]{2}(-[A-Za-z]{2})?)(/|$)')
 REPOS={d:d.replace('_','/',1) for d in os.listdir(ROOT)}
 def fm(path):
     try: t=open(path,encoding='utf-8',errors='replace').read(20000)

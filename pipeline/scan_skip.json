@@ -83,5 +83,16 @@
  "gosom/google-maps-scraper": "scraper, not agent skills",
  "Oldcircle/geo-sleuth": "photo geolocation of people's pictures: privacy risk",
  "arjun988/blender-skills": "no SKILL.md files found; MCP pipeline product",
- "Anil-matcha/open-skydive": "derived copy of walidboulanouar/freefall (its LICENSE names Freefall as the original work)"
+ "Anil-matcha/open-skydive": "derived copy of walidboulanouar/freefall (its LICENSE names Freefall as the original work)",
+ "walidboulanouar/Ay-Skills": "bundle of other authors' skills (Anthropic skill-creator/artifacts-builder, Remotion, NotebookLM, superpowers)",
+ "walidboulanouar/awesome-jev-use-cases": "awesome list of demos for one model, no agent items",
+ "walidboulanouar/awesome-ai-coded-videos": "list of videos, no agent items",
+ "walidboulanouar/excalidraw-with-images": "drawing app, not an agent skill or tool",
+ "walidboulanouar/claude-code-guide": "two-file note, no items",
+ "walidboulanouar/skills": "fork",
+ "walidboulanouar/agentic-awesome-skills": "fork",
+ "walidboulanouar/n8n-mcp": "fork of czlonkowski/n8n-mcp",
+ "walidboulanouar/team-machine": "fork",
+ "walidboulanouar/waku-agent": "fork",
+ "walidboulanouar/claude-code-fork": "fork / source snapshot"
 }
