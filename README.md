@@ -10,8 +10,8 @@ Every entry comes from the repo where it was first written. Forks, mirrors and c
 
 ## What's inside
 
-- **8,176 items** from **109 source repos**: 6,436 skills, 1,274 subagents, 458 plugins and 8 MCP servers (as of 16 Dec 2026).
-- **[repo-list.md](repo-list.md)**: the plain list of all 175 repos with links, stars and a one-line note each, grouped by category. It also covers useful repos with no items of their own: awesome lists, agent tools, frameworks and learning material.
+- **9,298 items** from **149 source repos**: 7,495 skills, 1,311 subagents, 484 plugins and 8 MCP servers (as of 17 Dec 2026).
+- **[repo-list.md](repo-list.md)**: the plain list of all 225 repos with links, stars and a one-line note each, grouped by category. It also covers useful repos with no items of their own: awesome lists, agent tools, frameworks and learning material.
 - **[CHANGELOG.md](CHANGELOG.md)**: every item added to or removed from the catalog, day by day, with a note when an item moved to its original author.
 - **[items-by-technology.md](items-by-technology.md)**: every item grouped by technology tag (large file).
 
@@ -40,6 +40,8 @@ Every entry comes from the repo where it was first written. Forks, mirrors and c
 `pipeline/refresh.py` checks every source repo's last push date. If nothing changed, it stops. Otherwise it shallow-clones the repos (Markdown and JSON files only), runs `extract.py` (finds `SKILL.md` files, `agents/*.md`, `*.agent.md` and `.claude-plugin/plugin.json`) and `tag.py` (technology tags and de-duplication), refreshes stars and fork/archived status, runs `embed.mjs` to embed only new or changed items, and adds the day's changes to `CHANGELOG.md`. It runs every morning at 7:42 (Warsaw time).
 
 The same daily run also **looks for new repos**. It reads GitHub's Trending page (daily, weekly and monthly) and `pipeline/scan_trending.py` searches GitHub for the most-starred agent and skill repos, both new ones (created in the last day, week or month) and all-time leaders. Every candidate not yet in the catalog is checked by hand against the originals-only rule. Good ones are added with `pipeline/add_repos.py`. Rejected ones (forks, mirrors, translations, aggregators, archived repos, apps that aren't skill collections) go into `pipeline/scan_skip.json` with the reason, so they aren't reviewed again. On 16 Dec 2026 this scan added 30 skill repos, including Google, Android, Cursor, Salesforce and Jane Street, plus 7 agent tools and lists.
+
+On 16 Dec 2026 every repo with more than 100k stars on GitHub's ai-agents, agents and agent-skills topics was also reviewed. Those not yet listed were added: AutoGPT, n8n, DeepSeek Harness, TradingAgents, Scrapling and Open Design with their own skills, and LangChain, Langflow, Gemini CLI, Open WebUI and CC Switch in the repo list.
 
 ```sh
 python3 -I pipeline/refresh.py          # needs git, gh (signed in) and Node 18+
