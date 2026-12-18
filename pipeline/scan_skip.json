@@ -65,5 +65,22 @@
  "eclipse-theia/theia": "IDE platform",
  "cheaper-inference/OmniRoute": "LLM router, not agent skills",
  "rohitg00/ai-engineering-from-scratch": "course; skills are lesson material",
- "Anil-matcha/Open-Generative-AI": "image/video generation app (front end for paid MuAPI), no agent skills; checked at Ivan request 17 Dec"
+ "Anil-matcha/Open-Generative-AI": "image/video generation app (front end for paid MuAPI), no agent skills; checked at Ivan request 17 Dec",
+ "hejingzhouai/geminidock": "bridges the Gemini desktop app into other agents; terms-of-service grey area",
+ "xsser/agx": "quota-stretching bridge for Gemini/Antigravity; terms-of-service grey area",
+ "flowith-ai/awesome-gpt-6.3-astra": "gallery/awesome list",
+ "Dgkncn/antigravity-breakarmor": "Antigravity patch kit, not skills",
+ "huizhi-ai/AI-IAM": "enterprise IAM product, one incidental skill",
+ "crispens/fanqiecli": "novel downloader (copyright concerns)",
+ "nyosegawa/irodori-cpu": "TTS runtime, not agent skills",
+ "xuliang2024/lowb": "price-comparison radar, unrelated",
+ "Prithvi-Web/cinematic-city-blender": "a single film project",
+ "HiDream-ai/API-World": "no description, API product",
+ "cayden970207/pixel-barista": "compilation of other skills",
+ "wasp-lang/open-saas": "SaaS boilerplate",
+ "SnailSploit/Claude-Red": "curated library of offensive skills (compiled from others)",
+ "WenyuChiou/awesome-agentic-ai-zh": "learning roadmap / awesome list",
+ "gosom/google-maps-scraper": "scraper, not agent skills",
+ "Oldcircle/geo-sleuth": "photo geolocation of people's pictures: privacy risk",
+ "arjun988/blender-skills": "no SKILL.md files found; MCP pipeline product"
 }

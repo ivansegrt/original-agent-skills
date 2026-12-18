@@ -4,58 +4,110 @@
 
 Every repo over 100k stars on GitHub's ai-agents, agents, agent-skills and related topics that wasn't listed yet.
 
-- [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) (188.6k stars, pushed 2026-12-17): AutoGPT platform for building and running autonomous agents; its catalog holds 400+ ready business skills (sales, finance, product, support).
-- [n8n-io/n8n](https://github.com/n8n-io/n8n) (214.4k stars, pushed 2026-12-17): Workflow automation platform with native AI agents; includes n8n's own skills for building workflows, agents and apps.
-- [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) (296.3k stars, pushed 2026-12-16): DeepSeek Harness: DeepSeek's coding agent where everything is a plugin; ships skills for Office, Feishu, DingTalk and more.
-- [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) (126.5k stars, pushed 2026-12-15): Multi-agent LLM framework for finance research, with skills for valuation, earnings, risk and market briefs.
-- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) (109.7k stars, pushed 2026-12-13): Adaptive web-scraping framework (requests, stealth browsers, crawls) with its own agent skill and MCP server.
-- [nexu-io/open-design](https://github.com/nexu-io/open-design) (112.5k stars, pushed 2026-12-17): Open Design: local-first AI design agent workspace with hundreds of design templates and skills (bundles many third-party skills too).
-- [langchain-ai/langchain](https://github.com/langchain-ai/langchain) (150.9k stars, pushed 2026-12-16): LangChain: the widely used framework and platform for building LLM agents.
-- [langflow-ai/langflow](https://github.com/langflow-ai/langflow) (157.3k stars, pushed 2026-12-17): Langflow: visual builder for AI agents and workflows, deployable as APIs or MCP servers.
-- [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) (110.0k stars, pushed 2026-12-17): Gemini CLI: Google's open-source coding agent for the terminal, with skills and extensions.
-- [open-webui/open-webui](https://github.com/open-webui/open-webui) (161.3k stars, pushed 2026-12-17): Open WebUI: self-hosted AI chat interface for Ollama and OpenAI-compatible models, with tools and agents.
-- [farion1231/cc-switch](https://github.com/farion1231/cc-switch) (162.0k stars, pushed 2026-12-17): CC Switch: desktop app to manage providers, MCP servers and skills for Claude Code, Codex, OpenCode and more.
+- [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) (188.6k stars, pushed 2026-12-18): AutoGPT platform for building and running autonomous agents; its catalog holds 400+ ready business skills (sales, finance, product, support).
+- [n8n-io/n8n](https://github.com/n8n-io/n8n) (214.5k stars, pushed 2026-12-18): Workflow automation platform with native AI agents; includes n8n's own skills for building workflows, agents and apps.
+- [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) (296.9k stars, pushed 2026-12-17): DeepSeek Harness: DeepSeek's coding agent where everything is a plugin; ships skills for Office, Feishu, DingTalk and more.
+- [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) (126.6k stars, pushed 2026-12-15): Multi-agent LLM framework for finance research, with skills for valuation, earnings, risk and market briefs.
+- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) (109.8k stars, pushed 2026-12-17): Adaptive web-scraping framework (requests, stealth browsers, crawls) with its own agent skill and MCP server.
+- [nexu-io/open-design](https://github.com/nexu-io/open-design) (112.6k stars, pushed 2026-12-18): Open Design: local-first AI design agent workspace with hundreds of design templates and skills (bundles many third-party skills too).
+- [langchain-ai/langchain](https://github.com/langchain-ai/langchain) (150.9k stars, pushed 2026-12-18): LangChain: the widely used framework and platform for building LLM agents.
+- [langflow-ai/langflow](https://github.com/langflow-ai/langflow) (157.4k stars, pushed 2026-12-18): Langflow: visual builder for AI agents and workflows, deployable as APIs or MCP servers.
+- [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) (110.0k stars, pushed 2026-12-18): Gemini CLI: Google's open-source coding agent for the terminal, with skills and extensions.
+- [open-webui/open-webui](https://github.com/open-webui/open-webui) (161.4k stars, pushed 2026-12-18): Open WebUI: self-hosted AI chat interface for Ollama and OpenAI-compatible models, with tools and agents.
+- [farion1231/cc-switch](https://github.com/farion1231/cc-switch) (162.2k stars, pushed 2026-12-18): CC Switch: desktop app to manage providers, MCP servers and skills for Claude Code, Codex, OpenCode and more.
 
 ## Added by the daily scan
 
-- [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) (7.6k stars, pushed 2026-12-16): Skill by a former Cursor engineer that turns prompts into formally verified, production-grade code.
+- [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) (7.7k stars, pushed 2026-12-18): Skill by a former Cursor engineer that turns prompts into formally verified, production-grade code.
 - [xikhar/papercraft](https://github.com/xikhar/papercraft) (4.8k stars, pushed 2026-12-15): Agent skill for building games, scenes, web pages and animations in a handcrafted paper look.
-- [xikhar/pixelcore](https://github.com/xikhar/pixelcore) (3.1k stars, pushed 2026-12-05): Agent skill for making pixel-art games and animations.
-- [danielwh2/sprite-stacking](https://github.com/danielwh2/sprite-stacking) (2.6k stars, pushed 2026-12-11): Agent skill that turns four pixel-art views into spinnable fake-3D sprites.
-- [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) (2.9k stars, pushed 2026-12-16): Recreates the visual styles of 100+ YouTube explainer channels for your own videos.
+- [xikhar/pixelcore](https://github.com/xikhar/pixelcore) (3.2k stars, pushed 2026-12-05): Agent skill for making pixel-art games and animations.
+- [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) (3.3k stars, pushed 2026-12-18): Recreates the visual styles of 100+ YouTube explainer channels for your own videos.
 - [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) (1.5k stars, pushed 2026-12-03): Skill for websites that move as you scroll: scroll films, layered parallax and more.
 - [Moh4696/inkworks-skill](https://github.com/Moh4696/inkworks-skill) (1.0k stars, pushed 2026-11-25): Agent skill for interactive 3D how-it-works pages drawn like engineering sketches.
-- [Jaksenc/icon-design](https://github.com/Jaksenc/icon-design) (0.9k stars, pushed 2026-12-09): Icon skill for Claude Code, Codex and Cursor: match your app's icons or draw new ones.
+- [Jaksenc/icon-design](https://github.com/Jaksenc/icon-design) (1.0k stars, pushed 2026-12-09): Icon skill for Claude Code, Codex and Cursor: match your app's icons or draw new ones.
 - [JamesDimachkie/make-the-film](https://github.com/JamesDimachkie/make-the-film) (0.9k stars, pushed 2026-12-06): Skill for making short films and motion pieces with synced picture and sound.
 - [maobao-ai/banana3-25d-parallax](https://github.com/maobao-ai/banana3-25d-parallax) (1.3k stars, pushed 2026-12-15): Turns one flat image into a 60fps 2.5D parallax reel using Nano Banana 3 layers.
-- [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) (1.0k stars, pushed 2026-12-16): Nano Banana 3 skill for true-pixel 2D game character sprites.
-- [papapitufo/atlas](https://github.com/papapitufo/atlas) (0.9k stars, pushed 2026-12-17): Claude Code plugin that shows a codebase as nested boxes and highlights what changed.
-- [erkamyaman/safe-anything](https://github.com/erkamyaman/safe-anything) (1.2k stars, pushed 2026-12-16): Security reviewer skill for your code and your AI agent setup.
-- [erkamyaman/rea-games](https://github.com/erkamyaman/rea-games) (0.9k stars, pushed 2026-12-16): Reverse-engineer a game and rebuild it in another engine, with proof the rebuild matches.
-- [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (7.7k stars, pushed 2026-12-13): Profiles a slow command, tries fixes and keeps only proven speed-ups.
-- [gogoymh/ontology-anything](https://github.com/gogoymh/ontology-anything) (1.1k stars, pushed 2026-12-17): Turns any data (text, PDF, Office, images, audio, video) into a verified, schema-grounded ontology.
+- [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) (1.1k stars, pushed 2026-12-17): Nano Banana 3 skill for true-pixel 2D game character sprites.
+- [papapitufo/atlas](https://github.com/papapitufo/atlas) (0.9k stars, pushed 2026-12-18): Claude Code plugin that shows a codebase as nested boxes and highlights what changed.
+- [erkamyaman/safe-anything](https://github.com/erkamyaman/safe-anything) (1.3k stars, pushed 2026-12-17): Security reviewer skill for your code and your AI agent setup.
+- [erkamyaman/rea-games](https://github.com/erkamyaman/rea-games) (0.9k stars, pushed 2026-12-17): Reverse-engineer a game and rebuild it in another engine, with proof the rebuild matches.
+- [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (7.8k stars, pushed 2026-12-18): Profiles a slow command, tries fixes and keeps only proven speed-ups.
+- [gogoymh/ontology-anything](https://github.com/gogoymh/ontology-anything) (1.2k stars, pushed 2026-12-18): Turns any data (text, PDF, Office, images, audio, video) into a verified, schema-grounded ontology.
 - [sybil-solutions/skill-distill](https://github.com/sybil-solutions/skill-distill) (1.5k stars, pushed 2026-11-21): Distills a good Claude Code or Codex session into a skill an open-weight model can follow.
 - [forguse/ref-to-pptx-skill](https://github.com/forguse/ref-to-pptx-skill) (0.9k stars, pushed 2026-12-14): Skill that rebuilds a visual reference as an editable PowerPoint deck (Chinese).
-- [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) (30.4k stars, pushed 2026-12-14): 1.2 MB pure-Rust 3D modeling engine for AI agents, with an agent skill.
-- [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts) (1.7k stars, pushed 2026-12-17): Open, model-agnostic artifacts saved locally as plain files, with agent skills and plugins.
-- [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) (4.0k stars, pushed 2026-12-10): AI-native screen recorder: record and talk, and agents like Claude turn it into work.
-- [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) (96.7k stars, pushed 2026-12-17): Turns any codebase into an interactive knowledge graph you can explore, with skills and subagents.
-- [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (36.1k stars, pushed 2026-12-16): SEO skill for Claude Code: 30 sub-skills and 20 subagents covering technical SEO and content.
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (36.0k stars, pushed 2026-12-11): Vercel's official collection of agent skills.
-- [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (70.9k stars, pushed 2026-11-11): Anti-AI-slop design skill for Claude Code, Cursor and Codex.
+- [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) (31.6k stars, pushed 2026-12-14): 1.2 MB pure-Rust 3D modeling engine for AI agents, with an agent skill.
+- [openartifactsai/open-artifacts](https://github.com/openartifactsai/open-artifacts) (1.7k stars, pushed 2026-12-18): Open, model-agnostic artifacts saved locally as plain files, with agent skills and plugins.
+- [clipy-recorder/clipy](https://github.com/clipy-recorder/clipy) (4.1k stars, pushed 2026-12-10): AI-native screen recorder: record and talk, and agents like Claude turn it into work.
+- [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) (96.9k stars, pushed 2026-12-17): Turns any codebase into an interactive knowledge graph you can explore, with skills and subagents.
+- [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (36.2k stars, pushed 2026-12-16): SEO skill for Claude Code: 30 sub-skills and 20 subagents covering technical SEO and content.
+- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (36.1k stars, pushed 2026-12-11): Vercel's official collection of agent skills.
+- [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (71.2k stars, pushed 2026-11-11): Anti-AI-slop design skill for Claude Code, Cursor and Codex.
 - [googleworkspace/cli](https://github.com/googleworkspace/cli) (32.8k stars, pushed 2026-12-15): CLI for Google Workspace APIs with 90+ agent skills and recipes.
 - [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) (34.1k stars, pushed 2026-12-14): Office suite built for AI agents to read, edit and automate Word, Excel and PowerPoint, with skills.
 - [teng-lin/notebooklm-py](https://github.com/teng-lin/notebooklm-py) (20.6k stars, pushed 2026-12-13): Unofficial Python API and agent skill for Google NotebookLM.
-- [code-yeongyu/oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent) (71.6k stars, pushed 2026-12-17): OmO agent harness: multi-agent orchestration with shared skills for coding agents.
-- [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) (89.0k stars, pushed 2026-12-16): Open-source AI job-search agent: scans boards and scores jobs against your CV.
-- [alibaba/open-code-review](https://github.com/alibaba/open-code-review) (59.5k stars, pushed 2026-12-16): Alibaba's hybrid code review tool for agents, with skills.
-- [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) (85.2k stars, pushed 2026-12-17): Turns documents or topics into native, editable PowerPoint decks.
-- [usestrix/strix](https://github.com/usestrix/strix) (80.8k stars, pushed 2026-12-16): Open-source AI penetration testing agent that finds and fixes app vulnerabilities.
-- [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) (28.3k stars, pushed 2026-12-17): Fast browser for AI agents to run browser automation with your logged-in state.
-- [openai/mcpfs](https://github.com/openai/mcpfs) (4.0k stars, pushed 2026-12-01): OpenAI's MCP filesystem tools.
-- [warpdotdev/open-factory-spec](https://github.com/warpdotdev/open-factory-spec) (1.5k stars, pushed 2026-12-14): Open declarative spec for building software factories of agents.
-- [topoteretes/cognee](https://github.com/topoteretes/cognee) (34.0k stars, pushed 2026-12-16): Open-source agent memory SDK for long-term memory.
-- [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) (31.3k stars, pushed 2026-12-16): Self-hosted, lightweight always-on AI assistant; each agent runs in its own container.
-- [zhayujie/CowAgent](https://github.com/zhayujie/CowAgent) (48.4k stars, pushed 2026-12-17): Open-source personal AI assistant and agent harness with skills and memory.
-- [Anil-matcha/open-skydive](https://github.com/Anil-matcha/open-skydive) (3.9k stars, pushed 2026-12-17): Open-source voice-and-screen agent for Mac (Windows/Linux too): say it and it drives your mouse and keyboard, using Claude Code, Codex or other models.
+- [code-yeongyu/oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent) (71.6k stars, pushed 2026-12-18): OmO agent harness: multi-agent orchestration with shared skills for coding agents.
+- [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) (89.3k stars, pushed 2026-12-18): Open-source AI job-search agent: scans boards and scores jobs against your CV.
+- [alibaba/open-code-review](https://github.com/alibaba/open-code-review) (59.6k stars, pushed 2026-12-18): Alibaba's hybrid code review tool for agents, with skills.
+- [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) (85.4k stars, pushed 2026-12-18): Turns documents or topics into native, editable PowerPoint decks.
+- [usestrix/strix](https://github.com/usestrix/strix) (80.9k stars, pushed 2026-12-16): Open-source AI penetration testing agent that finds and fixes app vulnerabilities.
+- [citrolabs/ego-lite](https://github.com/citrolabs/ego-lite) (28.5k stars, pushed 2026-12-18): Fast browser for AI agents to run browser automation with your logged-in state.
+- [openai/mcpfs](https://github.com/openai/mcpfs) (4.1k stars, pushed 2026-12-01): OpenAI's MCP filesystem tools.
+- [warpdotdev/open-factory-spec](https://github.com/warpdotdev/open-factory-spec) (1.6k stars, pushed 2026-12-17): Open declarative spec for building software factories of agents.
+- [topoteretes/cognee](https://github.com/topoteretes/cognee) (34.1k stars, pushed 2026-12-17): Open-source agent memory SDK for long-term memory.
+- [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) (31.3k stars, pushed 2026-12-18): Self-hosted, lightweight always-on AI assistant; each agent runs in its own container.
+- [zhayujie/CowAgent](https://github.com/zhayujie/CowAgent) (48.4k stars, pushed 2026-12-18): Open-source personal AI assistant and agent harness with skills and memory.
+- [Anil-matcha/open-skydive](https://github.com/Anil-matcha/open-skydive) (4.0k stars, pushed 2026-12-18): Open-source voice-and-screen agent for Mac (Windows/Linux too): say it and it drives your mouse and keyboard, using Claude Code, Codex or other models.
 - [Anil-matcha/suparagent](https://github.com/Anil-matcha/suparagent) (7.4k stars, pushed 2026-12-17): Self-hosted workspace for AI coworkers: named agents with instructions, memory, routines, their own isolated computer and approval before they act (formerly open-duet).
+- [blotato/contentskills](https://github.com/blotato/contentskills) (0.9k stars, pushed 2026-12-18): Content skills for agents: make and edit videos, write scripts, effects and more.
+- [fahniazz/claude-shorts-skills](https://github.com/fahniazz/claude-shorts-skills) (0.9k stars, pushed 2026-12-15): Claude Code skills and subagents that turn your PC into an animation studio for 3D cartoon Shorts.
+- [SamuelZ12/research-sources](https://github.com/SamuelZ12/research-sources) (0.8k stars, pushed 2026-12-15): Lets agents read what web search misses on X, Reddit and more.
+- [TiElixir/blender-anything](https://github.com/TiElixir/blender-anything) (0.7k stars, pushed 2026-12-17): Film a place on your phone and get it back in Blender at real size.
+- [Intelfy-Co/virality-skills](https://github.com/Intelfy-Co/virality-skills) (0.6k stars, pushed 2026-12-17): Skills for making games people click on, built on Intelfy's game data API (Roblox first).
+- [kunchenguid/reav](https://github.com/kunchenguid/reav) (0.3k stars, pushed 2026-12-17): Reverse-engineers a video's hook, pacing, edit, camera, look, text and sound.
+- [CharlieDreemur/Anyone3D](https://github.com/CharlieDreemur/Anyone3D) (0.3k stars, pushed 2026-12-16): Turns a portrait into an editable 3D head in Blender.
+- [amElnagdy/design-hillclimb](https://github.com/amElnagdy/design-hillclimb) (0.2k stars, pushed 2026-12-12): Improves a UI screen in rounds: other AI models score screenshots, your agent fixes the weak spots.
+- [shino369/live2d-from-image](https://github.com/shino369/live2d-from-image) (0.2k stars, pushed 2026-12-14): Builds Live2D avatars from illustrations.
+- [maobao-ai/banana3-3d-poster](https://github.com/maobao-ai/banana3-3d-poster) (0.2k stars, pushed 2026-12-15): Turns one photo into a 60fps 3D typography motion poster with Nano Banana 3.
+- [cayden970207/nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-scene-craft) (0.1k stars, pushed 2026-12-18): Nano Banana 3 skill that turns greyboxes or 2D layouts into crisp pixel-art scenes.
+- [ZeeMaicee/project-blueprint](https://github.com/ZeeMaicee/project-blueprint) (0.1k stars, pushed 2026-12-18): Portable skill that writes a full project blueprint before you build.
+- [ndragun92/gamedev-craft](https://github.com/ndragun92/gamedev-craft) (0.1k stars, pushed 2026-12-17): Practical game-development skills and guidelines for coding agents.
+- [danielwh2/ply2d](https://github.com/danielwh2/ply2d) (2.7k stars, pushed 2026-12-17): Tiny zero-WebGL 2.5D pixel-art engine with model importers and an agent skill.
+- [nexu-io/opentv](https://github.com/nexu-io/opentv) (1.2k stars, pushed 2026-12-18): Short-drama and motion-comic templates with skills, an open alternative to Higgsfield.
+- [liliMozi/pathfinder](https://github.com/liliMozi/pathfinder) (0.1k stars, pushed 2026-12-17): Routes everyday questions into how a practitioner in that field would think.
+- [ycwdjb599-hub/anime-character-studio](https://github.com/ycwdjb599-hub/anime-character-studio) (0.1k stars, pushed 2026-12-17): Codex skill that builds editable Blender characters from artwork and turnarounds.
+- [vbc-official/vn-tmdt-compliance](https://github.com/vbc-official/vn-tmdt-compliance) (0.1k stars, pushed 2026-12-18): Brings Vietnamese e-commerce websites in line with current e-commerce law (Vietnamese).
+- [IdentityCop/car-negotiation-skill](https://github.com/IdentityCop/car-negotiation-skill) (0.7k stars, pushed 2026-12-15): Agent skill for negotiating a car purchase.
+- [microsoft/SkillOpt](https://github.com/microsoft/SkillOpt) (20.1k stars, pushed 2026-12-18): Microsoft's optimizer that trains reusable natural-language skills for frozen LLM agents.
+- [muratcankoylan/Agent-Skills-for-Context-Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) (18.5k stars, pushed 2026-11-27): Skills for context engineering, multi-agent architectures and production agent systems.
+- [larksuite/cli](https://github.com/larksuite/cli) (18.4k stars, pushed 2026-12-17): Official Lark/Feishu CLI built for humans and AI agents, with skills.
+- [backnotprop/plannotator](https://github.com/backnotprop/plannotator) (17.5k stars, pushed 2026-12-18): Workspace to stay on top of agents: plan, annotate and review their work, with skills.
+- [OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator) (16.0k stars, pushed 2026-12-18): Plan, run and supervise fleets of coding agents from task to merged PR.
+- [yusufkaraaslan/Skill_Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) (15.5k stars, pushed 2026-12-16): Turns documentation sites, GitHub repos and PDFs into Claude skills.
+- [genspark-ai/genoffice](https://github.com/genspark-ai/genoffice) (15.3k stars, pushed 2026-12-18): Open-source AI office suite (docs, sheets, slides, PDF) with built-in agent skills.
+- [jakubkrehel/skills](https://github.com/jakubkrehel/skills) (14.3k stars, pushed 2026-12-12): Jakub Krehel's skills for building great interfaces.
+- [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) (13.2k stars, pushed 2026-11-13): 244 pixel-art effects in code, plus a Claude Code skill to make your own.
+- [Ryze-AI-Adgent/open-seo-mcp-claude-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills) (12.5k stars, pushed 2026-12-03): SEO audit, keyword research and rank-tracking skills using the Ryze API.
+- [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) (12.4k stars, pushed 2026-12-18): AI-search (GEO) first SEO skill for Claude Code, with subagents.
+- [doorlessai/stickman-video-director](https://github.com/doorlessai/stickman-video-director) (12.4k stars, pushed 2026-12-17): Turns any script into animated stickman videos.
+- [chuspeeism/dashi-ppt-skill](https://github.com/chuspeeism/dashi-ppt-skill) (11.9k stars, pushed 2026-11-06): Generates browser-editable presentations from visual themes.
+- [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) (11.9k stars, pushed 2026-12-13): Paid-media operations skill across 12 ad platforms.
+- [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) (11.8k stars, pushed 2026-11-25): Generates rich HTML pages or slide decks for diagrams, diff reviews and plan audits.
+- [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill) (11.3k stars, pushed 2026-12-13): Turns text, code, Terraform, SQL or OpenAPI into draw.io diagrams.
+- [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) (11.1k stars, pushed 2026-12-18): 170+ Claude Code skills for investors and traders: market analysis, charting, macro.
+- [rehan-remade/universal-modder](https://github.com/rehan-remade/universal-modder) (10.2k stars, pushed 2026-12-18): Skills and tools that let Claude Code mod almost any PC game.
+- [Gentleman-Programming/gentle-ai](https://github.com/Gentleman-Programming/gentle-ai) (10.0k stars, pushed 2026-12-17): Configures your coding agents (Claude Code, Cursor, Codex and more) with skills and subagents.
+- [remotion-dev/skills](https://github.com/remotion-dev/skills) (9.7k stars, pushed 2026-12-14): Remotion's official agent skills for making videos in code.
+- [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) (9.6k stars, pushed 2026-12-07): Logo design skill: principles, process and production for AI agents.
+- [tryatlas/atlas](https://github.com/tryatlas/atlas) (9.1k stars, pushed 2026-12-10): Source control for agents: track and query changes from multiple coding agents.
+- [SimoneAvogadro/android-reverse-engineering-skill](https://github.com/SimoneAvogadro/android-reverse-engineering-skill) (8.9k stars, pushed 2026-12-15): Claude Code skill for Android app reverse engineering.
+- [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) (8.9k stars, pushed 2026-12-11): Art animation skill: 35 art styles brought to life in code (Chinese).
+- [tigerless-labs/autoharness](https://github.com/tigerless-labs/autoharness) (8.8k stars, pushed 2026-12-16): Self-learning layer for agents that learns skills from real work.
+- [op7418/guizang-social-card-skill](https://github.com/op7418/guizang-social-card-skill) (8.6k stars, pushed 2026-10-30): Generates Xiaohongshu carousels and WeChat cover pairs.
+- [haydenschmitty/floorplan](https://github.com/haydenschmitty/floorplan) (8.5k stars, pushed 2026-11-16): Interactive plain-English map of how your codebase fits together.
+- [eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills) (7.8k stars, pushed 2026-12-16): Skills for AI short-drama production: characters, outlines, scenes, scripts, storyboards.
+- [htdt/godogen](https://github.com/htdt/godogen) (7.7k stars, pushed 2026-11-21): Skills for building games with Godot from Claude Code, Codex and Antigravity.
+- [NanmiCoder/cc-haha](https://github.com/NanmiCoder/cc-haha) (15.9k stars, pushed 2026-12-17): Local-first desktop workbench for Claude Code and other agents: multi-agent, worktrees, diffs.
+- [NevaMind-AI/memU](https://github.com/NevaMind-AI/memU) (14.7k stars, pushed 2026-12-18): Personal memory layer shared across agents.
+- [mobile-next/mobile-mcp](https://github.com/mobile-next/mobile-mcp) (11.4k stars, pushed 2026-12-17): MCP server that lets agents drive iOS and Android apps on simulators and devices.
+- [mcp-use/mcp-use](https://github.com/mcp-use/mcp-use) (11.1k stars, pushed 2026-12-17): Full-stack framework for building MCP apps and servers.
+- [xingkongliang/skills-manager](https://github.com/xingkongliang/skills-manager) (8.2k stars, pushed 2026-12-17): Desktop app to manage and sync agent skills across 50+ coding tools.
