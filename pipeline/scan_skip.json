@@ -94,5 +94,17 @@
  "walidboulanouar/n8n-mcp": "fork of czlonkowski/n8n-mcp",
  "walidboulanouar/team-machine": "fork",
  "walidboulanouar/waku-agent": "fork",
- "walidboulanouar/claude-code-fork": "fork / source snapshot"
+ "walidboulanouar/claude-code-fork": "fork / source snapshot",
+ "nolan2628/ZVE10-Plugin": "camera plugin, not agent-related",
+ "GuptaAminata/cartoon-animator-5-pipeline": "packaged commercial software, suspicious",
+ "UcheKulkarni94/cinema-4d-2025": "packaged commercial software, suspicious",
+ "nekt0/free-trading-apis": "list of trading APIs",
+ "JoasASantos/artex-arsenal-kit": "add-on kit for another tool with offensive stealth profiles",
+ "internet-court/internet-court-skill": "mostly vendored third-party crypto skills",
+ "ikaijua/Awesome-AITools": "awesome list of AI tools",
+ "zenbu-labs/terminal-browser": "terminal browser, not an agent tool",
+ "CCOSTAN/Home-AssistantConfig": "Home Assistant config, not agent-related",
+ "Ontos-AI/knowhere": "RAG parsing library, not an agent skill or tool",
+ "zebbern/claude-code-guide": "guide with bundled example skills",
+ "wesammustafa/Claude-Code-Quest": "course with exercise skills"
 }
