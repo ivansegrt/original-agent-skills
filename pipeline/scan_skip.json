@@ -106,5 +106,7 @@
  "CCOSTAN/Home-AssistantConfig": "Home Assistant config, not agent-related",
  "Ontos-AI/knowhere": "RAG parsing library, not an agent skill or tool",
  "zebbern/claude-code-guide": "guide with bundled example skills",
- "wesammustafa/Claude-Code-Quest": "course with exercise skills"
+ "wesammustafa/Claude-Code-Quest": "course with exercise skills",
+ "bharinosha/stock-research": "copy of AlphaGBM/skills (its LICENSE names AlphaGBM)",
+ "jeremylongshore/tons-of-skills-marketplace": "marketplace aggregating thousands of skills"
 }
