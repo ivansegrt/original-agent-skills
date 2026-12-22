@@ -111,5 +111,8 @@
  "jeremylongshore/tons-of-skills-marketplace": "marketplace aggregating thousands of skills",
  "math-fournity/jailbreaks": "jailbreak prompt collection",
  "yaojingang/AIChat": "customer-service app, not an agent skill or tool",
- "DenisSergeevitch/whales2human": "whale research, not agent-related"
+ "DenisSergeevitch/whales2human": "whale research, not agent-related",
+ "GuangYiDing/OPPO-Pad-Mini-macOS-Release": "macOS on a tablet, not agent-related",
+ "binkljinokef/rea": "suspicious: 9-file Python lure with SEO pages, no real skills, borrows the rea name",
+ "zeeekh35k/skills": "suspicious: same 9-file Python lure layout, no skills"
 }

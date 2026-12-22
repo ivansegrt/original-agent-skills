@@ -2,6 +2,75 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-22
+
+10672 → 10687 items.
+
+### Added (37)
+
+- [andrewframes](https://github.com/Bndrwe/andrewframes/tree/HEAD/skills/andrewframes) (Skill, Bndrwe/andrewframes)
+- [walk-in](https://github.com/Motionsites-AI/walk-in-skill/tree/HEAD/plugins/walk-in) (Plugin, Motionsites-AI/walk-in-skill)
+- [walk-in](https://github.com/Motionsites-AI/walk-in-skill/tree/HEAD/plugins/walk-in/skills/walk-in) (Skill, Motionsites-AI/walk-in-skill)
+- [hd2d-world-builder](https://github.com/Return7-T/hd2d-world-builder/tree/HEAD/skills/hd2d-world-builder) (Skill, Return7-T/hd2d-world-builder)
+- [brain-backup](https://github.com/garrytan/gskills/tree/HEAD/skills/brain-backup) (Skill, garrytan/gskills)
+- [find-references](https://github.com/ibelick/skills/tree/HEAD/skills/find-references) (Skill, ibelick/skills)
+- [FEA & Abaqus Engineer](https://github.com/msitarzewski/agency-agents/blob/HEAD/engineering/engineering-fea-abaqus-engineer.md) (Subagent, msitarzewski/agency-agents)
+- [romance-reaction-pacing](https://github.com/nexu-io/opentv/tree/HEAD/skills/romance-reaction-pacing) (Skill, nexu-io/opentv)
+- [chain-findings](https://github.com/openai/plugins/tree/HEAD/plugins/defense-factory/skills/chain-findings) (Skill, openai/plugins)
+- [encryption-pqc-audit](https://github.com/openai/plugins/tree/HEAD/plugins/defense-factory/skills/encryption-pqc-audit) (Skill, openai/plugins)
+- [fix-finding-multipass](https://github.com/openai/plugins/tree/HEAD/plugins/defense-factory/skills/fix-finding-multipass) (Skill, openai/plugins)
+- [optimize-container](https://github.com/openai/plugins/tree/HEAD/plugins/defense-factory/skills/optimize-container) (Skill, openai/plugins)
+- [security-references](https://github.com/openai/plugins/tree/HEAD/plugins/defense-factory/skills/security-references) (Skill, openai/plugins)
+- [skyphone](https://github.com/qybaihe/skyphone/tree/HEAD/skills/skyphone) (Skill, qybaihe/skyphone)
+- [astra-animation](https://github.com/systoai-design/astra-animation) (Skill, systoai-design/astra-animation)
+- [oh-story](https://github.com/zenstory-ai/oh-story) (Plugin, zenstory-ai/oh-story)
+- [browser-cdp](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/browser-cdp) (Skill, zenstory-ai/oh-story)
+- [story](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story) (Skill, zenstory-ai/oh-story)
+- [story-cover](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-cover) (Skill, zenstory-ai/oh-story)
+- [story-deslop](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-deslop) (Skill, zenstory-ai/oh-story)
+- [story-import](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-import) (Skill, zenstory-ai/oh-story)
+- [story-long-analyze](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-long-analyze) (Skill, zenstory-ai/oh-story)
+- [story-long-scan](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-long-scan) (Skill, zenstory-ai/oh-story)
+- [story-long-write](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-long-write) (Skill, zenstory-ai/oh-story)
+- [story-publish](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-publish) (Skill, zenstory-ai/oh-story)
+- [story-review](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-review) (Skill, zenstory-ai/oh-story)
+- [story-setup](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-setup) (Skill, zenstory-ai/oh-story)
+- [story-short-analyze](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-short-analyze) (Skill, zenstory-ai/oh-story)
+- [story-short-scan](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-short-scan) (Skill, zenstory-ai/oh-story)
+- [story-short-write](https://github.com/zenstory-ai/oh-story/tree/HEAD/skills/story-short-write) (Skill, zenstory-ai/oh-story)
+- [chapter-extractor](https://github.com/zenstory-ai/oh-story/blob/HEAD/skills/story-setup/references/zcode/agents/chapter-extractor.md) (Subagent, zenstory-ai/oh-story)
+- [character-designer](https://github.com/zenstory-ai/oh-story/blob/HEAD/skills/story-setup/references/zcode/agents/character-designer.md) (Subagent, zenstory-ai/oh-story)
+- [consistency-checker](https://github.com/zenstory-ai/oh-story/blob/HEAD/skills/story-setup/references/zcode/agents/consistency-checker.md) (Subagent, zenstory-ai/oh-story)
+- [narrative-writer](https://github.com/zenstory-ai/oh-story/blob/HEAD/skills/story-setup/references/zcode/agents/narrative-writer.md) (Subagent, zenstory-ai/oh-story)
+- [story-architect](https://github.com/zenstory-ai/oh-story/blob/HEAD/skills/story-setup/references/zcode/agents/story-architect.md) (Subagent, zenstory-ai/oh-story)
+- [story-explorer](https://github.com/zenstory-ai/oh-story/blob/HEAD/skills/story-setup/references/zcode/agents/story-explorer.md) (Subagent, zenstory-ai/oh-story)
+- [story-researcher](https://github.com/zenstory-ai/oh-story/blob/HEAD/skills/story-setup/references/zcode/agents/story-researcher.md) (Subagent, zenstory-ai/oh-story)
+
+### Removed (22)
+
+- oh-story (Plugin, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- browser-cdp (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-cover (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-deslop (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-import (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-long-analyze (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-long-scan (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-long-write (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-publish (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-review (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-setup (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-short-analyze (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-short-scan (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-short-write (Skill, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- chapter-extractor (Subagent, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- character-designer (Subagent, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- consistency-checker (Subagent, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- narrative-writer (Subagent, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-architect (Subagent, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-explorer (Subagent, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+- story-researcher (Subagent, [zenstory-ai/oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode)), no longer in the repo
+
 ## 2026-12-21
 
 10486 → 10672 items.
