@@ -2,6 +2,40 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-23
+
+10687 → 10707 items.
+
+### Added (22)
+
+- [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) (Skill, AIScientists-Dev/academic-humanizer)
+- [agent-reach](https://github.com/Panniantong/Agent-Reach) (Plugin, Panniantong/Agent-Reach)
+- [character-rig-craft](https://github.com/YILING0013/character-rig-craft) (Skill, YILING0013/character-rig-craft)
+- [weight-xray](https://github.com/aktor-lab/weight-xray) (Skill, aktor-lab/weight-xray)
+- [agente-de-vagas](https://github.com/arthcc/agente-de-vagas/tree/HEAD/skills/agente-de-vagas) (Skill, arthcc/agente-de-vagas)
+- [skillblock](https://github.com/chen9965/skillblock/tree/HEAD/skills/skillblock) (Skill, chen9965/skillblock)
+- [archive-to-library](https://github.com/garrytan/gbrain/tree/HEAD/skills/archive-to-library) (Skill, garrytan/gbrain)
+- [brain-restore](https://github.com/garrytan/gskills/tree/HEAD/skills/brain-restore) (Skill, garrytan/gskills)
+- [ios-accessibility-localization](https://github.com/github/awesome-copilot/tree/HEAD/skills/ios-accessibility-localization) (Skill, github/awesome-copilot)
+- [ios-app-architecture](https://github.com/github/awesome-copilot/tree/HEAD/skills/ios-app-architecture) (Skill, github/awesome-copilot)
+- [ios-platform-features](https://github.com/github/awesome-copilot/tree/HEAD/skills/ios-platform-features) (Skill, github/awesome-copilot)
+- [ios-testing-debugging](https://github.com/github/awesome-copilot/tree/HEAD/skills/ios-testing-debugging) (Skill, github/awesome-copilot)
+- [ios-version-upgrades](https://github.com/github/awesome-copilot/tree/HEAD/skills/ios-version-upgrades) (Skill, github/awesome-copilot)
+- [swift-concurrency](https://github.com/github/awesome-copilot/tree/HEAD/skills/swift-concurrency) (Skill, github/awesome-copilot)
+- [swift-language](https://github.com/github/awesome-copilot/tree/HEAD/skills/swift-language) (Skill, github/awesome-copilot)
+- [swiftdata](https://github.com/github/awesome-copilot/tree/HEAD/skills/swiftdata) (Skill, github/awesome-copilot)
+- [swiftui](https://github.com/github/awesome-copilot/tree/HEAD/skills/swiftui) (Skill, github/awesome-copilot)
+- [iOS Swift Master](https://github.com/github/awesome-copilot/blob/HEAD/agents/ios-swift-master.agent.md) (Subagent, github/awesome-copilot)
+- [mldiagnostics-run-analysis](https://github.com/google/skills/tree/HEAD/skills/cloud/mldiagnostics-run-analysis) (Skill, google/skills)
+- [vertical-horror-pacing](https://github.com/nexu-io/opentv/tree/HEAD/skills/vertical-horror-pacing) (Skill, nexu-io/opentv)
+- [animation-engine](https://github.com/nocodehack/animation-engine/tree/HEAD/.claude/skills/animation-engine) (Skill, nocodehack/animation-engine)
+- [muse-talk](https://github.com/nyosegawa/muse-talk/tree/HEAD/skills/muse-talk) (Skill, nyosegawa/muse-talk)
+
+### Removed (2)
+
+- brand-landingpage (Plugin, [wshobson/agents](https://github.com/wshobson/agents)), no longer in the repo
+- brand-landingpage (Skill, [wshobson/agents](https://github.com/wshobson/agents)), no longer in the repo
+
 ## 2026-12-22
 
 10672 → 10687 items.

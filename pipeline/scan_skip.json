@@ -114,5 +114,8 @@
  "DenisSergeevitch/whales2human": "whale research, not agent-related",
  "GuangYiDing/OPPO-Pad-Mini-macOS-Release": "macOS on a tablet, not agent-related",
  "binkljinokef/rea": "suspicious: 9-file Python lure with SEO pages, no real skills, borrows the rea name",
- "zeeekh35k/skills": "suspicious: same 9-file Python lure layout, no skills"
+ "zeeekh35k/skills": "suspicious: same 9-file Python lure layout, no skills",
+ "casoukmilert/ponytail": "suspicious: same 9-file Python lure layout, borrows the ponytail name",
+ "valvo2999/claude-jailbreak": "jailbreak guide",
+ "maxdeg0/opus-5.6": "autonomous trading bot named after a model version, misleading"
 }
