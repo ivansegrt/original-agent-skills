@@ -2,6 +2,41 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-24
+
+10707 → 10735 items.
+
+### Added (28)
+
+- [blooddb](https://github.com/0xkernveil/BloodDB/tree/HEAD/skills/blooddb) (Skill, 0xkernveil/BloodDB)
+- [research-skills](https://github.com/CaoGongce02/insight-research-skills) (Plugin, CaoGongce02/insight-research-skills)
+- [advisors-and-readers](https://github.com/CaoGongce02/insight-research-skills/tree/HEAD/skills/advisors-and-readers) (Skill, CaoGongce02/insight-research-skills)
+- [mock-review](https://github.com/CaoGongce02/insight-research-skills/tree/HEAD/skills/mock-review) (Skill, CaoGongce02/insight-research-skills)
+- [paper-figures](https://github.com/CaoGongce02/insight-research-skills/tree/HEAD/skills/paper-figures) (Skill, CaoGongce02/insight-research-skills)
+- [paper-writing](https://github.com/CaoGongce02/insight-research-skills/tree/HEAD/skills/paper-writing) (Skill, CaoGongce02/insight-research-skills)
+- [rebuttal](https://github.com/CaoGongce02/insight-research-skills/tree/HEAD/skills/rebuttal) (Skill, CaoGongce02/insight-research-skills)
+- [research-exploration](https://github.com/CaoGongce02/insight-research-skills/tree/HEAD/skills/research-exploration) (Skill, CaoGongce02/insight-research-skills)
+- [story-and-experiments](https://github.com/CaoGongce02/insight-research-skills/tree/HEAD/skills/story-and-experiments) (Skill, CaoGongce02/insight-research-skills)
+- [100x-cook](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/HEAD/skills/100x-cook) (Skill, DeadInternetStudios/100x-engineer-skill)
+- [droidpod](https://github.com/HyunSeob/droidpod) (Skill, HyunSeob/droidpod)
+- [agent-storefront-builder](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills/tree/HEAD/skills/agent-storefront-builder) (Skill, Ryze-AI-Adgent/marketing-engineering-skills)
+- [customer-message-tester](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills/tree/HEAD/skills/customer-message-tester) (Skill, Ryze-AI-Adgent/marketing-engineering-skills)
+- [linkedin-lead-magnet](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills/tree/HEAD/skills/linkedin-lead-magnet) (Skill, Ryze-AI-Adgent/marketing-engineering-skills)
+- [small-creator-finder](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills/tree/HEAD/skills/small-creator-finder) (Skill, Ryze-AI-Adgent/marketing-engineering-skills)
+- [ugc-ad-producer](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills/tree/HEAD/skills/ugc-ad-producer) (Skill, Ryze-AI-Adgent/marketing-engineering-skills)
+- [huashu-design](https://github.com/alchaincyf/huashu-design) (Plugin, alchaincyf/huashu-design)
+- [kinetic-reel-editor](https://github.com/aminulzisan/kinetic-reel-editor) (Plugin, aminulzisan/kinetic-reel-editor)
+- [kinetic-reel-editor](https://github.com/aminulzisan/kinetic-reel-editor/tree/HEAD/skills/kinetic-reel-editor) (Skill, aminulzisan/kinetic-reel-editor)
+- [viral-hook-launch](https://github.com/atharvamhaske/viral-hook-launch/tree/HEAD/skills/viral-hook-launch) (Skill, atharvamhaske/viral-hook-launch)
+- [context-engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering) (Plugin, muratcankoylan/Agent-Skills-for-Context-Engineering)
+- [evidence-reconciliation](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/HEAD/skills/evidence-reconciliation) (Skill, muratcankoylan/Agent-Skills-for-Context-Engineering)
+- [mid-run-steering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/HEAD/skills/mid-run-steering) (Skill, muratcankoylan/Agent-Skills-for-Context-Engineering)
+- [release-handoff](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/HEAD/template) (Skill, muratcankoylan/Agent-Skills-for-Context-Engineering)
+- [retrieval-diagnostics](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/HEAD/skills/retrieval-diagnostics) (Skill, muratcankoylan/Agent-Skills-for-Context-Engineering)
+- [runtime-continuity](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering/tree/HEAD/skills/runtime-continuity) (Skill, muratcankoylan/Agent-Skills-for-Context-Engineering)
+- [spanish-drama-adaptation](https://github.com/nexu-io/opentv/tree/HEAD/skills/spanish-drama-adaptation) (Skill, nexu-io/opentv)
+- [forecast-audit](https://github.com/wshobson/agents/tree/HEAD/plugins/quantitative-trading/skills/forecast-audit) (Skill, wshobson/agents)
+
 ## 2026-12-23
 
 10687 → 10707 items.

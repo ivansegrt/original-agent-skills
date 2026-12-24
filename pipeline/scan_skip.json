@@ -117,5 +117,7 @@
  "zeeekh35k/skills": "suspicious: same 9-file Python lure layout, no skills",
  "casoukmilert/ponytail": "suspicious: same 9-file Python lure layout, borrows the ponytail name",
  "valvo2999/claude-jailbreak": "jailbreak guide",
- "maxdeg0/opus-5.6": "autonomous trading bot named after a model version, misleading"
+ "maxdeg0/opus-5.6": "autonomous trading bot named after a model version, misleading",
+ "Albert-Weasker/awesome-geo-benchmarks": "benchmark data list, no agent items",
+ "Octobersama/android-jailbreak-skills": "kernel exploit privilege-escalation kit"
 }
