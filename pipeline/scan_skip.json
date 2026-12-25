@@ -48,7 +48,6 @@
  "ZhuLinsen/daily_stock_analysis": "stock analysis app",
  "ai-job-search-dev/ai-job-search": "app with no own items",
  "thedaviddias/Front-End-Checklist": "checklist converted to hundreds of tiny skills, noise",
- "HKUDS/DeepTutor": "tutoring app, internal skills",
  "1c7/chinese-independent-developer": "project list, unrelated",
  "pathwaycom/pathway": "ETL framework",
  "CherryHQ/cherry-studio": "desktop chat app",
@@ -137,5 +136,16 @@
  "naveensite9/universal-audio-1176-classic-limiter": "suspicious: one of ~20 lure repos created 22 Dec with ~240 stars posing as Windows builds of known software",
  "free-short74/claude-agent-sdk": "suspicious: one of ~20 lure repos created 22 Dec with ~240 stars posing as Windows builds of known software",
  "Gitsolutions39/grok-cli": "suspicious: one of ~20 lure repos created 22 Dec with ~240 stars posing as Windows builds of known software",
- "agentex-ai/SonicDecision": "decision-routing model release, not an agent skill or tool"
+ "agentex-ai/SonicDecision": "decision-routing model release, not an agent skill or tool",
+ "HKUDS/MiniRAG": "RAG research model, LightRAG listed instead",
+ "HKUDS/Auto-Deep-Research": "older assistant, inactive since 2025",
+ "HKUDS/Litewrite": "writing app that bundles a nanobot copy",
+ "HKUDS/DeepInnovator": "research prototype",
+ "HKUDS/MoChat": "social app on OpenClaw",
+ "HKUDS/UpSkill": "model fine-tuning, not an agent tool",
+ "HKUDS/MGP": "small protocol draft",
+ "HKUDS/HELIX": "harness training research",
+ "HKUDS/FastAgent": "small research agent",
+ "HKUDS/PrivacyFlow": "very new, few users",
+ "HKUDS/DeepResearch-Eval": "evaluation framework"
 }
