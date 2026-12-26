@@ -2,6 +2,21 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-26
+
+10915 → 10923 items.
+
+### Added (8)
+
+- [ai-video-library](https://github.com/Aaryan6/ai-video-library/tree/HEAD/skill) (Skill, Aaryan6/ai-video-library)
+- [cinematic-scroll-websites](https://github.com/Motionsites-AI/cinematic-scroll/tree/HEAD/plugins/cinematic-scroll-websites) (Plugin, Motionsites-AI/cinematic-scroll)
+- [cinematic-scroll-websites](https://github.com/Motionsites-AI/cinematic-scroll/tree/HEAD/plugins/cinematic-scroll-websites/skills/cinematic-scroll-websites) (Skill, Motionsites-AI/cinematic-scroll)
+- [gamedev](https://github.com/Serion89/gamedev/tree/HEAD/skills/gamedev) (Skill, Serion89/gamedev)
+- [conceptual-smooth-rigging](https://github.com/gokayfem/conceptual-smooth-rigging) (Plugin, gokayfem/conceptual-smooth-rigging)
+- [conceptual-smooth-rigging](https://github.com/gokayfem/conceptual-smooth-rigging/tree/HEAD/skills/conceptual-smooth-rigging) (Skill, gokayfem/conceptual-smooth-rigging)
+- [economic-calendar](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/directory/openai/economic-calendar) (Skill, tradermonty/claude-trading-skills)
+- [japan-trader-tax-guide](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/japan-trader-tax-guide) (Skill, tradermonty/claude-trading-skills)
+
 ## 2026-12-25 (update 2)
 
 10854 → 10915 items.

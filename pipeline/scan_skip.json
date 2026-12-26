@@ -147,5 +147,19 @@
  "HKUDS/HELIX": "harness training research",
  "HKUDS/FastAgent": "small research agent",
  "HKUDS/PrivacyFlow": "very new, few users",
- "HKUDS/DeepResearch-Eval": "evaluation framework"
+ "HKUDS/DeepResearch-Eval": "evaluation framework",
+ "apple-aiml-research/ml-sharp": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-stable-diffusion": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-fastvlm": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ToolSandbox": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-mmtoolsandbox": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-amp": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-mcp-repo-level-coding": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-astra": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-agentuxlab": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-agent-evaluator": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "apple-aiml-research/ml-rsi-inference-bench": "Apple research code (models, datasets or agent benchmarks); no skills, agents, plugins or MCP server",
+ "Jonnyhlkw/free-home-line": "residential proxy exits, not agent-related",
+ "realMatthewhsu/folkbench-mcp": "promotional MCP for API reseller reviews",
+ "dilmithjone/ninjaone-mcp-katalan": "suspicious: random-named workflow and hidden file, no code, borrows NinjaOne name"
 }
