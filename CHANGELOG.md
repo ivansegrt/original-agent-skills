@@ -2,6 +2,63 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-27 (update 2)
+
+10934 → 10934 items.
+
+### Added (5)
+
+- [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-craft) (Plugin, cayden970207/nb3-pixel-craft)
+- [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-craft) (Skill, cayden970207/nb3-pixel-craft)
+- [nb3-pixel-paperdoll-craft](https://github.com/cayden970207/nb3-pixel-craft/tree/HEAD/skills/nb3-pixel-paperdoll-craft) (Skill, cayden970207/nb3-pixel-craft)
+- [nb3-pixel-prop-craft](https://github.com/cayden970207/nb3-pixel-craft/tree/HEAD/skills/nb3-pixel-prop-craft) (Skill, cayden970207/nb3-pixel-craft)
+- [nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-craft/tree/HEAD/skills/nb3-pixel-scene-craft) (Skill, cayden970207/nb3-pixel-craft)
+
+### Removed (5)
+
+- nb3-pixel-character-craft (Plugin, [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft)), no longer in the repo
+- nb3-pixel-character-craft (Skill, [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft)), no longer in the repo
+- nb3-pixel-paperdoll-craft (Skill, [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft)), no longer in the repo
+- nb3-pixel-prop-craft (Skill, [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft)), no longer in the repo
+- nb3-pixel-scene-craft (Skill, [cayden970207/nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft)), no longer in the repo
+
+## 2026-12-27
+
+10923 → 10934 items.
+
+### Added (19)
+
+- [ga-online](https://github.com/HKUDS/Game-Anything/tree/HEAD/integrations/skills/ga-online) (Skill, HKUDS/Game-Anything)
+- [bloodmotion](https://github.com/bikinmotion/bloodmotion/tree/HEAD/skills/bloodmotion) (Skill, bikinmotion/bloodmotion)
+- [nb3-pixel-character-craft](https://github.com/cayden970207/nb3-pixel-character-craft) (Plugin, cayden970207/nb3-pixel-character-craft)
+- [nb3-pixel-paperdoll-craft](https://github.com/cayden970207/nb3-pixel-character-craft/tree/HEAD/skills/nb3-pixel-paperdoll-craft) (Skill, cayden970207/nb3-pixel-character-craft)
+- [nb3-pixel-prop-craft](https://github.com/cayden970207/nb3-pixel-character-craft/tree/HEAD/skills/nb3-pixel-prop-craft) (Skill, cayden970207/nb3-pixel-character-craft)
+- [nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-character-craft/tree/HEAD/skills/nb3-pixel-scene-craft) (Skill, cayden970207/nb3-pixel-character-craft)
+- [agent-recorder](https://github.com/clipy-recorder/clipy/tree/HEAD/plugins/agent-recorder) (Plugin, clipy-recorder/clipy)
+- [agent-recorder](https://github.com/clipy-recorder/clipy/tree/HEAD/plugins/agent-recorder/skills/agent-recorder) (Skill, clipy-recorder/clipy)
+- [cost-audit](https://github.com/garrytan/gskills/tree/HEAD/skills/cost-audit) (Skill, garrytan/gskills)
+- [task-keeper](https://github.com/garrytan/gskills/tree/HEAD/skills/task-keeper) (Skill, garrytan/gskills)
+- [bo-anh-dien-anh-ai](https://github.com/hungphamwp/bo-anh-dien-anh-ai) (Skill, hungphamwp/bo-anh-dien-anh-ai)
+- [koubou-video-edit](https://github.com/lishanglong90/koubou-video-edit/tree/HEAD/skills/koubou-video-edit) (Skill, lishanglong90/koubou-video-edit)
+- [animate](https://github.com/nexu-io/open-design/tree/HEAD/skills/animate) (Skill, nexu-io/open-design)
+- [emil-design-eng](https://github.com/nexu-io/open-design/tree/HEAD/skills/emil-design-eng) (Skill, nexu-io/open-design)
+- [review-animations](https://github.com/nexu-io/open-design/tree/HEAD/skills/review-animations) (Skill, nexu-io/open-design)
+- [landing-page](https://github.com/openartifactsai/open-artifacts/tree/HEAD/examples/host-app/templates/types/landing-page) (Skill, openartifactsai/open-artifacts)
+- [meeting-brief](https://github.com/openartifactsai/open-artifacts/tree/HEAD/examples/host-app/templates/types/meeting-brief) (Skill, openartifactsai/open-artifacts)
+- [sprint-review](https://github.com/openartifactsai/open-artifacts/tree/HEAD/examples/host-app/templates/types/sprint-review) (Skill, openartifactsai/open-artifacts)
+- [status-report](https://github.com/openartifactsai/open-artifacts/tree/HEAD/examples/host-app/templates/types/status-report) (Skill, openartifactsai/open-artifacts)
+
+### Removed (8)
+
+- animate (Skill, [emilkowalski/skills](https://github.com/emilkowalski/skills)), no longer in the repo
+- animation-performance (Skill, [emilkowalski/skills](https://github.com/emilkowalski/skills)), no longer in the repo
+- find-animation-opportunities (Skill, [emilkowalski/skills](https://github.com/emilkowalski/skills)), no longer in the repo
+- interrupt-ui (Skill, [emilkowalski/skills](https://github.com/emilkowalski/skills)), no longer in the repo
+- remove-animations (Skill, [emilkowalski/skills](https://github.com/emilkowalski/skills)), no longer in the repo
+- review-animations (Skill, [emilkowalski/skills](https://github.com/emilkowalski/skills)), no longer in the repo
+- skill-creator (Skill, [himself65/finance-skills](https://github.com/himself65/finance-skills)), no longer in the repo
+- tradingview-mcp (Skill, [himself65/finance-skills](https://github.com/himself65/finance-skills)), no longer in the repo
+
 ## 2026-12-26
 
 10915 → 10923 items.
