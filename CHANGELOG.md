@@ -2,6 +2,35 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-28
+
+10934 → 10956 items.
+
+### Added (22)
+
+- [ga-workshop](https://github.com/HKUDS/Game-Anything/tree/HEAD/integrations/skills/ga-workshop) (Skill, HKUDS/Game-Anything)
+- [roblox-animations](https://github.com/Intelfy-Co/virality-skills/tree/HEAD/skills/roblox-animations) (Skill, Intelfy-Co/virality-skills)
+- [room-planner-3d](https://github.com/TeacherXuAI/room-planner-3d) (Skill, TeacherXuAI/room-planner-3d)
+- [clipy](https://github.com/clipy-recorder/clipy/tree/HEAD/plugins/clipy) (Plugin, clipy-recorder/clipy)
+- [recordings](https://github.com/clipy-recorder/clipy/tree/HEAD/plugins/clipy/skills/recordings) (Skill, clipy-recorder/clipy)
+- [context-usage](https://github.com/garrytan/gskills/tree/HEAD/skills/context-usage) (Skill, garrytan/gskills)
+- [stage3d-action-blocking](https://github.com/nexu-io/opentv/tree/HEAD/skills/stage3d-action-blocking) (Skill, nexu-io/opentv)
+- [newcomer-check](https://github.com/phuryn/product-engineering/tree/HEAD/product/skills/newcomer-check) (Skill, phuryn/product-engineering)
+- [scenario-photoshop-compositing](https://github.com/scenario-labs/skills/tree/HEAD/skills/dcc/photoshop/scenario-photoshop-compositing) (Skill, scenario-labs/skills)
+- [scenario-photoshop-expert](https://github.com/scenario-labs/skills/tree/HEAD/skills/dcc/photoshop/scenario-photoshop-expert) (Skill, scenario-labs/skills)
+- [scenario-photoshop-game-art](https://github.com/scenario-labs/skills/tree/HEAD/skills/dcc/photoshop/scenario-photoshop-game-art) (Skill, scenario-labs/skills)
+- [scenario-photoshop-generative-edit](https://github.com/scenario-labs/skills/tree/HEAD/skills/dcc/photoshop/scenario-photoshop-generative-edit) (Skill, scenario-labs/skills)
+- [scenario-photoshop-key-art](https://github.com/scenario-labs/skills/tree/HEAD/skills/dcc/photoshop/scenario-photoshop-key-art) (Skill, scenario-labs/skills)
+- [scenario-photoshop-mockups](https://github.com/scenario-labs/skills/tree/HEAD/skills/dcc/photoshop/scenario-photoshop-mockups) (Skill, scenario-labs/skills)
+- [scenario-photoshop-upscale-restore](https://github.com/scenario-labs/skills/tree/HEAD/skills/dcc/photoshop/scenario-photoshop-upscale-restore) (Skill, scenario-labs/skills)
+- [blind-backtest-replication](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/blind-backtest-replication) (Skill, tradermonty/claude-trading-skills)
+- [execution-feasibility-analyzer](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/execution-feasibility-analyzer) (Skill, tradermonty/claude-trading-skills)
+- [lookahead-bias-tester](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/lookahead-bias-tester) (Skill, tradermonty/claude-trading-skills)
+- [rebound-episode-analyzer](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/rebound-episode-analyzer) (Skill, tradermonty/claude-trading-skills)
+- [strategy-ablation-analyzer](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/strategy-ablation-analyzer) (Skill, tradermonty/claude-trading-skills)
+- [archify](https://github.com/tt-a1i/archify) (Plugin, tt-a1i/archify)
+- [nvidia-simready-3d](https://github.com/typeu910722-gife/nvidia-simready-3d) (Skill, typeu910722-gife/nvidia-simready-3d)
+
 ## 2026-12-27 (update 2)
 
 10934 → 10934 items.
