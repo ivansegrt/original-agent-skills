@@ -2,6 +2,45 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-30
+
+11042 → 11065 items.
+
+### Added (26)
+
+- [finlean](https://github.com/HKUDS/AI-Trader/tree/HEAD/Lean4Finance/finlean-plugin/plugins/finlean) (Plugin, HKUDS/AI-Trader)
+- [audit](https://github.com/HKUDS/AI-Trader/tree/HEAD/Lean4Finance/finlean-plugin/plugins/finlean/skills/audit) (Skill, HKUDS/AI-Trader)
+- [global](https://github.com/HKUDS/AI-Trader/tree/HEAD/Lean4Finance/finlean-plugin-1.5/plugins/finlean/skills/global) (Skill, HKUDS/AI-Trader)
+- [digitize-home](https://github.com/Muurrphy/digitize-home/tree/HEAD/skills/digitize-home) (Skill, Muurrphy/digitize-home)
+- [bleed-design](https://github.com/R44VC0RP/bleed/tree/HEAD/skills/bleed-design) (Skill, R44VC0RP/bleed)
+- [gopuff](https://github.com/cursor/plugins/tree/HEAD/third_party/gopuff/skills/gopuff) (Skill, cursor/plugins)
+- [design-principles](https://github.com/frankchu91/elemental-agent-skills/tree/HEAD/skills/design-principles) (Skill, frankchu91/elemental-agent-skills)
+- [empirical-research](https://github.com/frankchu91/elemental-agent-skills/tree/HEAD/skills/empirical-research) (Skill, frankchu91/elemental-agent-skills)
+- [project-goals](https://github.com/frankchu91/elemental-agent-skills/tree/HEAD/skills/project-goals) (Skill, frankchu91/elemental-agent-skills)
+- [data-broker-opt-out](https://github.com/ghostayame/data-broker-opt-out-skill/tree/HEAD/data-broker-opt-out) (Skill, ghostayame/data-broker-opt-out-skill)
+- [outpace](https://github.com/kkmookhey/outpace) (Plugin, kkmookhey/outpace)
+- [dfir-investigation](https://github.com/kkmookhey/outpace/tree/HEAD/skills/dfir-investigation) (Skill, kkmookhey/outpace)
+- [dfir-report-writing](https://github.com/kkmookhey/outpace/tree/HEAD/skills/dfir-report-writing) (Skill, kkmookhey/outpace)
+- [ioc-hunt](https://github.com/kkmookhey/outpace/tree/HEAD/skills/ioc-hunt) (Skill, kkmookhey/outpace)
+- [phone-cli](https://github.com/lusor-ai/phone-cli/tree/HEAD/packaging/claude-plugin) (Plugin, lusor-ai/phone-cli)
+- [blood-phone](https://github.com/lusor-ai/phone-cli/tree/HEAD/experimental/phone-cli-blood/skills/blood-phone) (Skill, lusor-ai/phone-cli)
+- [phone](https://github.com/lusor-ai/phone-cli/tree/HEAD/skills/phone) (Skill, lusor-ai/phone-cli)
+- [turkish-drama-adaptation](https://github.com/nexu-io/opentv/tree/HEAD/skills/turkish-drama-adaptation) (Skill, nexu-io/opentv)
+- [better-microcopy](https://github.com/rileycx/better-microcopy/tree/HEAD/skills/better-microcopy) (Skill, rileycx/better-microcopy)
+- [scenario-unreal-buildings](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/unreal/scenario-unreal-buildings) (Skill, scenario-labs/skills)
+- [scenario-unreal-fantasy-trees](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/unreal/scenario-unreal-fantasy-trees) (Skill, scenario-labs/skills)
+- [scenario-unreal-ruins](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/unreal/scenario-unreal-ruins) (Skill, scenario-labs/skills)
+- [scenario-unreal-stone](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/unreal/scenario-unreal-stone) (Skill, scenario-labs/skills)
+- [scenario-unreal-timber](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/unreal/scenario-unreal-timber) (Skill, scenario-labs/skills)
+- [unslop-ui](https://github.com/una/unslop-ui) (Plugin, una/unslop-ui)
+- [unslop-ui](https://github.com/una/unslop-ui/tree/HEAD/skills/unslop-ui) (Skill, una/unslop-ui)
+
+### Removed (3)
+
+- auto-review-loop-minimax (Skill, [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)), no longer in the repo
+- gemini-search (Skill, [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)), no longer in the repo
+- paper-poster (Skill, [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)), no longer in the repo
+
 ## 2026-12-29
 
 10956 → 11042 items.
