@@ -171,5 +171,7 @@
  "LocalMaxxer/LocalMaxxer": "local LLM engine with implausible speed claims, not an agent tool",
  "Dafenxz0/blooddesk": "remote desktop app, not agent-related",
  "stlin256/paper-broadside": "research evidence registry, not an agent tool",
- "luisMDev/game-mechanics-skill": "2-file transcription of someone else's post"
+ "luisMDev/game-mechanics-skill": "2-file transcription of someone else's post",
+ "r00tw00t/AnviLLM": "local chat app, not an agent tool",
+ "Xieshenhao-god/shenghao-pojia": "no description, jailbreak-style name"
 }

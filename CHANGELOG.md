@@ -2,6 +2,39 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2026-12-31
+
+11065 → 11084 items.
+
+### Added (21)
+
+- [pixel](https://github.com/DeadInternetStudios/wet-pixels/tree/HEAD/skills/pixel) (Skill, DeadInternetStudios/wet-pixels)
+- [fast-profile](https://github.com/EL4CTEO/fast-anything/tree/HEAD/skills/fast-profile) (Skill, EL4CTEO/fast-anything)
+- [coop](https://github.com/LeoBernazzoli/co-op/tree/HEAD/plugin) (Plugin, LeoBernazzoli/co-op)
+- [board](https://github.com/LeoBernazzoli/co-op/tree/HEAD/plugin/skills/board) (Skill, LeoBernazzoli/co-op)
+- [bleed-design](https://github.com/anomalyco/bleed/tree/HEAD/skills/bleed-design) (Skill, anomalyco/bleed)
+- [3d-animator-lite](https://github.com/codesiddhant/3d-animator-lite) (Plugin, codesiddhant/3d-animator-lite)
+- [3d-animator-lite](https://github.com/codesiddhant/3d-animator-lite/tree/HEAD/skills/3d-animator-lite) (Skill, codesiddhant/3d-animator-lite)
+- [rust-anything](https://github.com/erkamyaman/rust-anything/tree/HEAD/plugin) (Plugin, erkamyaman/rust-anything)
+- [rust-anything](https://github.com/erkamyaman/rust-anything/tree/HEAD/skills/rust-anything) (Skill, erkamyaman/rust-anything)
+- [face-3d](https://github.com/f/face-3d-skill) (Skill, f/face-3d-skill)
+- [elemental](https://github.com/frankchu91/elemental-agent-skills) (Plugin, frankchu91/elemental-agent-skills)
+- [agent-platform-semantic-governance](https://github.com/google/skills/tree/HEAD/skills/cloud/agent-platform-semantic-governance) (Skill, google/skills)
+- [2d-animation](https://github.com/sanskarprajapati/claude-2D-animation) (Plugin, sanskarprajapati/claude-2D-animation)
+- [2d-animation](https://github.com/sanskarprajapati/claude-2D-animation/tree/HEAD/skills/2d-animation) (Skill, sanskarprajapati/claude-2D-animation)
+- [nightfall](https://github.com/sanskarprajapati/claude-2D-animation/tree/HEAD/skills/nightfall) (Skill, sanskarprajapati/claude-2D-animation)
+- [storytime](https://github.com/sanskarprajapati/claude-2D-animation/tree/HEAD/skills/storytime) (Skill, sanskarprajapati/claude-2D-animation)
+- [free-heygen-avatar](https://github.com/sanskarprajapati/free-heygen-avatar) (Skill, sanskarprajapati/free-heygen-avatar)
+- [intraday-market-state-builder](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/intraday-market-state-builder) (Skill, tradermonty/claude-trading-skills)
+- [portfolio-ledger-reconciler](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/portfolio-ledger-reconciler) (Skill, tradermonty/claude-trading-skills)
+- [start-date-risk-analyzer](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/start-date-risk-analyzer) (Skill, tradermonty/claude-trading-skills)
+- [shrooms](https://github.com/xraymemory/shrooms.md) (Skill, xraymemory/shrooms.md)
+
+### Removed (2)
+
+- bleed-design (Skill, [R44VC0RP/bleed](https://github.com/R44VC0RP/bleed)), no longer in the repo
+- modernize (Skill): still in [t3dotgg/tstack](https://github.com/t3dotgg/tstack), but now listed under [garrytan/gstack](https://github.com/garrytan/gstack), the higher-ranked source with the same name
+
 ## 2026-12-30
 
 11042 → 11065 items.
