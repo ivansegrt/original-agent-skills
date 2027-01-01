@@ -173,5 +173,10 @@
  "stlin256/paper-broadside": "research evidence registry, not an agent tool",
  "luisMDev/game-mechanics-skill": "2-file transcription of someone else's post",
  "r00tw00t/AnviLLM": "local chat app, not an agent tool",
- "Xieshenhao-god/shenghao-pojia": "no description, jailbreak-style name"
+ "Xieshenhao-god/shenghao-pojia": "no description, jailbreak-style name",
+ "Juliasantoso76/carbide-create": "lure: poses as Windows build of known software",
+ "awesdfr/gpt-automation": "account-registration bot, not an agent tool",
+ "freejool/loon-tailscale-reflect": "network proxy config, not an agent tool",
+ "GitHubDaily/GitHubDaily": "general list of GitHub projects",
+ "openai/skills": "archived and deprecated for openai/plugins (1 Jan)"
 }

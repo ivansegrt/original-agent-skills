@@ -2,6 +2,126 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2027-01-01 (update 2)
+
+11128 → 11103 items.
+
+### Added (17)
+
+- [security-best-practices](https://github.com/HKUDS/DeepCode/tree/HEAD/core/skills/builtin/security-best-practices) (Skill, HKUDS/DeepCode)
+- [security-ownership-map](https://github.com/HKUDS/DeepCode/tree/HEAD/core/skills/builtin/security-ownership-map) (Skill, HKUDS/DeepCode)
+- [security-threat-model](https://github.com/HKUDS/DeepCode/tree/HEAD/core/skills/builtin/security-threat-model) (Skill, HKUDS/DeepCode)
+- [figma-code-connect-components](https://github.com/nexu-io/open-design/tree/HEAD/skills/figma-code-connect-components) (Skill, nexu-io/open-design)
+- [figma-create-new-file](https://github.com/nexu-io/open-design/tree/HEAD/skills/figma-create-new-file) (Skill, nexu-io/open-design)
+- [figma-implement-design](https://github.com/nexu-io/open-design/tree/HEAD/skills/figma-implement-design) (Skill, nexu-io/open-design)
+- [hatch-pet](https://github.com/nexu-io/open-design/tree/HEAD/skills/hatch-pet) (Skill, nexu-io/open-design)
+- [speech](https://github.com/nexu-io/open-design/tree/HEAD/skills/speech) (Skill, nexu-io/open-design)
+- [figma-create-new-file](https://github.com/openai/plugins/tree/HEAD/plugins/figma/skills/figma-create-new-file) (Skill, openai/plugins)
+- [figma-generate-design](https://github.com/openai/plugins/tree/HEAD/plugins/figma/skills/figma-generate-design) (Skill, openai/plugins)
+- [figma-generate-library](https://github.com/openai/plugins/tree/HEAD/plugins/figma/skills/figma-generate-library) (Skill, openai/plugins)
+- [figma-use](https://github.com/openai/plugins/tree/HEAD/plugins/figma/skills/figma-use) (Skill, openai/plugins)
+- [notion-knowledge-capture](https://github.com/openai/plugins/tree/HEAD/plugins/notion/skills/notion-knowledge-capture) (Skill, openai/plugins)
+- [notion-meeting-intelligence](https://github.com/openai/plugins/tree/HEAD/plugins/notion/skills/notion-meeting-intelligence) (Skill, openai/plugins)
+- [notion-research-documentation](https://github.com/openai/plugins/tree/HEAD/plugins/notion/skills/notion-research-documentation) (Skill, openai/plugins)
+- [notion-spec-to-implementation](https://github.com/openai/plugins/tree/HEAD/plugins/notion/skills/notion-spec-to-implementation) (Skill, openai/plugins)
+- [sentry](https://github.com/openai/plugins/tree/HEAD/plugins/sentry/skills/sentry) (Skill, openai/plugins)
+
+### Removed (42)
+
+- aspnet-core (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- chatgpt-apps (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- cli-creator (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- cloudflare-deploy (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- define-goal (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma-code-connect-components (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma-create-design-system-rules (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma-create-new-file (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma-generate-design (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma-generate-library (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma-implement-design (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- figma-use (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- gh-address-comments (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- gh-fix-ci (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- hatch-pet (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- imagegen (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- jupyter-notebook (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- linear (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- migrate-to-codex (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- netlify-deploy (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- notion-knowledge-capture (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- notion-meeting-intelligence (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- notion-research-documentation (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- notion-spec-to-implementation (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- openai-docs (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- pdf (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- playwright (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- playwright-interactive (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- plugin-creator (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- render-deploy (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- screenshot (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- security-best-practices (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- security-ownership-map (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- security-threat-model (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- sentry (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- skill-installer (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- speech (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- transcribe (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- vercel-deploy (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- winui-app (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+- yeet (Skill, [openai/skills](https://github.com/openai/skills)), no longer in the repo
+
+## 2027-01-01
+
+11084 → 11128 items.
+
+### Added (44)
+
+- [cantonese-tts](https://github.com/AFewWordsFromLeo/Cantonese-TTS-Skill) (Skill, AFewWordsFromLeo/Cantonese-TTS-Skill)
+- [pet-maker](https://github.com/HKUDS/DeepCode/tree/HEAD/core/skills/builtin/pet-maker) (Skill, HKUDS/DeepCode)
+- [ai-agent-reviewer](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/04-quality-security/ai-agent-reviewer.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [au-privacy-adm-auditor](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/08-business-product/au-privacy-adm-auditor.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [citation-integrity-auditor](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/10-research-analysis/citation-integrity-auditor.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [labor-market-analyst](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/10-research-analysis/labor-market-analyst.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [mcp-security-finops-auditor](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/04-quality-security/mcp-security-finops-auditor.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [negotiation-preparer](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/08-business-product/negotiation-preparer.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [pdf-redaction-auditor](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/04-quality-security/pdf-redaction-auditor.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [process-scout-auditor](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/08-business-product/process-scout-auditor.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [review-triage](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/04-quality-security/review-triage.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [sec-edgar-financial-analyst](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/HEAD/categories/10-research-analysis/sec-edgar-financial-analyst.md) (Subagent, VoltAgent/awesome-claude-code-subagents)
+- [agents-md-audit](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/agents-md-audit) (Plugin, alirezarezvani/claude-skills)
+- [hook-doctor](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/hook-doctor) (Plugin, alirezarezvani/claude-skills)
+- [log-distill](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/log-distill) (Plugin, alirezarezvani/claude-skills)
+- [metric-contracts](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/metric-contracts) (Plugin, alirezarezvani/claude-skills)
+- [new-hire-onboarding](https://github.com/alirezarezvani/claude-skills/tree/HEAD/business-operations/new-hire-onboarding) (Plugin, alirezarezvani/claude-skills)
+- [test-impact](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/test-impact) (Plugin, alirezarezvani/claude-skills)
+- [agents-md-audit](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/skills/agents-md-audit) (Skill, alirezarezvani/claude-skills)
+- [data-broker-removal](https://github.com/alirezarezvani/claude-skills/tree/HEAD/ra-qm-team/skills/data-broker-removal) (Skill, alirezarezvani/claude-skills)
+- [hook-doctor](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/skills/hook-doctor) (Skill, alirezarezvani/claude-skills)
+- [log-distill](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/skills/log-distill) (Skill, alirezarezvani/claude-skills)
+- [metric-contracts](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/skills/metric-contracts) (Skill, alirezarezvani/claude-skills)
+- [new-hire-onboarding](https://github.com/alirezarezvani/claude-skills/tree/HEAD/business-operations/skills/new-hire-onboarding) (Skill, alirezarezvani/claude-skills)
+- [rds-pg14-audit](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/rds-pg14-audit) (Skill, alirezarezvani/claude-skills)
+- [test-impact](https://github.com/alirezarezvani/claude-skills/tree/HEAD/engineering/skills/test-impact) (Skill, alirezarezvani/claude-skills)
+- [cs-metric-steward](https://github.com/alirezarezvani/claude-skills/blob/HEAD/engineering/metric-contracts/agents/cs-metric-steward.md) (Subagent, alirezarezvani/claude-skills)
+- [cs-onboarding-lead](https://github.com/alirezarezvani/claude-skills/blob/HEAD/business-operations/new-hire-onboarding/agents/cs-onboarding-lead.md) (Subagent, alirezarezvani/claude-skills)
+- [find-broll](https://github.com/blotato/contentskills/tree/HEAD/skills/find-broll) (Skill, blotato/contentskills)
+- [hctl](https://github.com/dhh/hctl/tree/HEAD/skills/hctl) (Skill, dhh/hctl)
+- [ios-design-guidelines](https://github.com/garrytan/gstack/tree/HEAD/ios-design-guidelines) (Skill, garrytan/gstack)
+- [youtube-release-package](https://github.com/nexu-io/opentv/tree/HEAD/skills/youtube-release-package) (Skill, nexu-io/opentv)
+- [picgrep](https://github.com/sunmodza/picgrep) (Plugin, sunmodza/picgrep)
+- [picgrep](https://github.com/sunmodza/picgrep/tree/HEAD/docs) (Skill, sunmodza/picgrep)
+- [ai-judgment-backtester](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/ai-judgment-backtester) (Skill, tradermonty/claude-trading-skills)
+- [ai-trade-opportunity-ranker](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/ai-trade-opportunity-ranker) (Skill, tradermonty/claude-trading-skills)
+- [genetic-strategy-search](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/genetic-strategy-search) (Skill, tradermonty/claude-trading-skills)
+- [portfolio-complement-search](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/portfolio-complement-search) (Skill, tradermonty/claude-trading-skills)
+- [research-sequence-runner](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/research-sequence-runner) (Skill, tradermonty/claude-trading-skills)
+- [strategy-robustness-tester](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/strategy-robustness-tester) (Skill, tradermonty/claude-trading-skills)
+- [strategy-signal-library](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/strategy-signal-library) (Skill, tradermonty/claude-trading-skills)
+- [trade-signal-monitor](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/trade-signal-monitor) (Skill, tradermonty/claude-trading-skills)
+- [xsaku-astra63-modeling-270101v3](https://github.com/xiao-saku/xsaku-astra63-modeling/tree/HEAD/xsaku-astra63-modeling-270101v3) (Skill, xiao-saku/xsaku-astra63-modeling)
+- [unslop-dashboard](https://github.com/yasirnoori/unslop-dashboard/tree/HEAD/unslop-dashboard) (Skill, yasirnoori/unslop-dashboard)
+
 ## 2026-12-31
 
 11065 → 11084 items.
