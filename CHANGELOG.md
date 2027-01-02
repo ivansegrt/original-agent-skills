@@ -2,6 +2,71 @@
 
 Skills, subagents and plugins added to or removed from the catalog by the daily check. Newest first.
 
+## 2027-01-02 (update 2)
+
+11142 → 11141 items.
+
+### Removed (1)
+
+- cantonese-tts (Skill, [AFewWordsFromLeo/Cantonese-TTS-Skill](https://github.com/AFewWordsFromLeo/Cantonese-TTS-Skill)), no longer in the repo
+
+## 2027-01-02
+
+11103 → 11142 items.
+
+### Added (43)
+
+- [social-media-skills](https://github.com/PestoPost/claude-marketing-skills) (Plugin, PestoPost/claude-marketing-skills)
+- [optimize-profile](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/optimize-profile) (Skill, PestoPost/claude-marketing-skills)
+- [plan-content](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/plan-content) (Skill, PestoPost/claude-marketing-skills)
+- [repurpose-content](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/repurpose-content) (Skill, PestoPost/claude-marketing-skills)
+- [social-media-audit](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/social-media-audit) (Skill, PestoPost/claude-marketing-skills)
+- [social-media-report](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/social-media-report) (Skill, PestoPost/claude-marketing-skills)
+- [social-media-research](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/social-media-research) (Skill, PestoPost/claude-marketing-skills)
+- [sound-like-me](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/sound-like-me) (Skill, PestoPost/claude-marketing-skills)
+- [write-hooks](https://github.com/PestoPost/claude-marketing-skills/tree/HEAD/skills/write-hooks) (Skill, PestoPost/claude-marketing-skills)
+- [audio-plugin-state-recall](https://github.com/affaan-m/ECC/tree/HEAD/skills/audio-plugin-state-recall) (Skill, affaan-m/ECC)
+- [nb3-pixel-topdown-craft](https://github.com/cayden970207/nb3-pixel-craft/tree/HEAD/skills/nb3-pixel-topdown-craft) (Skill, cayden970207/nb3-pixel-craft)
+- [article-to-book-pages](https://github.com/dososo/blcaptain-book-pages) (Plugin, dososo/blcaptain-book-pages)
+- [article-to-book-pages](https://github.com/dososo/blcaptain-book-pages/tree/HEAD/skills/article-to-book-pages) (Skill, dososo/blcaptain-book-pages)
+- [find-me-a-prompt](https://github.com/emilkowalski/skills/tree/HEAD/skills/find-me-a-prompt) (Skill, emilkowalski/skills)
+- [draft-before-send](https://github.com/garrytan/gskills/tree/HEAD/skills/draft-before-send) (Skill, garrytan/gskills)
+- [elinc](https://github.com/garrytan/gskills/tree/HEAD/skills/elinc) (Skill, garrytan/gskills)
+- [show-the-result](https://github.com/garrytan/gskills/tree/HEAD/skills/show-the-result) (Skill, garrytan/gskills)
+- [product-funnel](https://github.com/garrytan/gstack/tree/HEAD/product-funnel) (Skill, garrytan/gstack)
+- [embedded-captions](https://github.com/heygen-com/hyperframes/tree/HEAD/skills/handover/embedded-captions) (Skill, heygen-com/hyperframes)
+- [general-video](https://github.com/heygen-com/hyperframes/tree/HEAD/skills/handover/general-video) (Skill, heygen-com/hyperframes)
+- [hyperframes-animation](https://github.com/heygen-com/hyperframes/tree/HEAD/skills/handover/hyperframes-animation) (Skill, heygen-com/hyperframes)
+- [motion-graphics](https://github.com/heygen-com/hyperframes/tree/HEAD/skills/handover/motion-graphics) (Skill, heygen-com/hyperframes)
+- [music-to-video](https://github.com/heygen-com/hyperframes/tree/HEAD/skills/handover/music-to-video) (Skill, heygen-com/hyperframes)
+- [pr-to-video](https://github.com/heygen-com/hyperframes/tree/HEAD/skills/handover/pr-to-video) (Skill, heygen-com/hyperframes)
+- [product-launch-video](https://github.com/heygen-com/hyperframes/tree/HEAD/skills/handover/product-launch-video) (Skill, heygen-com/hyperframes)
+- [ai-talking-head-reel-editor](https://github.com/lutfur-rahman-build/ai-talking-head-reel-editor) (Skill, lutfur-rahman-build/ai-talking-head-reel-editor)
+- [AI Skill Protocol Engineer](https://github.com/msitarzewski/agency-agents/blob/HEAD/engineering/engineering-ai-skill-protocol-engineer.md) (Subagent, msitarzewski/agency-agents)
+- [chronicle](https://github.com/sanskarprajapati/claude-2D-animation/tree/HEAD/skills/chronicle) (Skill, sanskarprajapati/claude-2D-animation)
+- [scenario-threejs-architecture](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-architecture) (Skill, scenario-labs/skills)
+- [scenario-threejs-assets](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-assets) (Skill, scenario-labs/skills)
+- [scenario-threejs-characters](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-characters) (Skill, scenario-labs/skills)
+- [scenario-threejs-expert](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-expert) (Skill, scenario-labs/skills)
+- [scenario-threejs-film](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-film) (Skill, scenario-labs/skills)
+- [scenario-threejs-games](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-games) (Skill, scenario-labs/skills)
+- [scenario-threejs-look](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-look) (Skill, scenario-labs/skills)
+- [scenario-threejs-modeling](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-modeling) (Skill, scenario-labs/skills)
+- [scenario-threejs-performance](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-performance) (Skill, scenario-labs/skills)
+- [scenario-threejs-post-cameras](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-post-cameras) (Skill, scenario-labs/skills)
+- [scenario-threejs-vfx](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-vfx) (Skill, scenario-labs/skills)
+- [scenario-threejs-web](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-web) (Skill, scenario-labs/skills)
+- [scenario-threejs-webgpu](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-webgpu) (Skill, scenario-labs/skills)
+- [scenario-threejs-worlds](https://github.com/scenario-labs/skills/tree/HEAD/skills/game-engines/threejs/scenario-threejs-worlds) (Skill, scenario-labs/skills)
+- [adaptive-position-sizer](https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/adaptive-position-sizer) (Skill, tradermonty/claude-trading-skills)
+
+### Removed (4)
+
+- fast-optimize (Skill, [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)), no longer in the repo
+- fast-profile (Skill, [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)), no longer in the repo
+- fast-resources (Skill, [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)), no longer in the repo
+- fast-verify (Skill, [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)), no longer in the repo
+
 ## 2027-01-01 (update 2)
 
 11128 → 11103 items.

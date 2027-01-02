@@ -178,5 +178,7 @@
  "awesdfr/gpt-automation": "account-registration bot, not an agent tool",
  "freejool/loon-tailscale-reflect": "network proxy config, not an agent tool",
  "GitHubDaily/GitHubDaily": "general list of GitHub projects",
- "openai/skills": "archived and deprecated for openai/plugins (1 Jan)"
+ "openai/skills": "archived and deprecated for openai/plugins (1 Jan)",
+ "Pominis/pominis": "interactive-series studio app; its plugins are app integrations, not agent skills",
+ "AFewWordsFromLeo/Cantonese-TTS-Skill": "deleted or made private (2 Jan)"
 }
